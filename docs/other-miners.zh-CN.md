@@ -1,18 +1,17 @@
-# 用第三方矿工连 PF 矿池
+# 用其他挖矿软件连 PF 矿池
 
-[English](./third-party-miners.md) | [简体中文](./third-party-miners.zh-CN.md) | [返回首页](../README.zh-CN.md)
+[English](./other-miners.md) | [简体中文](./other-miners.zh-CN.md) | [返回首页](../README.zh-CN.md)
 
-这些矿工由独立项目开发。支持的显卡、抽水和参数由各项目自己决定。
+这些挖矿软件由独立项目开发。支持的显卡、抽水和参数由各项目自己决定。
 
-| | |
-| --- | --- |
-| **全球** | `global.pearlfortune.org:8888` |
-| **日本** | `jp.pearlfortune.org:8888` |
+**全球**：`global.pearlfortune.org:8888`\
+**日本**：`jp.pearlfortune.org:8888`
 
 - 把 `YOUR_PRL_ADDRESS` 换成你的 PRL 地址。HiveOS 里的 `%WAL%` 和 `%WORKER_NAME%` 保持原样。
 - `stratum+tcp://` 前缀和 HiveOS 的 SSL 设置请照抄，改动后可能连不上。
+- 使用日本地址时，把命令或飞行表里的 `global.pearlfortune.org` 全部换成 `jp.pearlfortune.org`，端口仍是 `8888`。
 - 示例按标出的版本测试过，新版本的参数可能不同。
-- Windows 请先到该矿工的发布页下载 Windows 包。
+- Windows 请先到该软件的发布页下载 Windows 包。
 - 挖 QTC 见 [QTC 教程](../QUANTUS.zh-CN.md)。
 
 跳转：[SRBMiner](#srbminer) · [PeakMiner](#peakminer) · [ForgeMiner](#forgeminer) · [BzMiner](#bzminer) · [OneZeroMiner](#onezerominer)
@@ -264,7 +263,7 @@ bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:8888 -w YOUR_PRL_A
 ```sh
 wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz
 tar xzf onezerominer-1.8.0.tar.gz && cd onezerominer
-./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:8888  --worker $(hostname)
+./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:8888 --worker $(hostname)
 ```
 
 </details>

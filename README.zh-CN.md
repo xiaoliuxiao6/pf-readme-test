@@ -2,29 +2,32 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-Pearl Fortune 出品的 NVIDIA 显卡矿工，支持 **Pearl（PRL）** 和 **Quantus（QTC）**。
+NVIDIA 显卡挖矿软件，支持 **Pearl（PRL）** 和 **Quantus（QTC）**。
 
-**连接 PF 矿池，矿工抽水 0%。** 也支持三方 Pearl 矿池，抽水 1%。
+**连 PF 矿池，软件抽水 0%。**
 
 [下载](https://github.com/pearlfortune/pearl-miner/releases/latest) · [矿池网站](https://pearlfortune.org/) · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## 我该看哪一页？
 
-| 你想做什么 | 矿工抽水 | 看这里 |
+| 你想做什么 | 软件抽水 | 看这里 |
 | --- | --- | --- |
-| 用 PF Miner 在 **PF 矿池**挖 **PRL**（推荐） | **0%** | [快速开始](#快速开始在-pf-矿池挖-prl) |
-| 在 **PF 矿池**挖 **QTC** | 用 PF Miner **0%** | [QTC 教程](./QUANTUS.zh-CN.md) |
-| 用 PF Miner 连 **Kryptex、Peryn 或 F2Pool** | 1% | [三方矿池](./docs/third-party-pools.zh-CN.md) |
-| 用 **SRBMiner、PeakMiner 等其他矿工**连 PF 矿池 | 由该矿工决定 | [第三方矿工](./docs/third-party-miners.zh-CN.md) |
+| 在 **PF 矿池**挖 **PRL**（推荐） | **0%** | [快速开始](#快速开始在-pf-矿池挖-prl) |
+| 在 **PF 矿池**挖 **QTC** | **0%** | [QTC 教程](./QUANTUS.zh-CN.md) |
+| 在 **Kryptex、Peryn 或 F2Pool** 挖 PRL | 1% | [连其他矿池](./docs/other-pools.zh-CN.md) |
 
-矿工抽水和矿池手续费是两回事。PF 矿池的手续费见 [PF 矿池](./docs/pool.zh-CN.md)。
+矿池另外收自己的手续费，PF 矿池的见[地址和手续费](./docs/pool.zh-CN.md)。
 
 ## 快速开始：在 PF 矿池挖 PRL
 
-你需要一个 PRL 收款地址和一张 NVIDIA 显卡。把 `YOUR_PRL_ADDRESS` 换成你的地址，然后展开对应的系统。
+你需要一张 NVIDIA 显卡和一个 PRL 地址。还没有地址，就安装 [Pearl 官方钱包](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet)，新建钱包后复制地址，以 `prl1` 开头。
 
-<details name="system" open>
+把下面的 `YOUR_PRL_ADDRESS` 换成你的地址。**点开你的系统：**
+
+<details name="system">
 <summary><b>Linux</b></summary>
+
+**Tesla V100**：把 `pick-miner.sh` 那一行换成 `./miner-cuda12 \`，另一个程序不支持这张卡。
 
 ```sh
 wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -36,10 +39,9 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-`pick-miner.sh` 会按 NVIDIA 驱动自动选择程序。也可以自己指定：驱动 580 及以上用 `./miner-cuda13`，更低的用 `./miner-cuda12`。
+`pick-miner.sh` 会按你的系统自动选择程序。自己指定时，驱动 580 及以上、并且系统是 Ubuntu 22.04 或更新，用 `./miner-cuda13`，其他情况用 `./miner-cuda12`。RTX 50 系需要驱动 575 或更高。
 
-- **RTX 50 系**需要驱动 575 或更高。
-- **Tesla V100** 一律用 `./miner-cuda12`。
+**想要退出后自动重启**：在 `start.sh` 里填好 `WALLET_ADDRESS`，运行 `./start.sh`，软件退出 5 秒后会自动重启。
 
 </details>
 
@@ -48,7 +50,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 
 1. 在 HiveOS 里添加 PRL 钱包。
 2. 导入下面的飞行表，选择这个钱包。
-3. 应用到矿机。程序会按驱动自动选择版本。
+3. 应用到矿机，程序会自动选择。Tesla V100 请用 580 以下的驱动。
 
 ```json
 {
@@ -74,7 +76,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-想连其他矿池？只需要改两个字段，见[各矿池的飞行表](./docs/third-party-pools.zh-CN.md#hiveos-飞行表)。
+想连其他矿池？只需要改两个字段，见[各矿池的飞行表](./docs/other-pools.zh-CN.md#hiveos-飞行表)。
 
 </details>
 
@@ -85,7 +87,9 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 2. 右键 `start-miner.bat`，选择“编辑”，填写 `WALLET`（你的 PRL 地址）和 `WORKER`（矿机名）。
 3. 双击 `start-miner.bat`。
 
-矿工退出 5 秒后会自动重启。要停止，关闭窗口或按 `Ctrl+C`。
+RTX 50 系请先安装最新的 NVIDIA 驱动。
+
+软件退出 5 秒后会自动重启。要停止，关闭窗口或按 `Ctrl+C`。
 
 手动运行：
 
@@ -115,13 +119,15 @@ docker logs -f pearl-miner
 
 </details>
 
-**满足这三点就说明正常：**
+**怎么确认在挖？** 日志里会出现这样的行，`accepted=true` 表示矿池接受了你的份额：
 
-1. 日志里列出了你要用的显卡。
-2. 日志里出现被接受的份额（accepted shares）。
-3. 在 [pearlfortune.org](https://pearlfortune.org/) 能查到你的地址。
+```text
+level=INFO component=rpc event=submit.ack id=304 accepted=true outcome=accepted
+```
 
-日本及附近地区可以试试 `jp.pearlfortune.org:443`。
+再到 [pearlfortune.org](https://pearlfortune.org/) 查询你的地址，可以看到矿机和收益。
+
+日本及附近地区可以改用 `jp.pearlfortune.org:443`。
 
 ## 常用参数
 
@@ -134,7 +140,8 @@ docker logs -f pearl-miner
 | `--algorithm quantus` | 挖 QTC，见 [QTC 教程](./QUANTUS.zh-CN.md) |
 | `--help` | 查看全部参数 |
 
-**超频（仅 Linux）**
+<details>
+<summary><b>超频（进阶，仅 Linux）</b></summary>
 
 | 参数 | 作用 |
 | --- | --- |
@@ -147,18 +154,20 @@ docker logs -f pearl-miner
 
 表里的数字只是示例，不是推荐值。只写一个值时对所有显卡生效。要分别设置，用逗号隔开，`*` 表示跳过这张卡：`--gpu-cclock '*,2400,2400'`。
 
-HiveOS 上把这些参数填在 **Extra config arguments** 里。
+使用这些参数需要 root 权限。HiveOS 上填在 **Extra config arguments** 里。
+
+</details>
 
 ## 常见问题
 
 <details>
 <summary><b>挖了矿，但没收到 PRL</b></summary>
 
-1. 看矿工日志里有没有被接受的份额。
+1. 看软件日志里有没有被接受的份额。
 2. 打开 [pearlfortune.org](https://pearlfortune.org/)，在“地址”页查询你的地址，再打开账户流水，可以看到已入账和已支付的金额。
 3. 有余额但一直没支付，请到 [Discord](https://discord.gg/s6Hpcer4rK) 提问，并附上你的收款地址。
 
-如果你挖的是三方矿池，收益由那家矿池支付。
+如果你挖的是其他矿池，收益由那家矿池支付。如果日志显示切到过备用矿池，也去那家矿池查一下。
 
 </details>
 
@@ -170,11 +179,12 @@ HiveOS 上把这些参数填在 **Extra config arguments** 里。
 </details>
 
 <details>
-<summary><b>矿工一启动就退出</b></summary>
+<summary><b>软件一启动就退出</b></summary>
 
 - 运行 `nvidia-smi`，如果报错，先修好驱动。
 - 在终端里运行同一条命令，看日志最后几行。
-- Windows 上请去掉超频参数，矿工在 Windows 上不支持。
+- 确认这些显卡上没有别的挖矿软件在跑。
+- Windows 上请去掉超频参数，软件在 Windows 上不支持。
 
 </details>
 
@@ -186,11 +196,11 @@ HiveOS 上把这些参数填在 **Extra config arguments** 里。
 </details>
 
 <details>
-<summary><b>电脑上出现了这个矿工，但不是我装的</b></summary>
+<summary><b>电脑上出现了这个软件，但不是我装的</b></summary>
 
 说明可能有人进入过你的电脑。
 
-1. 记下矿工命令行里 `--address` 后面的钱包地址。
+1. 记下软件命令行里 `--address` 后面的钱包地址。
 2. 结束进程、删除文件，再检查开机启动项和计划任务（Linux 看 cron 和 systemd）。
 3. 修改密码，删除不认识的 SSH 公钥，更新系统。
 4. 到 [Discord](https://discord.gg/s6Hpcer4rK) 或 [issue](https://github.com/pearlfortune/pearl-miner/issues) 举报这个钱包地址。
@@ -199,9 +209,7 @@ HiveOS 上把这些参数填在 **Extra config arguments** 里。
 
 ## 更多文档
 
-- [PF 矿池](./docs/pool.zh-CN.md)：地址、手续费、PPS 和 PPLNS
-- [三方矿池](./docs/third-party-pools.zh-CN.md)：用 PF Miner 连 Kryptex、Peryn、F2Pool
-- [第三方矿工](./docs/third-party-miners.zh-CN.md)：用其他矿工连 PF 矿池
-- [QTC 教程](./QUANTUS.zh-CN.md)
+- [PF 矿池地址和手续费](./docs/pool.zh-CN.md)
 - [省电设置](./docs/power-save.zh-CN.md)
 - [算力参考](./docs/hashrate.zh-CN.md)
+- [用其他挖矿软件连 PF 矿池](./docs/other-miners.zh-CN.md)

@@ -1,62 +1,29 @@
-# 用 PF Miner 连三方矿池
+# PF Miner on other pools
 
-[English](./third-party-pools.md) | [简体中文](./third-party-pools.zh-CN.md) | [返回首页](../README.zh-CN.md)
+[English](./other-pools.md) | [简体中文](./other-pools.zh-CN.md) | [Home](../README.md)
 
-PF Miner 可以连接三方 PRL 矿池，矿工抽水 **1%**。矿池另收自己的手续费，收益由矿池直接付给你。
+PF Miner also works on other PRL pools, with a **1% miner fee**. The pool charges its own fee on top and pays you directly. You need v2.4.3 or newer.
 
 > [!IMPORTANT]
-> **矿工会自动添加备用矿池。**如果 `--address` 填的是 PRL 地址，而你设置的矿池全部连不上，矿工会依次切到 PF 矿池和 Kryptex。钱包地址不变，你的矿池恢复后会自动切回。
->
-> 在备用矿池期间，收益记在备用矿池，不在你自己的矿池。
+> If your pool cannot be reached, the miner switches to a backup pool (PF Pool, then Kryptex) and goes back when your pool recovers. Earnings from that time are on the backup pool, under the same PRL address. This does not apply to F2Pool account names.
 
-需要 PF Miner v2.4.3 或更高版本，安装方法见[快速开始](../README.zh-CN.md#快速开始在-pf-矿池挖-prl)。
+## HiveOS flight sheets
 
-## HiveOS 飞行表
+**Only these two fields change:**
 
-不同矿池只有两个字段不一样：
-
-| 矿池 | `url` | `template` |
+| Pool | Pool URL (`url`) | Wallet and worker template (`template`) |
 | --- | --- | --- |
-| PF 矿池 | `global.pearlfortune.org:443` | `%WAL%` |
+| PF Pool | `global.pearlfortune.org:443` | `%WAL%` |
 | Kryptex | `stratum+ssl://prl.kryptex.network:8048` | `%WAL%.%WORKER_NAME%` |
 | Peryn | `stratum+ssl://pool.peryn.ai:3443` | `%WAL%.%WORKER_NAME%` |
 | F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | `YOUR_F2POOL_ACCOUNT.%WORKER_NAME%` |
 
-`%WAL%` 和 `%WORKER_NAME%` 保持原样，由 HiveOS 填写。F2Pool 请把 `YOUR_F2POOL_ACCOUNT` 换成你的账号名。
+Keep `%WAL%` and `%WORKER_NAME%` as they are. HiveOS fills them in. For F2Pool, replace `YOUR_F2POOL_ACCOUNT` with your account name.
 
-展开你的矿池，导入飞行表：
+To import a complete flight sheet, click your pool:
 
 <details name="flight-sheet">
-<summary><b>PF 矿池（0%）</b></summary>
-
-```json
-{
-  "name": "PF_Pearl",
-  "isFavorite": false,
-  "items": [
-    {
-      "coin": "PRL",
-      "pool_ssl": false,
-      "dpool_ssl": false,
-      "miner": "custom",
-      "miner_alt": "pearlfortune",
-      "miner_config": {
-        "url": "global.pearlfortune.org:443",
-        "miner": "pearlfortune",
-        "template": "%WAL%",
-        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz",
-        "user_config": ""
-      },
-      "pool_geo": []
-    }
-  ]
-}
-```
-
-</details>
-
-<details name="flight-sheet" open>
-<summary><b>Kryptex（1%）</b></summary>
+<summary><b>Kryptex</b></summary>
 
 ```json
 {
@@ -85,7 +52,7 @@ PF Miner 可以连接三方 PRL 矿池，矿工抽水 **1%**。矿池另收自�
 </details>
 
 <details name="flight-sheet">
-<summary><b>Peryn（1%）</b></summary>
+<summary><b>Peryn</b></summary>
 
 ```json
 {
@@ -114,7 +81,7 @@ PF Miner 可以连接三方 PRL 矿池，矿工抽水 **1%**。矿池另收自�
 </details>
 
 <details name="flight-sheet">
-<summary><b>F2Pool（1%）</b></summary>
+<summary><b>F2Pool</b></summary>
 
 ```json
 {
@@ -142,9 +109,9 @@ PF Miner 可以连接三方 PRL 矿池，矿工抽水 **1%**。矿池另收自�
 
 </details>
 
-## Linux 命令
+## Linux command
 
-<details name="command" open>
+<details name="command">
 <summary><b>Kryptex</b></summary>
 
 ```sh
@@ -178,19 +145,19 @@ PF Miner 可以连接三方 PRL 矿池，矿工抽水 **1%**。矿池另收自�
   --worker "$(hostname)"
 ```
 
-这里填 F2Pool 的挖矿账号或子账号，不是 PRL 地址。
+Use your F2Pool mining account or sub-account, not a PRL address.
 
 </details>
 
-Windows 上用 `miner.exe`，`--proxy` 和 `--address` 写法相同。用 `start-miner.bat` 的话，改 `PROXY` 和 `WALLET`。
+On Windows, use `miner.exe` with the same `--proxy` and `--address`. With `start-miner.bat`, change `PROXY` and `WALLET`.
 
-## 自己设置备用矿池
+## Set your own backup pools
 
-按优先顺序写多个矿池。某个矿池断开约 1 分钟后，矿工会换到下一个：
+List pools in order of priority. The miner moves to the next one when a pool stays down for about a minute:
 
 ```sh
 --proxy stratum+ssl://prl.kryptex.network:8048 \
 --proxy stratum+ssl://pool.peryn.ai:3443
 ```
 
-这些矿池共用同一个 `--address`。F2Pool 用的是账号名，不要和需要 PRL 地址的矿池混用。
+All of them use the same `--address`. F2Pool uses an account name, so do not mix it with pools that need a PRL address.

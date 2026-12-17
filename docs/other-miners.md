@@ -1,16 +1,15 @@
-# Third-party miners on PF Pool
+# Other miners on PF Pool
 
-[English](./third-party-miners.md) | [简体中文](./third-party-miners.zh-CN.md) | [Home](../README.md)
+[English](./other-miners.md) | [简体中文](./other-miners.zh-CN.md) | [Home](../README.md)
 
 These miners come from independent projects. Each one sets its own GPU support, miner fee and options.
 
-| | |
-| --- | --- |
-| **Global** | `global.pearlfortune.org:8888` |
-| **Japan** | `jp.pearlfortune.org:8888` |
+**Global:** `global.pearlfortune.org:8888`\
+**Japan:** `jp.pearlfortune.org:8888`
 
 - Replace `YOUR_PRL_ADDRESS` with your PRL address. Keep `%WAL%` and `%WORKER_NAME%` as they are in HiveOS.
 - Keep the `stratum+tcp://` prefix and the HiveOS SSL setting exactly as shown. Changing them can break the connection.
+- To use the Japan address, replace every `global.pearlfortune.org` in the command or flight sheet with `jp.pearlfortune.org`. Keep port `8888`.
 - The examples were tested with the versions shown. Newer versions may use different options.
 - On Windows, download the Windows package from the miner's releases page first.
 - For QTC, see the [QTC guide](../QUANTUS.md).

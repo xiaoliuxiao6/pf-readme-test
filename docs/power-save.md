@@ -38,9 +38,10 @@ Notes:
 
 - The savings above were measured with the core clock locked and a core offset set. Without a core lock the card spends the saved power on higher boost clocks, so you may see no change.
 - RTX 5060 Ti: the level is applied only on driver 615 and only when the miner itself locks the core at 3010 MHz or lower with a core offset of +499 MHz or lower.
-- If a card crashes the miner while a level is on, the next start (within 30 minutes, same boot) runs that card without the level.
+- If a card crashes with power saving on, the miner turns power saving off for that card when it starts again within 30 minutes.
 
-## Manual values
+<details>
+<summary><b>Manual values (advanced, can hang the card)</b></summary>
 
 | Flag | Setting | Range | Default |
 | --- | --- | --- | --- |
@@ -61,3 +62,5 @@ Like the other overclock flags, each takes one value for all GPUs or a comma-sep
 - The core voltage offset is the risky one: a few mV too deep hangs the card (an RTX 5080 at lock 2900 hung at −20 mV). Lower it in −5 mV steps and run each step for at least 30 minutes.
 - Values beyond what was tested are still written, with a `hidden_power_untested` warning in the log.
 - On HiveOS, add the flags to the flight sheet's **Extra config arguments**.
+
+</details>

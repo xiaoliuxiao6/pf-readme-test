@@ -2,9 +2,9 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-NVIDIA GPU miner for **Pearl (PRL)** and **Quantus (QTC)**, made by Pearl Fortune.
+An NVIDIA GPU miner for **Pearl (PRL)** and **Quantus (QTC)**.
 
-**0% miner fee on PF Pool.** Third-party Pearl pools are supported with a 1% miner fee.
+**0% miner fee on PF Pool.**
 
 [Download](https://github.com/pearlfortune/pearl-miner/releases/latest) · [Pool website](https://pearlfortune.org/) · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [Discord](https://discord.gg/s6Hpcer4rK)
 
@@ -12,19 +12,22 @@ NVIDIA GPU miner for **Pearl (PRL)** and **Quantus (QTC)**, made by Pearl Fortun
 
 | You want to | Miner fee | Guide |
 | --- | --- | --- |
-| Mine **PRL** on **PF Pool** with PF Miner (recommended) | **0%** | [Quick start](#quick-start-prl-on-pf-pool) |
-| Mine **QTC** on **PF Pool** | **0%** with PF Miner | [QTC guide](./QUANTUS.md) |
-| Use PF Miner on **Kryptex, Peryn or F2Pool** | 1% | [Third-party pools](./docs/third-party-pools.md) |
-| Use **SRBMiner, PeakMiner or another miner** on PF Pool | Set by that miner | [Third-party miners](./docs/third-party-miners.md) |
+| Mine **PRL** on **PF Pool** (recommended) | **0%** | [Quick start](#quick-start-prl-on-pf-pool) |
+| Mine **QTC** on **PF Pool** | **0%** | [QTC guide](./QUANTUS.md) |
+| Mine PRL on **Kryptex, Peryn or F2Pool** | 1% | [Other pools](./docs/other-pools.md) |
 
-The miner fee is separate from the pool fee. For PF Pool fees, see [PF Pool](./docs/pool.md).
+Every pool also charges its own fee. For PF Pool, see [addresses and fees](./docs/pool.md).
 
 ## Quick start: PRL on PF Pool
 
-You need a PRL payout address and an NVIDIA GPU. Replace `YOUR_PRL_ADDRESS` with your address, then open your system below.
+You need an NVIDIA GPU and a PRL address. If you have no address yet, install the [official Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet), create a wallet and copy the address. It starts with `prl1`.
 
-<details name="system" open>
+Replace `YOUR_PRL_ADDRESS` below with your address. **Click your system:**
+
+<details name="system">
 <summary><b>Linux</b></summary>
+
+**Tesla V100:** replace the `pick-miner.sh` line with `./miner-cuda12 \`. The other build does not support this card.
 
 ```sh
 wget -c https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -36,10 +39,9 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-`pick-miner.sh` chooses the right build for your NVIDIA driver. To choose it yourself, run `./miner-cuda13` (driver 580 or newer) or `./miner-cuda12` (older drivers).
+`pick-miner.sh` chooses the right build for your system. To choose it yourself, use `./miner-cuda13` with driver 580 or newer on Ubuntu 22.04 or newer, and `./miner-cuda12` on anything else. The RTX 50 series needs driver 575 or newer.
 
-- **RTX 50 series** needs driver 575 or newer.
-- **Tesla V100** always needs `./miner-cuda12`.
+**Keep it running:** set `WALLET_ADDRESS` in `start.sh` and run `./start.sh`. It restarts the miner 5 seconds after it exits.
 
 </details>
 
@@ -48,7 +50,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 
 1. Add your PRL wallet in HiveOS.
 2. Import this flight sheet and select the wallet.
-3. Apply it to your rig. The right build for your driver is chosen automatically.
+3. Apply it to your rig. The right build is chosen automatically. Tesla V100 needs a driver older than 580.
 
 ```json
 {
@@ -74,7 +76,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-Using another pool? Only two fields change: see [flight sheets by pool](./docs/third-party-pools.md#hiveos-flight-sheets).
+Using another pool? Only two fields change: see [flight sheets by pool](./docs/other-pools.md#hiveos-flight-sheets).
 
 </details>
 
@@ -84,6 +86,8 @@ Using another pool? Only two fields change: see [flight sheets by pool](./docs/t
 1. Download [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and extract it.
 2. Right-click `start-miner.bat`, choose **Edit**, and set `WALLET` (your PRL address) and `WORKER` (a name for this rig).
 3. Double-click `start-miner.bat`.
+
+For the RTX 50 series, install the latest NVIDIA driver first.
 
 The miner restarts 5 seconds after it exits. To stop, close the window or press `Ctrl+C`.
 
@@ -115,13 +119,15 @@ Images are on [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner).
 
 </details>
 
-**It works when:**
+**Is it working?** Look for lines like this in the log. `accepted=true` means the pool accepted your work:
 
-1. The log lists the GPUs you want to use.
-2. The log shows accepted shares.
-3. Your address shows up on [pearlfortune.org](https://pearlfortune.org/).
+```text
+level=INFO component=rpc event=submit.ack id=304 accepted=true outcome=accepted
+```
 
-In Japan or nearby, try `jp.pearlfortune.org:443`.
+Then look up your address on [pearlfortune.org](https://pearlfortune.org/) to see your rigs and earnings.
+
+In Japan or nearby, you can use `jp.pearlfortune.org:443` instead.
 
 ## Common options
 
@@ -134,7 +140,8 @@ In Japan or nearby, try `jp.pearlfortune.org:443`.
 | `--algorithm quantus` | Mine QTC. See the [QTC guide](./QUANTUS.md) |
 | `--help` | Show all options |
 
-**Overclocking (Linux only)**
+<details>
+<summary><b>Overclocking (advanced, Linux only)</b></summary>
 
 | Option | What it does |
 | --- | --- |
@@ -147,7 +154,9 @@ In Japan or nearby, try `jp.pearlfortune.org:443`.
 
 The numbers are examples, not recommended settings. One value applies to every GPU. To set GPUs one by one, separate values with commas and use `*` to skip a GPU: `--gpu-cclock '*,2400,2400'`.
 
-On HiveOS, put these options in **Extra config arguments**.
+Run the miner as root to use these options. On HiveOS, put them in **Extra config arguments**.
+
+</details>
 
 ## FAQ
 
@@ -158,7 +167,7 @@ On HiveOS, put these options in **Extra config arguments**.
 2. Open [pearlfortune.org](https://pearlfortune.org/), look up your address on the **Address** tab and open **Account Ledger**. It shows what has been credited and paid.
 3. If your balance is there but has not been paid, ask in [Discord](https://discord.gg/s6Hpcer4rK) and include your payout address.
 
-If you mine on a third-party pool, that pool handles the payout.
+If you mine on another pool, that pool handles the payout. If the log shows that the miner switched to a backup pool, check that pool too.
 
 </details>
 
@@ -174,6 +183,7 @@ Add `--gpu-devices 0,2`. The numbers are the ones `nvidia-smi` shows. To name a 
 
 - Run `nvidia-smi`. If it fails, fix the driver first.
 - Run the same command in a terminal and read the last lines of the log.
+- Make sure no other miner is running on the same GPUs.
 - On Windows, remove overclock options. The miner does not support them there.
 
 </details>
@@ -199,9 +209,7 @@ Someone may have access to your computer.
 
 ## More guides
 
-- [PF Pool](./docs/pool.md): addresses, fees, PPS and PPLNS
-- [Third-party pools](./docs/third-party-pools.md): PF Miner on Kryptex, Peryn and F2Pool
-- [Third-party miners](./docs/third-party-miners.md): other miners on PF Pool
-- [QTC guide](./QUANTUS.md)
+- [PF Pool addresses and fees](./docs/pool.md)
 - [Power saving](./docs/power-save.md)
 - [Hashrate reference](./docs/hashrate.md)
+- [Other miners on PF Pool](./docs/other-miners.md)
