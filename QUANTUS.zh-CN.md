@@ -6,7 +6,7 @@
 
 - [官方网站](https://pearlfortune.org/)
 - [Discord](https://discord.gg/s6Hpcer4rK)
-- [PF Miner与版本发布](https://github.com/pearlfortune/pearl-miner)
+- [PF Miner 下载和版本发布](https://github.com/pearlfortune/pearl-miner)
 
 ## 快速开始
 
