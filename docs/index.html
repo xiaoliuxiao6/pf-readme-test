@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PF Miner 启动命令</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3EBDD,#211c18);--ink:light-dark(#14110F,#F3EBDD);--mut:light-dark(#655a4e,#b3a693);--line:light-dark(#cdbfa8,#4a4139);--field:light-dark(#fffdf8,#14110F);--bad:light-dark(#a3271a,#ff9d8c);--out:light-dark(#14110F,#0b0908);--on:#F3EBDD;--dim:#b3a693;--rule:#3a342e;--ok:#8fe0a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh}
+form{padding:40px clamp(16px,4vw,56px) 48px;max-width:640px;width:100%;justify-self:end}
+.out{background:var(--out);color:var(--on);padding:40px clamp(16px,4vw,56px) 48px}
+.out>div{max-width:760px}
+header{display:flex;align-items:center;gap:12px;margin:0 0 28px}
+header svg{width:52px;height:52px;margin-left:-8px;flex:none}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend,.lab{font-weight:600;padding:0;margin:0 0 8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:disabled+span{opacity:.45;cursor:not-allowed}
+.seg input:focus-visible+span,input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+input[type=text],input[type=number]{width:100%;min-height:44px;padding:8px 12px;font:16px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px}
+.hint{margin:6px 0 0;font-size:14px;color:var(--mut)}.hint.bad{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:20px ui-monospace,monospace;width:16px}details[open] summary::before{content:"−"}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.grid label{font-size:14px}.grid input{margin-top:4px}
+[hidden]{display:none!important}
+.fee{display:flex;align-items:baseline;gap:14px;margin:0 0 4px}.fee b{font-size:64px;line-height:1;letter-spacing:-.03em}.fee span{font-size:18px;color:var(--dim)}
+.sub{color:var(--dim);margin:0 0 28px;font-size:15px}
+.step{margin:0 0 24px}.step h2{font-size:17px;margin:0 0 10px;line-height:1.4}
+.box{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#1c1815}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--rule);color:var(--dim);font-size:14px}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:44px;padding:0 18px;border:0;border-radius:7px;background:var(--on);color:#14110F;cursor:pointer}
+pre{margin:0;padding:16px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.json{white-space:pre;overflow-x:auto;max-height:340px}
+mark{background:none;color:#ffc56b}
+.out a{color:var(--on)}.note{color:var(--dim);font-size:15px;margin:10px 0 0}
+.done{border-top:1px solid var(--rule);padding-top:20px;margin:24px 0 0}.done code{color:var(--ok);font:15px ui-monospace,Menlo,monospace}
+@media(max-width:860px){main{display:block}form{max-width:none;padding-top:24px;padding-bottom:20px}.out{padding-top:28px}header{margin-bottom:20px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<form id="f" autocomplete="off">
+  <header>
+    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 32C15.8 21.1 26.4 17.7 32.3 30.7C38.5 44.3 48.2 42.9 48.2 32.1C48.2 21.1 37.8 18.4 31.7 31.3C25.8 43.8 15.8 42.6 15.8 32Z" stroke="var(--ink)" stroke-width="5.4"/><path d="M37.3 26.8C35.7 28.3 34 29.9 32.3 31.7C30.6 33.4 28.9 35.1 27.1 36.8" stroke="var(--bg)" stroke-width="6.6"/><path d="M15.8 32C15.8 21.1 26.4 17.7 32.3 30.7C38.5 44.3 48.2 42.9 48.2 32.1" stroke="var(--ink)" stroke-width="5.4"/></svg>
+    <h1>PF Miner 启动命令</h1>
+  </header>
+  <fieldset><legend>挖什么</legend><div class="seg" id="coin"></div></fieldset>
+  <fieldset><legend>系统</legend><div class="seg" id="os"></div></fieldset>
+  <fieldset id="poolSet"><legend>矿池</legend><div class="seg" id="pool"></div></fieldset>
+  <fieldset id="addrSet"><label class="lab" for="addr" id="addrLab"></label><input type="text" id="addr" spellcheck="false" autocapitalize="off"><p class="hint" id="addrHint" aria-live="polite"></p></fieldset>
+  <fieldset id="workSet"><label class="lab" for="worker">矿机名</label><input type="text" id="worker" maxlength="32" spellcheck="false" autocapitalize="off"><p class="hint" id="workHint"></p></fieldset>
+  <label class="check" id="oldSet"><input type="checkbox" id="old"><span id="oldLab"></span></label>
+  <details id="oc"><summary>功耗和超频</summary>
+    <div class="grid">
+      <label>功耗上限（W）<input type="number" id="pl" min="1" max="1000" placeholder="不设"></label>
+      <label>核心频率（MHz）<input type="number" id="cc" min="1" max="4000" placeholder="不设"></label>
+      <label>核心偏移（MHz）<input type="number" id="co" min="-1000" max="1000" placeholder="不设"></label>
+      <label>显存频率（MHz）<input type="number" id="mc" min="1" max="20000" placeholder="不设"></label>
+    </div>
+    <p class="hint">对所有显卡生效，需要 root。</p>
+  </details>
+</form>
+<section class="out" aria-label="启动命令"><div>
+  <p class="fee"><b id="fee"></b><span>软件抽水</span></p>
+  <p class="sub" id="feeSub"></p>
+  <div id="steps"></div>
+  <p class="done">看到 <code>accepted=true</code> 就是挖上了。<span id="after"></span></p>
+</div></section>
+</main>
+<script>{
+const V='2.4.7',REL=`https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`,TGZ=`pearlfortune-v${V}.tar.gz`,ZIP=`miner-windows-v${V}.zip`;
+const PF={id:'pf',n:'PF 矿池',url:['global.pearlfortune.org:443'],fee:0,site:1};
+const COINS={
+ prl:{n:'PRL',alg:'',ph:'YOUR_PRL_ADDRESS',ex:'prl1 开头',pools:[PF,{...PF,id:'pfjp',n:'PF 日本',url:['jp.pearlfortune.org:443']},
+   {id:'kx',n:'Kryptex',url:['stratum+ssl://prl.kryptex.network:8048'],fee:1},{id:'py',n:'Peryn',url:['stratum+ssl://pool.peryn.ai:3443'],fee:1},
+   {id:'f2',n:'F2Pool',url:['stratum+tcp://pearl.f2pool.com:5500'],fee:1,acct:1}],old:'显卡是 Tesla V100',bat:'start-miner.bat'},
+ qtc:{n:'QTC',alg:'quantus',ph:'YOUR_QTC_ADDRESS',ex:'qz 开头',pools:[{...PF,url:['quantus.pearlfortune.org:7000']}],old:'显卡是 RTX 20、GTX 16 / 10、CMP、V100 或 H100',bat:'start-qtc.bat'},
+ prox:{n:'PROX',alg:'proxima',ph:'YOUR_PROX_ADDRESS',ex:'0x 加 64 位十六进制',pools:[{id:'il',n:'InnovLab',url:['fast-hk1.innovlab.cc:19701','fast-hk2.innovlab.cc:19701','hk.innovlab.cc:19701'],fee:1}],old:'显卡是 Tesla V100',noOC:1,only:['linux','docker']}};
+const OSES={linux:'Linux',windows:'Windows',hive:'HiveOS',docker:'Docker'};
+const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x in e?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+let st={coin:'prl',os:'linux',pool:'pf',addr:{},worker:'',old:false,pl:'',cc:'',co:'',mc:''};
+try{const s=JSON.parse(localStorage.getItem('pfcmd')||'{}');if(COINS[s.coin]&&OSES[s.os])st={...st,...s,addr:{...s.addr}}}catch(e){}
+
+// PRL 地址自带校验位(bech32m),错一个字就能发现
+function bech(a){a=a.toLowerCase();const A='qpzry9x8gf2tvdw0s3jn54khce6mua7l',G=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3];let c=1;
+ const p=v=>{const t=c>>>25;c=((c&0x1ffffff)<<5)^v;G.forEach((g,i)=>{if(t>>i&1)c^=g})};
+ for(const h of 'prl')p(h.charCodeAt(0)>>5);p(0);for(const h of 'prl')p(h.charCodeAt(0)&31);
+ for(const h of a.slice(4)){const i=A.indexOf(h);if(i<0)return false;p(i)}return (c>>>0)===0x2bc830a3}
+function check(coin,pool,a){
+ if(!a)return '';
+ if(pool.acct)return /^[A-Za-z0-9_-]{2,40}$/.test(a)?'ok':'账号只能有字母、数字、横线和下划线';
+ if(coin==='prl')return !/^prl1/i.test(a)?'PRL 地址以 prl1 开头':a.length<40||!bech(a)?'地址不对，检查有没有抄错或漏字':'ok';
+ if(coin==='qtc')return /^qz[1-9A-HJ-NP-Za-km-z]{40,60}$/.test(a)?'ok':'QTC 地址以 qz 开头，检查有没有抄错或漏字';
+ return /^(0x)?[0-9a-fA-F]{64}$/.test(a)?'ok':'PROX 地址是 64 位十六进制，可以带 0x'}
+
+function seg(box,name,items,cur){$(box).replaceChildren(...items.map(([v,t,off])=>el('label',{title:off||''},el('input',{type:'radio',name,value:v,checked:v===cur,disabled:!!off}),el('span',{},t))))}
+function block(title,lang,text,ph,json){
+ const pre=el('pre',{className:json?'json':''});text.split(ph).forEach((t,i)=>{if(i)pre.append(el('mark',{},ph));pre.append(t)});
+ const b=el('button',{type:'button'},'复制');b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='已复制'}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，请按复制键'}setTimeout(()=>b.textContent='复制',1800)};
+ return el('div',{className:'step'},el('h2',{},title),el('div',{className:'box'},el('div',{className:'bar'},el('span',{},lang),b),pre))}
+const text=(t,...k)=>el('div',{className:'step'},el('h2',{},t),...k);
+const link=(t,h)=>el('a',{href:h,target:'_blank',rel:'noopener'},t);
+
+function draw(){
+ const c=COINS[st.coin];if(c.only&&!c.only.includes(st.os))st.os='linux';
+ const p=c.pools.find(x=>x.id===st.pool)||c.pools[0];st.pool=p.id;
+ const ph=p.acct?'YOUR_F2POOL_ACCOUNT':c.ph,raw=(st.addr[p.acct?'f2':st.coin]||'').trim(),ck=check(st.coin,p,raw),addr=ck==='ok'?raw:ph;
+ const hive=st.os==='hive',win=st.os==='windows',linux=st.os==='linux',wOK=/^[A-Za-z0-9_.-]*$/.test(st.worker),w=wOK?st.worker:'';
+ seg('coin','coin',Object.entries(COINS).map(([k,v])=>[k,v.n]),st.coin);
+ seg('os','os',Object.entries(OSES).map(([k,v])=>[k,v,c.only&&!c.only.includes(k)?'暂时没有教程':'']),st.os);
+ seg('pool','pool',c.pools.map(x=>[x.id,x.n]),p.id);
+ $('addrSet').hidden=hive&&!p.acct;$('addrLab').textContent=p.acct?'F2Pool 账号':c.n+' 收款地址';
+ if($('addr').value.trim()!==raw)$('addr').value=raw;$('addr').placeholder=p.acct?'账号名':c.ex;
+ $('addrHint').className='hint'+(ck&&ck!=='ok'?' bad':'');$('addrHint').textContent=ck==='ok'?(st.coin==='prl'&&!p.acct?'地址正确':'格式正确'):ck||'只在你的浏览器里使用，不会上传。';
+ $('workSet').hidden=hive;if($('worker').value!==st.worker)$('worker').value=st.worker;$('worker').placeholder=win?'rig01':'不填就用主机名';
+ $('workHint').textContent=wOK?'':'只能用英文字母、数字、点、横线和下划线';$('workHint').className='hint bad';$('workHint').hidden=wOK;
+ $('oldSet').hidden=!linux;$('oldLab').textContent=c.old;$('old').checked=st.old;
+ $('oc').hidden=!linux||!!c.noOC;for(const k of['pl','cc','co','mc'])if($(k).value!==String(st[k]))$(k).value=st[k];
+ $('fee').textContent=p.fee+'%';$('feeSub').textContent=`${c.n} · ${p.n}。矿池另收手续费。`;
+ const alg=c.alg?[`--algorithm ${c.alg}`]:[],args=[...alg,...p.url.map(u=>`--proxy ${u}`),`--address ${addr}`,`--worker ${w||'"$(hostname)"'}`],out=[];
+ if(linux){
+  if(!c.noOC)for(const[k,f]of[['pl','plimit'],['cc','cclock'],['co','coffset'],['mc','mclock']])if(/^-?\d{1,5}$/.test(st[k]))args.push(`--gpu-${f} ${st[k]}`);
+  out.push(block('1. 下载','终端',`wget ${REL}${TGZ}\ntar xzf ${TGZ} && cd pearlfortune`,ph),
+   block('2. 启动','终端',[st.old?'./miner-cuda12':'"$(./pick-miner.sh)"',...args].join(' \\\n  '),ph),el('p',{className:'note'},'关掉终端就会停。要一直跑，放进 screen。'));
+ }else if(win){
+  out.push(text('1. 下载并解压',link(ZIP,REL+ZIP)),block(`2. 右键编辑 ${c.bat}，换掉开头三行`,c.bat,`set "WALLET=${addr}"\nset "WORKER=${w||'rig01'}"\nset "PROXY=${p.url[0]}"`,ph),text(`3. 双击 ${c.bat}`));
+ }else if(hive){
+  const t=p.acct?`${addr}.%WORKER_NAME%`:p.site?'%WAL%':'%WAL%.%WORKER_NAME%',name=(p.id==='pf'||p.id==='pfjp'?'PF':p.n)+'_'+c.n;
+  const j={name,isFavorite:false,items:[{coin:c.n,pool_ssl:false,dpool_ssl:false,miner:'custom',miner_alt:'pearlfortune',miner_config:{url:p.url[0],miner:'pearlfortune',template:t,install_url:REL+TGZ,user_config:alg.join(' ')},pool_geo:[]}]};
+  out.push(text(`1. 在 HiveOS 添加 ${c.n} 钱包`),block('2. 导入飞行表，应用到矿机','飞行表',JSON.stringify(j,null,2),ph,true));
+  if(st.coin==='prl')out.push(el('p',{className:'note'},'Tesla V100 要用低于 580 的驱动。'));
+ }else{
+  out.push(text('1. 安装',link('NVIDIA Container Toolkit','https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html')),
+   block('2. 启动','终端',['docker run -d',`--name pearl-miner${st.coin==='prl'?'':'-'+st.coin}`,'--restart unless-stopped','--gpus all',`pearlfortune/pearl-miner:v${V}`,...args].join(' \\\n  '),ph));
+ }
+ $('steps').replaceChildren(...out);
+ $('after').replaceChildren(...(p.site?['再到 ',link('pearlfortune.org','https://pearlfortune.org/'),' 查地址，能看到算力和收益。']:[`收益在 ${p.n} 查。`]));
+ try{localStorage.setItem('pfcmd',JSON.stringify(st))}catch(e){}
+}
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('input',e=>{const t=e.target,foc=t.type==='radio'&&t.name;
+ if(foc)st[t.name]=t.value;else if(t.id==='addr')st.addr[st.pool==='f2'&&st.coin==='prl'?'f2':st.coin]=t.value;else if(t.id==='old')st.old=t.checked;else st[t.id]=t.value.trim();
+ draw();if(foc)document.querySelector(`input[name=${foc}]:checked`).focus()});
+draw();
+}</script>
+</body>
+</html>

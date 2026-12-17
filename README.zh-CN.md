@@ -26,6 +26,8 @@ NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
 
 ## 启动
 
+**[打开命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)**：选币种、系统和矿池，填地址，直接复制命令。
+
 ```sh
 # PRL
 "$(./pick-miner.sh)" --proxy global.pearlfortune.org:443 --address YOUR_PRL_ADDRESS
