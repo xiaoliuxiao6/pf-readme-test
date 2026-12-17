@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<title>PF Miner 启动命令</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,pre{margin:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+button,select,input:not([type=checkbox],[type=radio]),summary,a,.check{min-height:46px}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;border:0;padding:0 14px;font-weight:600}
+a{max-width:100%;display:inline-block;line-height:46px;color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{vertical-align:middle;flex:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flex,.bar,summary,.check{display:flex;align-items:center;gap:10px}
+.bar,summary{justify-content:space-between}
+summary{list-style:none;font-weight:600;user-select:none}
+summary::-webkit-details-marker{display:none}
+details[open]>summary>.icon{transform:rotate(180deg)}
+input:not([type=checkbox],[type=radio]),select{width:100%;background:var(--field);border:1px solid var(--rule);border-radius:var(--radius);padding:0 13px;height:48px}
+input::placeholder{color:var(--hint);opacity:1}
+input[aria-invalid=true]{border-color:var(--red)}
+.error{font-size:13px;color:var(--red);margin-top:5px}
+.error:empty{display:none}
+.check{position:relative;cursor:pointer;flex-wrap:wrap;gap:7px;padding:10px 0 10px 30px}
+.check input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;opacity:0}
+.box{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:1.5px solid var(--muted);border-radius:4px;width:20px;height:20px;pointer-events:none}
+.box .icon{display:none;width:17px;height:17px;stroke-width:3}
+.check input:checked+.box{background:var(--accent);color:var(--field);border-color:var(--accent)}
+.check input:checked+.box .icon{display:block}
+.check input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:3px}
+.check small{color:var(--muted);font-size:13px}
+.oc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oc label,.worker label,.address label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.unit{position:relative}
+.unit span{position:absolute;right:12px;top:13px;font-size:13px;color:var(--muted);pointer-events:none}
+.unit input:not([type=checkbox],[type=radio]){padding-right:48px}
+pre,code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre b{font-weight:500}
+pre em{font-style:normal}
+pre mark{background:none;color:var(--value)}
+pre .missing{color:var(--missing);background:var(--wash)}
+pre:focus-visible{outline-offset:-3px}
+.copy{max-width:100%;white-space:nowrap}
+.copy [aria-live]{display:inline-flex;align-items:center;min-height:44px}
+#before,#after,#success,#notice{overflow-wrap:anywhere;font-size:14px}
+#before:empty,#after:empty,#notice:empty{display:none}
+#success code{color:var(--ok);font-weight:bold}
+#success .icon{margin-right:6px;color:var(--ok)}
+@media(max-width:600px){
+input:not([type=checkbox],[type=radio]),select{font-size:16px}
+.check small{width:100%}
+}
+
+:root{--bg:#f6f3ea;--ink:#26241e;--muted:#6c695e;--hint:#817e74;--accent:#bd3e0d;--orange:#ff6429;--focus:#2668c4;--field:#fffefa;--rule:#c9c5b9;--radius:7px;--ok:#337255;--red:#b33018;--missing:#9f380c;--wash:#ffe4c3;--value:#056c53}
+body{background-color:var(--bg);background-image:radial-gradient(#76603a13 .8px,transparent .9px);background-size:5px 5px}
+header,main{width:min(1100px,91%);margin:auto}
+header{height:86px;border-bottom:2px solid var(--ink)}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px}
+.logo svg{color:var(--orange)}
+#version{align-self:center;letter-spacing:0;font:13px monospace;color:var(--muted)}
+.device{font-size:13px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:7%;align-items:start;padding:56px 0 70px}
+h1{font-size:45px;line-height:1.3;letter-spacing:1px;font-family:"Songti SC","STSong","SimSun",serif;font-weight:900}
+.intro{font-size:15px;color:var(--muted);margin:10px 0 32px}
+.step{border-top:1px solid var(--rule)}
+.step:last-child{border-bottom:1px solid var(--rule)}
+.toggle{display:flex;width:100%;min-height:68px;justify-content:flex-start;text-align:left;padding:0;gap:12px;font-size:17px}
+.toggle .num{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;font:600 15px Georgia,serif;flex:none}
+.toggle[aria-expanded=true] .num{background:var(--ink);color:white}
+.toggle:hover .num{border-color:var(--accent);color:var(--accent);background:#ffede4}
+.toggle .value{margin-left:auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:54%;font-weight:500}
+.toggle .icon{width:18px;height:18px}
+.toggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+.body{padding:4px 2px 23px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.options button{position:relative;background:#fffefa;border:1px solid var(--rule);border-radius:9px;min-height:56px}
+.options button:hover{border-color:var(--ink)}
+.options [aria-pressed=true]{background:#ffeadb;border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.options .icon{display:none;color:var(--accent);width:18px;height:18px;stroke-width:3}
+.options [aria-pressed=true] .icon{display:inline-block}
+#coin{grid-template-columns:repeat(3,minmax(0,1fr))}
+#coin button{flex-direction:column;padding:16px 0 12px;gap:6px;font-size:17px;letter-spacing:.5px}
+#coin .icon{position:absolute;right:6px;top:6px}
+.medal{width:68px;height:62px}
+#pool{grid-template-columns:100%;gap:7px}
+#pool button{justify-content:flex-start;font-size:14px;padding:0 13px;min-height:48px}
+#pool small{margin-left:auto;color:var(--muted);font-weight:400;font-size:13px}
+.next{margin:17px 0 0 auto;display:flex;background:var(--ink);color:white;padding:0 19px;border-radius:24px;gap:14px;font-size:14px}
+.next:hover{background:#49473e}
+.next .icon{width:18px}
+#advanced{margin-top:10px}
+summary{font-size:14px}
+summary .icon{width:18px}
+.worker{margin:8px 0}
+#hiveNote{font-size:14px;color:var(--muted)}
+.sheet{position:sticky;top:22px;min-width:0;background:#fffefa;box-shadow:0 2px 3px #53422d10,0 10px 32px #66553814,0 24px 60px -34px #66553830;padding:27px 32px 24px;border-top:5px solid var(--orange)}
+.sheet:after{content:"";position:absolute;bottom:-10px;left:0;right:0;height:11px;background:linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/18px 11px,linear-gradient(225deg,#fffefa 50%,transparent 51%) 0 0/18px 11px}
+.paperhead{margin-bottom:15px}
+h2{font-size:22px;overflow-wrap:anywhere;line-height:1.4}
+.barcode{flex:none;width:84px;height:28px;background:repeating-linear-gradient(90deg,#27271e 0 1px,transparent 1px 4px,#27271e 4px 6px,transparent 6px 7px,#27271e 7px 8px,transparent 8px 10px,#27271e 10px 14px,transparent 14px 16px,#27271e 16px 18px,transparent 18px 21px)}
+.ticket{font-size:14px;flex-wrap:wrap;padding-bottom:17px;gap:5px 12px;color:var(--muted)}
+#fee{color:var(--ok);font-weight:600}
+#before{padding:12px 0;border-top:1px dashed var(--rule)}
+#output{padding:20px 0;font-size:14px;line-height:1.85;max-height:50vh;overflow:auto;border-block:1px dashed #aaa494;color:#403d37}
+pre b{color:#171611;font-weight:700}
+pre em{color:#865834}
+pre mark{font-weight:600}
+#notice{margin-top:13px;color:var(--accent);font-size:13px}
+#fill{font-size:14px;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:4px;margin-bottom:-6px}
+#fill .icon{width:16px}
+.copy{display:flex;width:100%;margin:17px 0;min-height:54px;background:#cf410d;color:white;border-radius:7px;font-size:17px}
+#after{margin-top:18px;line-height:1.8;color:var(--muted)}
+#success{margin-top:4px;color:#544f46}
+@media(max-width:980px){
+main{gap:4%;padding-top:36px}.sheet{padding:21px 20px}#output{font-size:13px}
+.toggle{font-size:15px;gap:8px}.toggle .value{font-size:13px}
+.options{gap:8px}
+}
+@media(max-width:800px){
+header,main{width:min(92%,590px)}
+main{grid-template-columns:100%;gap:28px;padding-top:28px}
+header{height:68px}h1{font-size:35px}.intro{margin:6px 0 23px;font-size:14px}
+.sheet{position:static}.toggle{min-height:60px}.logo{font-size:22px}
+}
+@media(max-width:480px){
+header{height:60px}.logo{font-size:19px;gap:6px}.logo svg{width:30px}
+#version,.device{font-size:12px}.device{gap:5px}
+#coin button{font-size:15px}.medal{width:55px;height:51px}
+.sheet{padding:18px 16px}.barcode{width:55px;height:24px}
+h2{font-size:18px}#output{font-size:12px}
+.ticket{font-size:13px}.toggle .num{width:25px;height:25px}
+#success,#after,#before{font-size:13px}
+.options button{padding:0 8px;gap:4px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gpu" viewBox="0 0 24 24"><path d="M2 4v16m0-14h19v11H2m4 0v3h8v-3"/><circle cx="15" cy="11.5" r="3"/><path d="M6 10h2m-2 3h2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V7H5c-3 0-3-4 0-4h13v4M3 5v14q0 2 2 2h15v-5"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="medal" viewBox="0 0 78 72">
+<g stroke="#28251e" stroke-width="2" transform="rotate(-23 39 36)">
+<ellipse cx="37" cy="39" rx="30" ry="26" fill="#fefbe8"/>
+<path d="M10.599999999999998 51.349315770519425l3-7"/><path d="M15 56.676600980454985l3-7"/><path d="M19.4 60.055541366163496l3-7"/><path d="M23.799999999999997 62.34794209346939l3-7"/><path d="M28.2 63.856265921404116l3-7"/><path d="M32.6 64.71883529417475l3-7"/><path d="M37 65l3-7"/><path d="M41.4 64.71883529417475l3-7"/><path d="M45.8 63.856265921404116l3-7"/><path d="M50.2 62.34794209346939l3-7"/><path d="M54.6 60.055541366163496l3-7"/><path d="M59 56.676600980454985l3-7"/><path d="M63.400000000000006 51.349315770519425l3-7"/>
+<ellipse cx="40" cy="32" rx="30" ry="26" fill="currentColor"/>
+<ellipse cx="40" cy="32" rx="24" ry="20" fill="none" stroke-width="1.4"/>
+<path d="M22 19Q33 8 51 13" stroke="#fff9df" stroke-width="2.5" fill="none"/>
+</g></symbol>
+</defs></svg>
+<header class="bar"><div class="logo flex">
+<svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M20 0v15" transform="rotate(0 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(30 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(60 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(90 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(120 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(150 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(180 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(210 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(240 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(270 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(300 20 20)" stroke="currentColor" stroke-width="5"/><path d="M20 0v15" transform="rotate(330 20 20)" stroke="currentColor" stroke-width="5"/>
+</svg>PF Miner<span id="version"></span></div><span class="device flex"><svg aria-hidden="true" class="icon"><use href="#gpu"/></svg>NVIDIA 显卡</span></header>
+<main>
+<section class="steps" aria-label="参数设置">
+<h1>启动命令</h1>
+<p class="intro">按顺序设置，或直接展开要修改的一步。</p>
+<div class="step">
+<button class="toggle" id="toggle-coin" aria-controls="body-coin" aria-expanded="true">
+<span class="num">1</span>选择币种<span id="value-coin" class="value"></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></button>
+<div class="body" id="body-coin" >
+<div class="options" id="coin" role="group" aria-labelledby="toggle-coin"></div>
+<button class="next" data-next="os">下一步<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+</div></div>
+<div class="step">
+<button class="toggle" id="toggle-os" aria-controls="body-os" aria-expanded="false">
+<span class="num">2</span>选择系统<span id="value-os" class="value"></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></button>
+<div class="body" id="body-os" hidden>
+<div class="options" id="os" role="group" aria-labelledby="toggle-os"></div>
+<button class="next" data-next="pool">下一步<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+</div></div>
+<div class="step">
+<button class="toggle" id="toggle-pool" aria-controls="body-pool" aria-expanded="false">
+<span class="num">3</span>选择矿池<span id="value-pool" class="value"></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></button>
+<div class="body" id="body-pool" hidden>
+<div class="options" id="pool" role="group" aria-labelledby="toggle-pool"></div>
+<button class="next" data-next="receive">下一步<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+</div></div>
+<div class="step">
+<button class="toggle" id="toggle-receive" aria-controls="body-receive" aria-expanded="false">
+<span class="num">4</span>收款与矿机<span id="value-receive" class="value"></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></button>
+<div class="body" id="body-receive" hidden>
+<p id="hiveNote">使用 HiveOS 钱包，无需填写地址。</p>
+<div class="address" id="address"><label for="addr" id="addrLabel"></label><input id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="addrError"><p role="alert" class="error" id="addrError"></p></div>
+<details id="advanced"><summary><span id="extras"></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></summary>
+<div class="worker" id="workerRow"><label for="worker">矿机名（选填）</label><input id="worker" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="workerError"><p role="alert" class="error" id="workerError"></p></div><label class="check" id="oldRow"><input type="checkbox" id="old"><span class="box"><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></span>显卡是旧型号<small id="models"></small></label>
+<div class="oc" id="oc"></div></details>
+<button class="next" data-next="output">查看结果<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+</div></div>
+</section>
+<section class="sheet">
+<div class="bar paperhead"><h2 id="lang"></h2><span class="barcode" aria-hidden="true"></span></div>
+<div class="bar ticket"><span id="summary"></span><span id="fee"></span></div>
+<div id="before"></div>
+<pre id="output" tabindex="0" aria-labelledby="lang"></pre>
+<p id="notice"></p>
+<button id="fill"><span id="fillText"></span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+<button class="copy" id="copyBtn"><svg aria-hidden="true" class="icon"><use href="#files"/></svg><span id="copyText" aria-live="polite">复制命令</span></button>
+<p id="after"></p>
+<p id="success"></p>
+</section>
+</main>
+<script src="core.js"></script>
+<script>
+let result;
+const entries = Object.entries;
+const icon = name => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href','#'+name);
+  svg.append(use);
+  return svg;
+};
+const optionsFor = (key,r) => {
+  if (key==='coin') return entries(COINS).map(([id,c])=>[id,c.n]);
+  if (key==='os') return entries(OSES).filter(([id])=>!r.c.only || r.c.only.includes(id));
+  return entries(r.c.pools).map(([id,p])=>[id,p.n,p.fee]);
+};
+function fieldError(id, message) {
+  $(id).setAttribute('aria-invalid',String(!!message));
+  if ($(id+'Error').textContent!==message) $(id+'Error').textContent=message;
+}
+for (const [key,[name,unit]] of entries(OC)) {
+  const input=el('input',{id:key,autocomplete:'off','aria-describedby':key+'Error',placeholder:'默认'});
+  $('oc').append(el('div',{},el('label',{htmlFor:key},name),
+    el('div',{className:'unit'},input,el('span',{},unit)),
+    el('p',{className:'error',id:key+'Error',role:'alert'})));
+  input.oninput=()=>{st[key]=input.value; refresh()};
+}
+$('addr').oninput=e=>{st.addr[addrKey()]=e.target.value;refresh()};
+$('worker').oninput=e=>{st.worker=e.target.value;refresh()};
+$('old').onchange=e=>{st.old=e.target.checked;refresh()};
+function sync(id,value){
+  if ($(id).value!==value) $(id).value=value;
+}
+function renderCode(r){
+  const frag=document.createDocumentFragment();
+  for (const part of r.code) {
+    if (typeof part!=='string') {
+      frag.append(el('mark',{className:part.k==='addr'&&!r.ready?'missing':part.k},part.v));
+      continue;
+    }
+    for (const token of part.split(/(\n|--[\w-]+|\b(?:wget|tar|cd|docker|set)\b)/g)){
+      if (!token) continue;
+      if (token.startsWith('--')) frag.append(el('em',{},token));
+      else if (/^(wget|tar|cd|docker|set)$/.test(token)) frag.append(el('b',{},token));
+      else frag.append(token);
+    }
+  }
+  $('output').replaceChildren(frag);
+}
+function refresh(){
+  const r=build();
+  const changed=!result || result.c!==r.c || result.os!==r.os || result.p!==r.p;
+  if (changed){
+    $('fee').textContent='软件抽水 '+r.p.fee+'%';
+    $('address').hidden=!r.needAddr;
+    $('addrLabel').textContent=r.label;
+    $('addr').placeholder=r.p.acct?'输入 F2Pool 账号':'输入地址，'+r.c.ex;
+    $('workerRow').hidden=!r.needWorker;
+    $('worker').placeholder=r.os==='windows'?'默认 rig01':'默认使用主机名';
+    $('oldRow').hidden=!r.canOld;
+    $('models').textContent=r.c.old;
+    $('oc').hidden=!r.canOC;
+    $('advanced').hidden=!r.needWorker&&!r.canOld;
+    $('before').replaceChildren(...before(r.before));
+    $('after').textContent=r.after;
+    $('success').replaceChildren(icon('done'),...success(r.p));
+    $('lang').textContent=r.os==='hive'?r.lang+' JSON':r.lang+(r.lang==='终端'?'命令':'');
+  }
+  sync('addr',st.addr[addrKey()]??'');
+  sync('worker',st.worker);
+  $('old').checked=st.old;
+  for (const key of Object.keys(OC)){
+    sync(key,st[key]);
+    const used=r.code.some(part=>part.k===key);
+    fieldError(key,r.canOC && st[key] && !used?'请输入最多五位的整数':'');
+  }
+  fieldError('addr',r.needAddr?r.err:'');
+  fieldError('worker',r.needWorker?r.wErr:'');
+  if (!result || result.text!==r.text) {
+    renderCode(r);
+    clearTimeout($('copyText').tm);
+    delete $('copyText').dataset.t;
+    $('copyText').textContent=r.os==='hive'?'复制飞行表':r.os==='windows'?'复制三行':'复制命令';
+  }
+  $('notice').textContent=!r.ready?'运行前请替换 '+r.ph+(r.needWorker&&r.wErr?'，矿机名已用默认值。':'。'):
+    r.needWorker&&r.wErr?'矿机名有误，已使用默认值。':'';
+  display(r,changed);
+  result=r;
+}
+$('copyBtn').onclick=()=>copy($('copyText'),result.text,$('output'));
+
+$('version').textContent='v'+V;
+const steps=['coin','os','pool','receive'];
+function showStep(key,advance){
+  for(const step of steps){
+    $('toggle-'+step).setAttribute('aria-expanded',String(step===key));
+    $('body-'+step).hidden=step!==key;
+  }
+  if(advance){
+    const target=key==='receive'&&result.needAddr?$('addr'):$('toggle-'+key);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
+  }
+}
+for(const key of steps){
+  $('toggle-'+key).onclick=()=>showStep($('body-'+key).hidden?key:null,false);
+}
+for(const next of document.querySelectorAll('.next')){
+  next.onclick=()=>{
+    if(next.dataset.next==='output'){
+      $('copyBtn').focus({preventScroll:true});
+      document.querySelector('.sheet').scrollIntoView({block:'nearest'});
+    } else showStep(next.dataset.next,true);
+  };
+}
+$('fill').onclick=()=>showStep('receive',true);
+function medal(id){
+  const svg=icon('medal');
+  svg.setAttribute('class','medal');
+  svg.setAttribute('viewBox','0 0 78 72');
+  svg.style.color={prl:'#ff905b',qtc:'#ffd052',prox:'#a3cbb8'}[id];
+  const glyph=document.createElementNS(svg.namespaceURI,'path');
+  glyph.setAttribute('transform','rotate(-23 39 36)');
+  glyph.setAttribute('fill','#28251e');
+  glyph.setAttribute('fill-rule','evenodd');
+  glyph.setAttribute('d',{
+    prl:'M30 44 36 20H48C61 20 55 36 45 36H39L37 44ZM40 31H45C50 31 51 25 47 25H42Z',
+    qtc:'M39 19a13 13 0 1 0 .01 26A13 13 0 0 0 39 19M39 25a7 7 0 1 0 .01 14A7 7 0 0 0 39 25M38 34l8 12h8L45 34Z',
+    prox:'M25 44 40 18 55 44H46L40 33 34 44Z'
+  }[id]);
+  svg.append(glyph);
+  return svg;
+}
+function display(r,changed){
+  const missing=r.p.acct?'账号':'收款地址';
+  $('fill').hidden=r.ready;
+  $('fillText').textContent=(r.err?'修改':'填写')+missing;
+  $('value-receive').textContent=!r.needAddr?'使用 HiveOS 钱包':r.err?missing+'有误':!r.raw?'待填'+missing:
+    r.raw.length>16?r.raw.slice(0,7)+'…'+r.raw.slice(-5):r.raw;
+  if(!changed) return;
+  $('hiveNote').hidden=r.needAddr;
+  $('extras').textContent=r.canOC?'矿机名与显卡设置（选填）':r.canOld?'矿机名与旧显卡（选填）':'矿机名（选填）';
+  $('summary').textContent=[r.c.n,OSES[r.os],r.p.n].join(' · ');
+  for(const key of ['coin','os','pool']){
+    const box=$(key);
+    if(!result || (key!=='coin'&&r.c!==result.c)){
+      box.replaceChildren(...optionsFor(key,r).map(([id,name,fee])=>{
+        const btn=el('button',{'data-id':id});
+        if(key==='coin') btn.append(medal(id));
+        btn.append(name,icon('tick'));
+        if(key==='pool') btn.append(el('small',{},'软件抽水 '+fee+'%'));
+        btn.onclick=()=>{st[key]=id;refresh()};
+        return btn;
+      }));
+    }
+    for(const btn of box.children) btn.setAttribute('aria-pressed',btn.dataset.id===st[key]);
+    $('value-'+key).textContent={coin:r.c.n,os:OSES[r.os],pool:r.p.n}[key];
+  }
+}
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<title>PF Miner 启动命令</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,pre{margin:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+button,select,input:not([type=checkbox],[type=radio]),summary,a,.check{min-height:46px}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;border:0;padding:0 14px;font-weight:600}
+a{max-width:100%;display:inline-block;line-height:46px;color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{vertical-align:middle;flex:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flex,.bar,summary,.check{display:flex;align-items:center;gap:10px}
+.bar,summary{justify-content:space-between}
+summary{list-style:none;font-weight:600;user-select:none}
+summary::-webkit-details-marker{display:none}
+details[open]>summary>.icon{transform:rotate(180deg)}
+input:not([type=checkbox],[type=radio]),select{width:100%;background:var(--field);border:1px solid var(--rule);border-radius:var(--radius);padding:0 13px;height:48px}
+input::placeholder{color:var(--hint);opacity:1}
+input[aria-invalid=true]{border-color:var(--red)}
+.error{font-size:13px;color:var(--red);margin-top:5px}
+.error:empty{display:none}
+.check{position:relative;cursor:pointer;flex-wrap:wrap;gap:7px;padding:10px 0 10px 30px}
+.check input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;opacity:0}
+.box{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:1.5px solid var(--muted);border-radius:4px;width:20px;height:20px;pointer-events:none}
+.box .icon{display:none;width:17px;height:17px;stroke-width:3}
+.check input:checked+.box{background:var(--accent);color:var(--field);border-color:var(--accent)}
+.check input:checked+.box .icon{display:block}
+.check input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:3px}
+.check small{color:var(--muted);font-size:13px}
+.oc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oc label,.worker label,.address label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.unit{position:relative}
+.unit span{position:absolute;right:12px;top:13px;font-size:13px;color:var(--muted);pointer-events:none}
+.unit input:not([type=checkbox],[type=radio]){padding-right:48px}
+pre,code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre b{font-weight:500}
+pre em{font-style:normal}
+pre mark{background:none;color:var(--value)}
+pre .missing{color:var(--missing);background:var(--wash)}
+pre:focus-visible{outline-offset:-3px}
+.copy{max-width:100%;white-space:nowrap}
+.copy [aria-live]{display:inline-flex;align-items:center;min-height:44px}
+#before,#after,#success,#notice{overflow-wrap:anywhere;font-size:14px}
+#before:empty,#after:empty,#notice:empty{display:none}
+#success code{color:var(--ok);font-weight:bold}
+#success .icon{margin-right:6px;color:var(--ok)}
+@media(max-width:600px){
+input:not([type=checkbox],[type=radio]),select{font-size:16px}
+.check small{width:100%}
+}
+
+:root{--bg:#f5f6fc;--ink:#191d36;--accent:#5b47e8;--focus:#8372ff;--muted:#626981;--hint:#858ca3;--field:#fff;--rule:#dce0eb;--radius:10px;--ok:#008768;--red:#c32647;--missing:#ffce80;--wash:#ffbc5217;--value:#77e5c4}
+body{min-height:100vh;background:radial-gradient(ellipse 60% 44% at 73% 18%,#e9e7ff,transparent),var(--bg)}
+.wrap{width:min(1140px,92%);margin:auto}
+header{background:#ffffffd9;border-bottom:1px solid #e5e7f3}
+header .wrap{height:74px}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.7px}
+.version{color:var(--muted);background:#f0f1f8;font:500 12px/24px monospace;letter-spacing:0;padding:0 8px;border-radius:6px}
+.device{font-size:14px;color:var(--muted)}
+.device .icon{width:23px;height:23px}
+.hero{height:190px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.art{position:absolute;right:0;width:min(49%,530px);pointer-events:none}
+h1{font-size:40px;letter-spacing:-1.4px}
+.hero p{margin-top:5px;font-size:16px;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:24px;align-items:start;padding-bottom:48px}
+.panel{border:1px solid #e3e5f0;border-radius:20px;background:white;box-shadow:0 8px 24px #33305608,0 2px 5px #34326703;min-width:0}
+.config{padding:25px 28px 12px}
+h2{font-size:19px;line-height:30px;letter-spacing:-.3px}
+.config h2 .icon{color:var(--accent);width:23px;height:23px}
+.group,.address{margin-top:20px}
+.caption,.group label{font-size:14px;font-weight:600}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.choices button{border:1px solid var(--rule);border-radius:var(--radius);padding:0;position:relative;height:56px;gap:7px;font-size:16px}
+.choices button:hover{background:#f5f4ff}
+.choices [aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#f3f1ff;box-shadow:inset 0 0 0 .6px var(--accent)}
+.choices button .icon{display:none}
+.choices [aria-pressed=true] .icon{display:block;position:absolute;right:-1px;top:-1px;background:var(--accent);color:white;border-radius:0 9px 0 9px;width:16px;height:16px;padding:1px;stroke-width:3}
+.coin{display:block;width:26px;height:26px;border-radius:50%;position:relative}
+.prl{background:radial-gradient(circle at 32% 24%,white 1%,#e1d9ff 14%,#9182ff 41%,#5238cd 67%,#9b8cff 83%);box-shadow:inset -1px -1px 2px #5031bca3}
+.prl:after{content:"";position:absolute;inset:7px -2px;border-bottom:2px solid white;border-radius:50%;transform:rotate(-35deg)}
+.qtc{background:#2382ef}
+.qtc:before{content:"";position:absolute;inset:5px;border-radius:50%;border:3px solid white}
+.qtc:after{content:"";position:absolute;width:9px;height:3px;transform:rotate(48deg);right:3px;bottom:6px;background:white}
+.prox{background:#ff8a41}
+.prox:before{content:"";position:absolute;inset:4px;background:white;clip-path:polygon(50% 0,100% 90%,60% 90%,50% 68%,40% 90%,0% 90%)}
+.pick{position:relative;margin-top:7px}
+.pick .icon{position:absolute;top:14px;right:13px;pointer-events:none;color:var(--muted)}
+select{appearance:none;padding-right:42px}
+#fee{font-size:12px;color:#077957;background:#e4f8ef;padding:2px 9px;border-radius:6px;font-weight:500}
+details{border-top:1px solid #e9ebf2;margin-top:23px}
+summary{min-height:58px;font-size:14px}
+summary small{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+summary .icon{color:var(--muted)}
+.worker,.oc{margin:10px 0 15px}
+.preview{position:sticky;top:18px;overflow:hidden}
+.console{background:#191c2e;color:#f4f6ff}
+.console>.bar{min-height:76px;background:#22263b;padding:12px 25px;flex-wrap:wrap}
+.console h2{font-size:16px;overflow-wrap:anywhere}
+.console h2 .icon{color:#ac9aff;width:23px;height:23px;stroke-width:2.2}
+.copy{background:#7157ff;color:#fff;border-radius:10px;font-size:14px;padding:0 18px;box-shadow:inset 0 1px #ffffff30}
+.copy:hover{background:#836cff;filter:none}
+#before{padding:10px 26px;background:#eeecff;color:#413791}
+pre{padding:25px 26px 26px 57px;font-size:14px;line-height:1.95;min-height:228px;color:#e0e5fa;max-height:54vh;overflow:auto}
+.ln:before{content:attr(data-n);position:absolute;left:10px;width:26px;text-align:right;color:#78809d;user-select:none;font-size:13px}
+pre b{color:#a79aff}
+pre em{color:#86cffc}
+pre .missing{border-radius:3px}
+#notice{border-top:1px solid #33374a;padding:15px 25px;color:#ffd692;font-size:13px}
+#notice:not(:empty):before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 10px 1px 0;background:#fac16c}
+.notes{padding:21px 24px;color:#545d75}
+#after{display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+#after:not(:empty):before{content:"i";font:600 13px/16px Georgia;text-align:center;color:#737b98;flex:none;width:16px;height:16px;border:1.7px solid;border-radius:50%;margin:2px 1px 0}
+#success{margin:9px 0 -7px}
+#success:first-child{margin-top:0}
+@media(max-width:1000px){
+.wrap{width:94%}.config{padding:20px 18px 8px}.choices{gap:6px}.choices button{font-size:14px;gap:5px}.coin{width:23px;height:23px}
+main{gap:16px}.hero{height:164px}pre{font-size:13px;padding-right:16px}
+}
+@media(max-width:810px){
+main{grid-template-columns:100%}.wrap{width:min(92%,620px)}.art{right:-3%;width:47%}.hero p{max-width:56%;font-size:14px}h1{font-size:32px}.preview{position:static}
+}
+@media(max-width:520px){
+header .wrap{height:62px}.brand{font-size:19px;gap:6px}.brand svg{width:30px}.version{font-size:11px;padding:0 5px}.device{font-size:12px;gap:5px}.device .icon{width:19px}
+.hero{height:108px}.art{width:59%;right:-4%}.hero p{display:none}h1{font-size:28px}
+.group,.address{margin-top:14px}.config{padding:17px 16px 4px}details{margin-top:17px}
+.choices button{font-size:13px;height:50px}.choices [aria-pressed=true] .icon{width:13px;height:13px}
+.console>.bar{padding:12px 15px;min-height:70px}.copy{padding:0 12px}.console h2{font-size:14px;gap:5px}
+pre{padding:18px 14px 18px 36px;font-size:12px}.ln:before{left:0;width:23px;font-size:11px}
+#notice,.notes,#before{padding:14px 15px}#success{margin-bottom:0}#after,#success,#before{font-size:13px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gpu" viewBox="0 0 24 24"><path d="M2 4v16m0-14h19v11H2m4 0v3h8v-3"/><circle cx="15" cy="11.5" r="3"/><path d="M6 10h2m-2 3h2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V7H5c-3 0-3-4 0-4h13v4M3 5v14q0 2 2 2h15v-5"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><div class="brand flex">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#674fff"/><path fill="white" d="M6 30 15 9h18l-2.5 6H19L12.5 30zm10 0 5-12h9l-2.5 6h-3L22 30z"/></svg>
+PF Miner <small class="version" id="version"></small></div><span class="device flex"><svg aria-hidden="true" class="icon"><use href="#gpu"/></svg> NVIDIA 显卡</span></div></header>
+<div class="wrap hero"><h1>启动命令</h1><p>选择挖矿参数，复制命令到矿机运行。</p><svg class="art" aria-hidden="true" viewBox="0 0 540 188">
+<defs>
+<linearGradient id="case" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eae8ff"/><stop offset="1" stop-color="#a7a0fa"/></linearGradient>
+<linearGradient id="blade" x2="1" y2=".65"><stop stop-color="#c4bdff"/><stop offset=".48" stop-color="#8981fc"/><stop offset="1" stop-color="#5347ca"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#756af7"/><stop offset=".54" stop-color="#b4acff"/><stop offset="1" stop-color="#7766ef"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#7765ef" stop-opacity=".32"/><stop offset="1" stop-color="#ac9cff" stop-opacity="0"/></radialGradient>
+<g id="fan">
+<circle r="42" fill="#fff"/><circle r="40" fill="#352b8b" stroke="#9690eb" stroke-width="2"/>
+<path transform="rotate(0)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(32.72727272727273)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(65.45454545454545)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(98.18181818181819)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(130.9090909090909)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(163.63636363636363)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(196.36363636363637)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(229.0909090909091)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(261.8181818181818)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(294.54545454545456)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/><path transform="rotate(327.27272727272725)" d="M-6-5Q-27-20-13-36Q-3-40 8-37Q-10-26 1-8Z" fill="url(#blade)" stroke="#cabfff" stroke-width=".55"/>
+<circle r="13" fill="#6055cc"/><circle cy="-1" r="11.5" fill="url(#case)"/><path d="M-7 3l5-9h4l-5 9zm6 0 5-9h4L3 3z" fill="#7264ef"/>
+</g>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="16" height="16"><circle cx="5" cy="5" r="1" fill="#a297fa"/></pattern>
+</defs>
+<path opacity=".36" fill="url(#dots)" d="M68 75 244 1 526 63 361 181Z"/>
+<g fill="none" stroke="#c4bfff" stroke-width="1.2">
+<path d="m6 95 103 28 148-75m-191 96 79-39 90 23 77-41 68 16 84-42 60 15M136 44l127 34 89-45 76 19m-137 91 107-53 70 19 69-35M52 68l97 26m173 54 94-46 69 18"/>
+<circle cx="109" cy="123" r="3.5" fill="#fafaff"/><circle cx="66" cy="144" r="3.5" fill="#fafaff"/><circle cx="136" cy="44" r="3.5" fill="#fafaff"/><circle cx="428" cy="52" r="3.5" fill="#fafaff"/><circle cx="52" cy="68" r="3.5" fill="#fafaff"/><circle cx="485" cy="120" r="3.5" fill="#fafaff"/><circle cx="524" cy="76" r="3.5" fill="#fafaff"/><circle cx="398" cy="90" r="3.5" fill="#fafaff"/><circle cx="352" cy="33" r="3.5" fill="#fafaff"/></g>
+<ellipse fill="url(#shadow)" rx="170" ry="42" transform="translate(270 129) rotate(10)"/>
+<g transform="translate(186 23) scale(.94)">
+<path fill="#8479ef" d="m-49 75 228 55 33-16-227-61z"/>
+<path fill="url(#edge)" d="M0 0l32-17 217 52 6 8-42 20z"/>
+<path fill="#4b3bba" d="m17-3 18-9 178 43-18 9z"/>
+<path stroke="#a396ff" stroke-width="2.7" d="M26 -2l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M31.5 -0.6699999999999999l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M37 0.6600000000000001l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M42.5 1.9900000000000002l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M48 3.3200000000000003l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M53.5 4.65l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M59 5.98l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M64.5 7.3100000000000005l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M70 8.64l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M75.5 9.97l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M81 11.3l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M86.5 12.63l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M92 13.96l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M97.5 15.29l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M103 16.62l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M108.5 17.950000000000003l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M114 19.28l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M119.5 20.61l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M125 21.94l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M130.5 23.270000000000003l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M136 24.6l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M141.5 25.93l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M147 27.26l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M152.5 28.590000000000003l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M158 29.92l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M163.5 31.25l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M169 32.58l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M174.5 33.910000000000004l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M180 35.24l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M185.5 36.57l13-7"/><path stroke="#a396ff" stroke-width="2.7" d="M191 37.900000000000006l13-7"/>
+<path fill="#6552db" d="m222 54 32-16 2 9-39 73-34 16z"/>
+<path stroke="#b0a4ff" stroke-width="3" d="M224 67l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M219.4 75.5l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M214.8 84l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M210.2 92.5l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M205.6 101l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M201 109.5l21-11"/><path stroke="#b0a4ff" stroke-width="3" d="M196.4 118l21-11"/>
+<g transform="matrix(1 .24 -.45 .82 0 0)">
+<path fill="#5148c7" d="M0 12H225V94L216 104H11L0 93Z"/>
+<path fill="#d8a757" d="M44 102h45v10H44zm50 0h74v10H94z"/>
+<path stroke="#ffe592" stroke-width="2" d="M47 104v8"/><path stroke="#ffe592" stroke-width="2" d="M51.9 104v8"/><path stroke="#ffe592" stroke-width="2" d="M56.8 104v8"/><path stroke="#ffe592" stroke-width="2" d="M61.7 104v8"/><path stroke="#ffe592" stroke-width="2" d="M66.6 104v8"/><path stroke="#ffe592" stroke-width="2" d="M71.5 104v8"/><path stroke="#ffe592" stroke-width="2" d="M76.4 104v8"/><path stroke="#ffe592" stroke-width="2" d="M81.30000000000001 104v8"/><path stroke="#ffe592" stroke-width="2" d="M86.2 104v8"/><path stroke="#ffe592" stroke-width="2" d="M91.1 104v8"/><path stroke="#ffe592" stroke-width="2" d="M96 104v8"/><path stroke="#ffe592" stroke-width="2" d="M100.9 104v8"/><path stroke="#ffe592" stroke-width="2" d="M105.80000000000001 104v8"/><path stroke="#ffe592" stroke-width="2" d="M110.7 104v8"/><path stroke="#ffe592" stroke-width="2" d="M115.60000000000001 104v8"/><path stroke="#ffe592" stroke-width="2" d="M120.5 104v8"/><path stroke="#ffe592" stroke-width="2" d="M125.4 104v8"/><path stroke="#ffe592" stroke-width="2" d="M130.3 104v8"/><path stroke="#ffe592" stroke-width="2" d="M135.2 104v8"/><path stroke="#ffe592" stroke-width="2" d="M140.10000000000002 104v8"/><path stroke="#ffe592" stroke-width="2" d="M145 104v8"/><path stroke="#ffe592" stroke-width="2" d="M149.9 104v8"/><path stroke="#ffe592" stroke-width="2" d="M154.8 104v8"/><path stroke="#ffe592" stroke-width="2" d="M159.7 104v8"/><path stroke="#ffe592" stroke-width="2" d="M164.60000000000002 104v8"/>
+<path fill="url(#case)" stroke="white" stroke-width="2" d="M0 7 8 0H215L225 9V89L217 98H8L0 90Z"/>
+<path fill="#867afb" d="M88 0h49l-24 33zm0 98 25-32 24 32z"/>
+<path fill="#bfb9ff" d="m104 0 9 21 16-21M96 98l17-21 9 21"/>
+<use href="#fan" x="56" y="49"/><use href="#fan" x="169" y="49"/>
+<path fill="#9c93e9" d="M-7-10H0v125h-7V-4h-14v-6z"/>
+<circle cx="7" cy="8" r="2.6" fill="#6b5ec7"/><circle cx="7" cy="90" r="2.6" fill="#6b5ec7"/><circle cx="217" cy="8" r="2.6" fill="#6b5ec7"/><circle cx="217" cy="90" r="2.6" fill="#6b5ec7"/><circle cx="113" cy="48" r="2.6" fill="#6b5ec7"/>
+</g></g></svg></div>
+<main class="wrap">
+<section class="config panel">
+<h2 class="flex"><svg aria-hidden="true" class="icon"><use href="#sliders"/></svg>挖矿设置</h2>
+<div class="group"><div class="caption" id="coinsTitle">币种</div><div role="group" class="choices" id="coins" aria-labelledby="coinsTitle"></div></div>
+<div class="group"><label for="os">操作系统</label><div class="pick"><select id="os"></select><svg aria-hidden="true" class="icon"><use href="#down"/></svg></div></div>
+<div class="group"><div class="bar"><label for="pool">矿池</label><span id="fee"></span></div><div class="pick"><select id="pool"></select><svg aria-hidden="true" class="icon"><use href="#down"/></svg></div></div>
+<div class="address" id="address"><label for="addr" id="addrLabel"></label><input id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="addrError"><p role="alert" class="error" id="addrError"></p></div>
+<details id="advanced"><summary><span>更多设置<small id="extra"></small></span><svg aria-hidden="true" class="icon"><use href="#down"/></svg></summary>
+<div class="worker" id="workerRow"><label for="worker">矿机名（选填）</label><input id="worker" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="workerError"><p role="alert" class="error" id="workerError"></p></div><label class="check" id="oldRow"><input type="checkbox" id="old"><span class="box"><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></span>显卡是旧型号<small id="models"></small></label>
+<div class="oc" id="oc"></div></details>
+</section>
+<section class="panel preview">
+<div id="before"></div>
+<div class="console">
+<div class="bar"><h2 class="flex"><svg aria-hidden="true" class="icon"><use href="#term"/></svg><span id="lang"></span></h2><button class="copy" id="copyBtn"><svg aria-hidden="true" class="icon"><use href="#files"/></svg><span id="copyText" aria-live="polite">复制命令</span></button></div>
+<pre id="output" tabindex="0" aria-labelledby="lang"></pre>
+<p id="notice"></p>
+</div>
+<div class="notes"><p id="after"></p><p id="success"></p></div>
+</section>
+</main>
+<script src="core.js"></script>
+<script>
+let result;
+const entries = Object.entries;
+const icon = name => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href','#'+name);
+  svg.append(use);
+  return svg;
+};
+const optionsFor = (key,r) => {
+  if (key==='coin') return entries(COINS).map(([id,c])=>[id,c.n]);
+  if (key==='os') return entries(OSES).filter(([id])=>!r.c.only || r.c.only.includes(id));
+  return entries(r.c.pools).map(([id,p])=>[id,p.n,p.fee]);
+};
+function fieldError(id, message) {
+  $(id).setAttribute('aria-invalid',String(!!message));
+  if ($(id+'Error').textContent!==message) $(id+'Error').textContent=message;
+}
+for (const [key,[name,unit]] of entries(OC)) {
+  const input=el('input',{id:key,autocomplete:'off','aria-describedby':key+'Error',placeholder:'默认'});
+  $('oc').append(el('div',{},el('label',{htmlFor:key},name),
+    el('div',{className:'unit'},input,el('span',{},unit)),
+    el('p',{className:'error',id:key+'Error',role:'alert'})));
+  input.oninput=()=>{st[key]=input.value; refresh()};
+}
+$('addr').oninput=e=>{st.addr[addrKey()]=e.target.value;refresh()};
+$('worker').oninput=e=>{st.worker=e.target.value;refresh()};
+$('old').onchange=e=>{st.old=e.target.checked;refresh()};
+function sync(id,value){
+  if ($(id).value!==value) $(id).value=value;
+}
+function renderCode(r){
+  const frag=document.createDocumentFragment();
+  let line=0;
+  function number(){frag.append(el('span',{className:'ln','aria-hidden':'true','data-n':++line}))}
+  number();
+  for (const part of r.code) {
+    if (typeof part!=='string') {
+      frag.append(el('mark',{className:part.k==='addr'&&!r.ready?'missing':part.k},part.v));
+      continue;
+    }
+    for (const token of part.split(/(\n|--[\w-]+|\b(?:wget|tar|cd|docker|set)\b)/g)){
+      if (!token) continue;
+      if (token==='\n'){frag.append(token);number()}
+      else if (token.startsWith('--')) frag.append(el('em',{},token));
+      else if (/^(wget|tar|cd|docker|set)$/.test(token)) frag.append(el('b',{},token));
+      else frag.append(token);
+    }
+  }
+  $('output').replaceChildren(frag);
+}
+function refresh(){
+  const r=build();
+  const changed=!result || result.c!==r.c || result.os!==r.os || result.p!==r.p;
+  if (changed){
+    $('fee').textContent='软件抽水 '+r.p.fee+'%';
+    $('address').hidden=!r.needAddr;
+    $('addrLabel').textContent=r.label;
+    $('addr').placeholder=r.p.acct?'输入 F2Pool 账号':'输入地址，'+r.c.ex;
+    $('workerRow').hidden=!r.needWorker;
+    $('worker').placeholder=r.os==='windows'?'默认 rig01':'默认使用主机名';
+    $('oldRow').hidden=!r.canOld;
+    $('models').textContent=r.c.old;
+    $('oc').hidden=!r.canOC;
+    $('advanced').hidden=!r.needWorker&&!r.canOld;
+    $('before').replaceChildren(...before(r.before));
+    $('after').textContent=r.after;
+    $('success').replaceChildren(icon('done'),...success(r.p));
+    $('lang').textContent=r.os==='hive'?r.lang+' JSON':r.lang+(r.lang==='终端'?'命令':'');
+  }
+  sync('addr',st.addr[addrKey()]??'');
+  sync('worker',st.worker);
+  $('old').checked=st.old;
+  for (const key of Object.keys(OC)){
+    sync(key,st[key]);
+    const used=r.code.some(part=>part.k===key);
+    fieldError(key,r.canOC && st[key] && !used?'请输入最多五位的整数':'');
+  }
+  fieldError('addr',r.needAddr?r.err:'');
+  fieldError('worker',r.needWorker?r.wErr:'');
+  if (!result || result.text!==r.text) {
+    renderCode(r);
+    clearTimeout($('copyText').tm);
+    delete $('copyText').dataset.t;
+    $('copyText').textContent=r.os==='hive'?'复制飞行表':r.os==='windows'?'复制三行':'复制命令';
+  }
+  $('notice').textContent=!r.ready?'运行前请替换 '+r.ph+(r.needWorker&&r.wErr?'，矿机名已用默认值。':'。'):
+    r.needWorker&&r.wErr?'矿机名有误，已使用默认值。':'';
+  display(r,changed);
+  result=r;
+}
+$('copyBtn').onclick=()=>copy($('copyText'),result.text,$('output'));
+
+$('version').textContent='v'+V;
+for(const [id,c] of entries(COINS)){
+  const button=el('button',{'data-coin':id},el('span',{className:'coin '+id}),c.n,icon('tick'));
+  button.onclick=()=>{st.coin=id;refresh()};
+  $('coins').append(button);
+}
+for(const key of ['os','pool']) $(key).onchange=()=>{st[key]=$(key).value;refresh()};
+function display(r,changed){
+  if(!changed) return;
+  for(const button of $('coins').children) button.setAttribute('aria-pressed',button.dataset.coin===st.coin);
+  for (const key of ['os','pool']){
+    if(!result||result.c!==r.c) $(key).replaceChildren(...optionsFor(key,r).map(([id,name])=>new Option(name,id)));
+    sync(key,st[key]);
+  }
+  $('extra').textContent=r.canOC?'矿机名、旧显卡、超频':r.canOld?'矿机名、旧显卡':'矿机名';
+}
+refresh();
+</script>
+</body>
+</html>

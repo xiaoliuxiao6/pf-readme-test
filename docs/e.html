@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<title>PF Miner 启动命令</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,pre{margin:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+button,select,input:not([type=checkbox],[type=radio]),summary,a,.check{min-height:46px}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;border:0;padding:0 14px;font-weight:600}
+a{max-width:100%;display:inline-block;line-height:46px;color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{vertical-align:middle;flex:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flex,.bar,summary,.check{display:flex;align-items:center;gap:10px}
+.bar,summary{justify-content:space-between}
+summary{list-style:none;font-weight:600;user-select:none}
+summary::-webkit-details-marker{display:none}
+details[open]>summary>.icon{transform:rotate(180deg)}
+input:not([type=checkbox],[type=radio]),select{width:100%;background:var(--field);border:1px solid var(--rule);border-radius:var(--radius);padding:0 13px;height:48px}
+input::placeholder{color:var(--hint);opacity:1}
+input[aria-invalid=true]{border-color:var(--red)}
+.error{font-size:13px;color:var(--red);margin-top:5px}
+.error:empty{display:none}
+.check{position:relative;cursor:pointer;flex-wrap:wrap;gap:7px;padding:10px 0 10px 30px}
+.check input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;opacity:0}
+.box{position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:1.5px solid var(--muted);border-radius:4px;width:20px;height:20px;pointer-events:none}
+.box .icon{display:none;width:17px;height:17px;stroke-width:3}
+.check input:checked+.box{background:var(--accent);color:var(--field);border-color:var(--accent)}
+.check input:checked+.box .icon{display:block}
+.check input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:3px}
+.check small{color:var(--muted);font-size:13px}
+.oc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oc label,.worker label,.address label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.unit{position:relative}
+.unit span{position:absolute;right:12px;top:13px;font-size:13px;color:var(--muted);pointer-events:none}
+.unit input:not([type=checkbox],[type=radio]){padding-right:48px}
+pre,code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+pre{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre b{font-weight:500}
+pre em{font-style:normal}
+pre mark{background:none;color:var(--value)}
+pre .missing{color:var(--missing);background:var(--wash)}
+pre:focus-visible{outline-offset:-3px}
+.copy{max-width:100%;white-space:nowrap}
+.copy [aria-live]{display:inline-flex;align-items:center;min-height:44px}
+#before,#after,#success,#notice{overflow-wrap:anywhere;font-size:14px}
+#before:empty,#after:empty,#notice:empty{display:none}
+#success code{color:var(--ok);font-weight:bold}
+#success .icon{margin-right:6px;color:var(--ok)}
+@media(max-width:600px){
+input:not([type=checkbox],[type=radio]),select{font-size:16px}
+.check small{width:100%}
+}
+
+:root{color-scheme:dark;--bg:#101213;--ink:#f0f3ec;--accent:#baff53;--focus:#e2ff9c;--muted:#a6afac;--hint:#8a9493;--field:#131617;--rule:#383f40;--radius:4px;--ok:#baff53;--red:#ff928e;--missing:#ffce71;--value:#c1fd75;--wash:#ffac221a}
+body{font-family:"SFMono-Regular",Consolas,"Liberation Mono","PingFang SC","Microsoft YaHei",monospace}
+main,header{width:min(1080px,92%);margin:auto}
+header{height:70px;border-bottom:1px solid var(--rule)}
+.logo{font-size:21px;letter-spacing:-1px;font-weight:bold}
+.logo svg{color:var(--accent)}
+#version{letter-spacing:0;font-weight:400;font-size:13px;color:var(--muted)}
+.device{font-size:13px;color:#bdc6c2}
+.device:after{content:"";width:56px;height:13px;transform:skewX(-26deg);background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);margin-left:5px}
+.hero{height:148px;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden}
+canvas{position:absolute;right:0;bottom:0;width:75%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 28%);background:linear-gradient(#a2ca770e 1px,transparent 1px),linear-gradient(90deg,#a2ca770e 1px,transparent 1px);background-size:36px 36px;background-position:right bottom}
+h1{font:750 40px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:1px}
+h1:after{content:"";display:inline-block;background:var(--accent);width:21px;height:5px;margin-left:10px}
+.form{border-block:1px solid #4c5655;padding:8px 0 18px}
+.row{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:start;padding:9px 0}
+.row+.row{border-top:1px solid #292e30}
+.title{min-height:46px;display:flex;align-items:center;color:#bcc4c2;font-size:14px;gap:10px}
+.title .icon{color:#8b9591}
+.rack,.switches{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.switches{flex:1}
+.switches label{position:relative;cursor:pointer;flex:auto}
+.switches span{min-height:46px;display:flex;gap:10px;align-items:center;justify-content:center;background:#1b1f20;border:1px solid var(--rule);border-radius:4px;font-weight:600;padding:0 13px}
+.switches span:before{content:"";height:7px;width:7px;background:#55605e;border-radius:1px}
+.switches input{position:absolute;opacity:0;inset:0;cursor:pointer;height:100%;width:100%;margin:0}
+.switches input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.switches input:checked+span{color:var(--accent);background:#28341e;border-color:#9cd84a}
+.switches input:checked+span:before{background:var(--accent);box-shadow:0 0 9px #baff5350}
+.switches label:hover span{border-color:#96b77c}
+#pool span{font-size:14px;padding:0 10px}
+#fee{color:var(--accent);font-size:13px;margin-left:12px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) auto;align-items:start;gap:16px;padding-top:12px}
+.fields label{font-size:13px;font-weight:400;color:#c1cac7}
+.fields input{font-size:14px}
+#advanced{margin-top:27px;border:1px solid var(--rule);border-radius:4px;padding:0 15px;background:#202425}
+#advanced:hover,#advanced[aria-expanded=true]{color:var(--accent)}
+#tune{background:#191d1d;padding:14px 18px;margin-top:14px;border-left:2px solid var(--accent)}
+.oc{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 4px}
+#before{padding:12px 0 0;color:#dfe6e2}
+.terminal{background:#090b0c;border:1px solid var(--rule);margin-top:22px;position:relative}
+.terminal:before,.terminal:after{content:"";width:10px;height:10px;position:absolute;border:solid #bac6be;pointer-events:none}
+.terminal:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.terminal:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.head{padding:13px 22px;flex-wrap:wrap;border-bottom:1px solid #2a3032}
+h2{font-size:16px;overflow-wrap:anywhere}
+h2 .icon{color:var(--accent)}
+.copy{background:var(--accent);color:#141b10;border-radius:4px;padding:0 17px;font-size:15px}
+kbd{font-size:12px;font-weight:500;opacity:.8;letter-spacing:-.5px}
+.copy kbd{margin-left:7px;border:1px solid #7da447;border-radius:3px;padding:0 5px;line-height:20px}
+pre{padding:20px 24px 20px 56px;font-size:15px;line-height:1.77;color:#d0d9d7;max-height:56vh;overflow:auto}
+.ln:before{content:attr(data-n);color:#74807e;position:absolute;left:11px;width:24px;text-align:right;user-select:none;font-size:13px}
+pre b{color:var(--accent)}
+pre em{color:#81d6ef}
+#notice{padding:11px 24px;color:var(--missing);background:#ffbf4f0a;border-top:1px dashed #3c392d;font-size:13px}
+footer{padding:14px 0 30px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 18px;color:#afbab8}
+#success code{font-size:14px}
+@media(max-width:980px){
+.row{grid-template-columns:88px minmax(0,1fr)}
+#fee{margin-left:4px}#pool span{font-size:13px;gap:5px;padding:0 7px}
+.rack{flex-wrap:wrap}.switches{flex-basis:auto;flex-grow:1}
+}
+@media(max-width:760px){
+main,header{width:92%}
+header{height:58px}.device:after{display:none}.device{font-size:12px}
+.hero{height:104px}canvas{width:65%}h1{font-size:30px}
+.row{display:flex;flex-direction:column;gap:6px;padding:8px 0 10px;position:relative}
+.title{min-height:24px;gap:6px;font-size:13px}.title .icon{width:16px;height:16px}
+.rack,.switches{width:100%;gap:6px}
+.switches span{font-size:14px;padding:0 6px;gap:6px}
+#fee{position:absolute;right:0;top:10px}
+.fields{grid-template-columns:minmax(0,1fr) auto;gap:12px 8px}
+.address{grid-column:1/-1}.fields input{font-size:16px}
+#advanced{padding:0 12px;font-size:14px}
+.oc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.head{padding:10px 13px}.copy{padding:0 12px;font-size:14px}.copy kbd{display:none}h2{font-size:14px}
+pre{padding:14px 12px 14px 35px;font-size:12px}
+.ln:before{left:0;font-size:11px}#notice{padding:12px 14px}
+#success,#before,#after{font-size:13px}
+}
+@media(max-width:470px){
+#os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#pool{display:grid;grid-template-columns:repeat(6,1fr)}
+#pool label{grid-column:span 2}#pool label:nth-child(-n+2){grid-column:span 3}
+#pool label:only-child{grid-column:1/-1}
+.logo{font-size:18px;gap:6px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gpu" viewBox="0 0 24 24"><path d="M2 4v16m0-14h19v11H2m4 0v3h8v-3"/><circle cx="15" cy="11.5" r="3"/><path d="M6 10h2m-2 3h2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V7H5c-3 0-3-4 0-4h13v4M3 5v14q0 2 2 2h15v-5"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="network" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><path d="M12 10v5m-7 4v-4h14v4m-7-4v4M6 6.5h1"/></symbol>
+</defs></svg>
+<header class="bar"><div class="flex logo">
+<svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true"><path fill="currentColor" d="M0 27V3h15v5H6v5h8v5H6v9zm18 0V3h16v5H24v5h8v5h-8v9zM12 3h5v12h-5z"/></svg>
+PF Miner <span id="version"></span></div><span class="flex device"><svg aria-hidden="true" class="icon"><use href="#gpu"/></svg> NVIDIA 显卡</span></header>
+<main>
+<div class="hero"><h1>启动命令</h1><canvas aria-hidden="true" width="1600" height="300" id="terrain"></canvas></div>
+<section class="form" aria-label="挖矿参数">
+<div class="row"><div class="title" id="coinTitle"><svg aria-hidden="true" class="icon"><use href="#disk"/></svg>币种</div><div class="rack"><div id="coin" class="switches" role="radiogroup" aria-labelledby="coinTitle"></div></div></div>
+<div class="row"><div class="title" id="osTitle"><svg aria-hidden="true" class="icon"><use href="#display"/></svg>系统</div><div class="rack"><div id="os" class="switches" role="radiogroup" aria-labelledby="osTitle"></div></div></div>
+<div class="row"><div class="title" id="poolTitle"><svg aria-hidden="true" class="icon"><use href="#network"/></svg>矿池</div><div class="rack"><div id="pool" class="switches" role="radiogroup" aria-labelledby="poolTitle"></div><span id="fee"></span></div></div>
+<div class="fields"><div class="address" id="address"><label for="addr" id="addrLabel"></label><input id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="addrError"><p role="alert" class="error" id="addrError"></p></div><div class="worker" id="workerRow"><label for="worker">矿机名（选填）</label><input id="worker" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="workerError"><p role="alert" class="error" id="workerError"></p></div>
+<button id="advanced" aria-expanded="false" aria-controls="tune"><svg aria-hidden="true" class="icon"><use href="#sliders"/></svg>显卡设置</button>
+</div>
+<div id="tune" hidden><label class="check" id="oldRow"><input type="checkbox" id="old"><span class="box"><svg aria-hidden="true" class="icon"><use href="#tick"/></svg></span>显卡是旧型号<small id="models"></small></label>
+<div class="oc" id="oc"></div></div>
+</section>
+<div id="before"></div>
+<section class="terminal">
+<div class="bar head"><h2 class="flex"><svg aria-hidden="true" class="icon"><use href="#term"/></svg><span id="lang"></span></h2>
+<button class="copy" id="copyBtn" aria-keyshortcuts="Control+Enter Meta+Enter"><svg aria-hidden="true" class="icon"><use href="#files"/></svg><span id="copyText" aria-live="polite">复制命令</span><kbd>Ctrl + ↵</kbd></button></div>
+<pre tabindex="0" id="output" aria-labelledby="lang"></pre>
+<div id="notice"></div>
+</section>
+<footer><p id="after"></p><p id="success"></p></footer>
+</main>
+<script src="core.js"></script>
+<script>
+let result;
+const entries = Object.entries;
+const icon = name => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href','#'+name);
+  svg.append(use);
+  return svg;
+};
+const optionsFor = (key,r) => {
+  if (key==='coin') return entries(COINS).map(([id,c])=>[id,c.n]);
+  if (key==='os') return entries(OSES).filter(([id])=>!r.c.only || r.c.only.includes(id));
+  return entries(r.c.pools).map(([id,p])=>[id,p.n,p.fee]);
+};
+function fieldError(id, message) {
+  $(id).setAttribute('aria-invalid',String(!!message));
+  if ($(id+'Error').textContent!==message) $(id+'Error').textContent=message;
+}
+for (const [key,[name,unit]] of entries(OC)) {
+  const input=el('input',{id:key,autocomplete:'off','aria-describedby':key+'Error',placeholder:'默认'});
+  $('oc').append(el('div',{},el('label',{htmlFor:key},name),
+    el('div',{className:'unit'},input,el('span',{},unit)),
+    el('p',{className:'error',id:key+'Error',role:'alert'})));
+  input.oninput=()=>{st[key]=input.value; refresh()};
+}
+$('addr').oninput=e=>{st.addr[addrKey()]=e.target.value;refresh()};
+$('worker').oninput=e=>{st.worker=e.target.value;refresh()};
+$('old').onchange=e=>{st.old=e.target.checked;refresh()};
+function sync(id,value){
+  if ($(id).value!==value) $(id).value=value;
+}
+function renderCode(r){
+  const frag=document.createDocumentFragment();
+  let line=0;
+  function number(){frag.append(el('span',{className:'ln','aria-hidden':'true','data-n':++line}))}
+  number();
+  for (const part of r.code) {
+    if (typeof part!=='string') {
+      frag.append(el('mark',{className:part.k==='addr'&&!r.ready?'missing':part.k},part.v));
+      continue;
+    }
+    for (const token of part.split(/(\n|--[\w-]+|\b(?:wget|tar|cd|docker|set)\b)/g)){
+      if (!token) continue;
+      if (token==='\n'){frag.append(token);number()}
+      else if (token.startsWith('--')) frag.append(el('em',{},token));
+      else if (/^(wget|tar|cd|docker|set)$/.test(token)) frag.append(el('b',{},token));
+      else frag.append(token);
+    }
+  }
+  $('output').replaceChildren(frag);
+}
+function refresh(){
+  const r=build();
+  const changed=!result || result.c!==r.c || result.os!==r.os || result.p!==r.p;
+  if (changed){
+    $('fee').textContent='软件抽水 '+r.p.fee+'%';
+    $('address').hidden=!r.needAddr;
+    $('addrLabel').textContent=r.label;
+    $('addr').placeholder=r.p.acct?'输入 F2Pool 账号':'输入地址，'+r.c.ex;
+    $('workerRow').hidden=!r.needWorker;
+    $('worker').placeholder=r.os==='windows'?'默认 rig01':'默认使用主机名';
+    $('oldRow').hidden=!r.canOld;
+    $('models').textContent=r.c.old;
+    $('oc').hidden=!r.canOC;
+    $('advanced').hidden=!r.needWorker&&!r.canOld;
+    $('before').replaceChildren(...before(r.before));
+    $('after').textContent=r.after;
+    $('success').replaceChildren(icon('done'),...success(r.p));
+    $('lang').textContent=r.os==='hive'?r.lang+' JSON':r.lang+(r.lang==='终端'?'命令':'');
+  }
+  sync('addr',st.addr[addrKey()]??'');
+  sync('worker',st.worker);
+  $('old').checked=st.old;
+  for (const key of Object.keys(OC)){
+    sync(key,st[key]);
+    const used=r.code.some(part=>part.k===key);
+    fieldError(key,r.canOC && st[key] && !used?'请输入最多五位的整数':'');
+  }
+  fieldError('addr',r.needAddr?r.err:'');
+  fieldError('worker',r.needWorker?r.wErr:'');
+  if (!result || result.text!==r.text) {
+    renderCode(r);
+    clearTimeout($('copyText').tm);
+    delete $('copyText').dataset.t;
+    $('copyText').textContent=r.os==='hive'?'复制飞行表':r.os==='windows'?'复制三行':'复制命令';
+  }
+  $('notice').textContent=!r.ready?'运行前请替换 '+r.ph+(r.needWorker&&r.wErr?'，矿机名已用默认值。':'。'):
+    r.needWorker&&r.wErr?'矿机名有误，已使用默认值。':'';
+  display(r,changed);
+  result=r;
+}
+$('copyBtn').onclick=()=>copy($('copyText'),result.text,$('output'));
+
+$('version').textContent='v'+V;
+function display(r,changed){
+  if (!changed) return;
+  $('address').parentElement.hidden=!r.needAddr&&!r.needWorker;
+  for(const key of ['coin','os','pool']){
+    const box=$(key);
+    const options=optionsFor(key,r);
+    // 只替换选项集合发生变化的其他组，保留当前单选框。
+    if (options.map(o=>o[0]).join(',')!==box.dataset.keys){
+      box.dataset.keys=options.map(o=>o[0]).join(',');
+      box.replaceChildren(...options.map(([id,name])=>{
+        const radio=el('input',{type:'radio',name:key,value:id});
+        radio.onchange=()=>{if(radio.checked){st[key]=id;refresh()}};
+        return el('label',{},radio,el('span',{},name));
+      }));
+    }
+    for(const input of box.querySelectorAll('input')) input.checked=input.value===st[key];
+  }
+  $('advanced').hidden=!r.canOld;
+  $('tune').hidden=!r.canOld||$('advanced').getAttribute('aria-expanded')!=='true';
+}
+$('advanced').onclick=()=>{
+  $('tune').hidden=!$('tune').hidden;
+  $('advanced').setAttribute('aria-expanded',String(!$('tune').hidden));
+};
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==='Enter'&&!event.isComposing){
+    event.preventDefault();
+    if(!event.repeat) $('copyBtn').click();
+  }
+});
+refresh();
+// 静态点阵山脊
+const ctx=$('terrain').getContext('2d');
+const {exp,sin,pow}=Math;
+for(let z=0;z<40;z++){
+  for(let x=0;x<800;x+=4){
+    const hill=(center,width)=>exp(-pow((x-center+z*1.75)/width,2));
+    const height=(72*hill(550,85)+58*hill(675,70)+40*hill(286,90)+22*hill(422,56)+15*sin(x/44+z/10)+7*sin(x/19+z/9)+3*sin(x/8+z/10));
+    const y=120+z*1.6-height*(1-z/44);
+    ctx.fillStyle='rgba(180,255,76,'+(0.92*(1-z/42))+')';
+    ctx.fillRect(x*2,y*2,z%5===0?4:2.4,z%5===0?4:2.4);
+  }
+}
+ctx.fillStyle='#a9ee55';
+for(const [x,y] of [[387,52],[718,28],[207,97]]){ctx.fillRect(x*2-8,y*2,18,2);ctx.fillRect(x*2,y*2-8,2,18)}
+</script>
+</body>
+</html>
