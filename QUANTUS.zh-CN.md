@@ -1,51 +1,51 @@
 # Pearl Fortune Quantus（QTC）挖矿指南
 
-[English](./QUANTUS.md) | [简体中文](./QUANTUS.zh-CN.md) | [PRL 挖矿指南](./README.zh-CN.md)
+[English](./QUANTUS.md) | [简体中文](./QUANTUS.zh-CN.md) | [PF Miner 首页](./README.zh-CN.md)
 
-本指南说明如何用 Pearl Fortune 官方矿工或第三方挖矿软件，连接 PF Pool 的 Quantus（QTC）矿池。
+本指南说明如何用 PF Miner 或其他挖矿软件连接 PF Pool 的 Quantus（QTC）矿池。
 
 - [官方网站](https://pearlfortune.org/)
 - [Discord](https://discord.gg/s6Hpcer4rK)
-- [官方矿工与版本发布](https://github.com/pearlfortune/pearl-miner)
+- [PF Miner与版本发布](https://github.com/pearlfortune/pearl-miner)
 
 ## 快速开始
 
 1. 准备接收收益的 Quantus 钱包地址（以 `qz` 开头）。
 2. 确认显卡型号和驱动版本。
 3. 按下方示例配置，将 `YOUR_QTC_ADDRESS` 替换为你的 Quantus 钱包地址。
-4. 启动后确认矿工持续运行、连接到矿池，并有被接受的份额。
+4. 启动后确认软件持续运行、连接到矿池，并有被接受的份额。
 
 ### 矿池连接地址
 
-| 矿工 | 地址 |
+| 软件 | 地址 |
 | --- | --- |
-| 官方 Pearl Fortune 矿工 | `quantus.pearlfortune.org:7000` |
-| 第三方挖矿软件 | `quantus.pearlfortune.org:7000`（写法见各矿工示例） |
+| PF Miner | `quantus.pearlfortune.org:7000` |
+| 其他挖矿软件 | `quantus.pearlfortune.org:7000`（写法见各软件示例） |
 
 ### 结算方式与矿池费率
 
 | 结算方式 | 矿池费率 |
 | --- | --- |
-| **PPS**（默认） | **5%** |
+| **FPPS**（默认） | **5%** |
 | **PPLNS** | **2%** |
 
-默认按 PPS 结算。需要改成 PPLNS，请在 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员切换。
+默认按 FPPS 结算。需要改成 PPLNS，请在 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员切换。
 
 ### 支付
 
-- **PPS 收益解锁**：20 分钟
+- **FPPS 收益解锁**：20 分钟
 - **支付周期**：每小时一次
 - **最低支付**：0.1 QTC
 
 ### 连接注意事项
 
-- **连接方式**：`7000` 端口同时支持加密（TLS）和明文连接。官方矿工直接写 `quantus.pearlfortune.org:7000` 即可。第三方矿工请保持各示例中的协议前缀和参数原样，改动后可能连不上。
+- **连接方式**：`7000` 端口同时支持加密（TLS）和明文连接。PF Miner 直接写 `quantus.pearlfortune.org:7000` 即可。其他挖矿软件请保持各示例中的协议前缀和参数原样，改动后可能连不上。
 - **钱包**：`YOUR_QTC_ADDRESS` 替换为你的 Quantus 钱包地址。HiveOS JSON 中的 `%WAL%` 和 `%WORKER_NAME%` 由 HiveOS 自动填入，请勿改动。
-- **与 PRL 的区别**：QTC 和 PRL 是两个矿池，地址、钱包都不通用。PRL 的接入方式见 [PRL 挖矿指南](./README.zh-CN.md)。
+- **与 PRL 的区别**：QTC 和 PRL 是两个矿池，地址、钱包都不通用。PRL 的接入方式见 [PF Miner 首页](./README.zh-CN.md)。
 
-## 官方 Pearl Fortune 矿工
+## PF Miner
 
-需要 **v2.4.7 或更新版本**。挖 QTC 矿工费为 **0%**。
+需要 **v2.4.7 或更新版本**。挖 QTC 软件抽水为 **0%**。
 
 ### Linux（NVIDIA）
 
@@ -138,18 +138,18 @@ docker logs -f pearl-miner-qtc
    - `WORKER`：这台矿机的名称，例如 `rig01`
 3. 双击 `start-qtc.bat` 启动。
 
-矿工退出后，启动脚本会在 5 秒后自动重启。要停止挖矿，请关闭窗口或按 `Ctrl+C`。
+软件退出后，启动脚本会在 5 秒后自动重启。要停止挖矿，请关闭窗口或按 `Ctrl+C`。
 
 ```bat
 REM Manual / advanced run
 miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker workername
 ```
 
-## 第三方挖矿软件
+## 其他挖矿软件
 
-这些矿工由独立项目开发和维护，支持的显卡、矿工开发费和命令参数以各项目的发布页为准。下方示例已在 PF Pool 实测，更换版本前请查看对应项目的发布页。
+这些软件由独立项目开发和维护，支持的显卡、软件抽水和命令参数以各项目的发布页为准。下方示例已在 PF Pool 实测，更换版本前请查看对应项目的发布页。
 
-在 Windows 上运行示例命令前，请先从该矿工的发布页下载对应的 Windows 安装包。
+在 Windows 上运行示例命令前，请先从该软件的发布页下载对应的 Windows 安装包。
 
 HiveOS 中 QTC 默认对应另一个币（Qubitcoin，算法 qhash）。导入飞行表后请确认 **Hash algorithm** 是下方示例里的值，不要选 qhash。
 

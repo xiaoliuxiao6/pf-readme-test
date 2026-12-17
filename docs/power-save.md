@@ -23,6 +23,11 @@ Requirements: Linux x86_64, NVIDIA driver 595, 610, 615 or 620. On other drivers
 | `3` | Same as 2 for now. |
 | `0` | Leave this GPU untouched. |
 
+In our tests, RTX 50 cards used about 2% to 7% less power at the same hashrate.
+
+<details>
+<summary><b>Test results</b></summary>
+
 Measured with level 2, at a locked core clock + core offset and memory locked at 810 MHz, 30 minutes each:
 
 | GPU | Settings | Power | Hashrate |
@@ -31,6 +36,8 @@ Measured with level 2, at a locked core clock + core offset and memory locked at
 | RTX 5070 Ti | 250 W / lock 3050 / +500 | 240.7 → 225.4 W (−6.4 %) | −0.1 % |
 | RTX 5060 | 125 W / lock 3090 / +550 | 118.7 → 114.2 W (−3.8 %) | −0.1 % |
 | RTX 5060 Ti | 150 W / lock 3010 / +499 | −2.2 % (6 cards) | −0.1 % |
+
+</details>
 
 Other GPUs get generic values by CUDA compute capability. They save little: under 2 % on RTX 30 / 40, and nothing on CMP 50HX at 140 W.
 

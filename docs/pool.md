@@ -19,7 +19,7 @@ Both PRL ports support SSL, and no password is needed. Still, use the address ex
 
 | Payout mode | Pool fee | How it pays |
 | --- | --- | --- |
-| **PPS** (default) | **4%** | A fixed amount for every accepted share. Steady income |
+| **PPS** (default) | **4%** | Paid at a fixed rate for the hashrate you submit. Income is steady |
 | **PPLNS** | **2%** | A share of the blocks the pool finds. Income varies with luck |
 
 The minimum payout is **1 PRL**. Current fees are shown on the [pool website](https://pearlfortune.org/pearl/).
@@ -28,7 +28,7 @@ To switch modes, contact an admin in [Discord](https://discord.gg/s6Hpcer4rK).
 
 ## If PF Pool cannot be reached
 
-PF Miner switches to Kryptex with the same PRL address and goes back when PF Pool recovers. During that time your earnings are credited on Kryptex, and the 1% miner fee applies.
+The miner switches to a backup pool. Earnings from that time are there, not on PF Pool. See [backup pools](../README.md#backup-pools).
 
 ## Track your earnings
 

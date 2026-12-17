@@ -26,14 +26,14 @@ This guide shows how to connect to the Quantus (QTC) pool on PF Pool with the of
 
 | Payout mode | Pool fee |
 | --- | --- |
-| **PPS** (default) | **5%** |
+| **FPPS** (default) | **5%** |
 | **PPLNS** | **2%** |
 
-Payouts use PPS by default. To switch to PPLNS, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
+Payouts use FPPS by default. To switch to PPLNS, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
 
 ### Payouts
 
-- **PPS earnings unlock**: after 20 minutes
+- **FPPS earnings unlock**: after 20 minutes
 - **Payout schedule**: every hour
 - **Minimum payout**: 0.1 QTC
 
