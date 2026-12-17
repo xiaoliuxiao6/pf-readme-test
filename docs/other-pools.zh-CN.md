@@ -161,3 +161,18 @@ Windows 上用 `miner.exe`，`--proxy` 和 `--address` 写法相同。用 `start
 ```
 
 这些矿池共用同一个 `--address`。F2Pool 用的是账号名，不要和需要 PRL 地址的矿池混用。
+
+## Proxima（PROX）
+
+需要 v2.4.2 或更高版本，软件抽水 1%。地址是 64 位十六进制的账户 ID：
+
+```sh
+"$(./pick-miner.sh)" --algorithm proxima \
+  --proxy fast-hk1.innovlab.cc:19701 \
+  --proxy fast-hk2.innovlab.cc:19701 \
+  --proxy hk.innovlab.cc:19701 \
+  --address 0xYOUR_ACCOUNT_ID \
+  --worker rig01
+```
+
+挖 Proxima 时不能带超频参数，请用其他工具设置频率和功耗。

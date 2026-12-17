@@ -2,21 +2,21 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-NVIDIA 显卡挖矿软件，支持 **Pearl（PRL）** 和 **Quantus（QTC）**。
+NVIDIA 显卡挖矿软件，支持 **Pearl（PRL）**、**Quantus（QTC）** 和 **Proxima（PROX）**。
 
 **连 PF 矿池，软件抽水 0%。**
 
 [下载](https://github.com/pearlfortune/pearl-miner/releases/latest) · [矿池网站](https://pearlfortune.org/) · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [Discord](https://discord.gg/s6Hpcer4rK)
 
-## 我该看哪一页？
+## 支持的币和软件抽水
 
-| 你想做什么 | 软件抽水 | 看这里 |
-| --- | --- | --- |
-| 在 **PF 矿池**挖 **PRL**（推荐） | **0%** | [快速开始](#快速开始在-pf-矿池挖-prl) |
-| 在 **PF 矿池**挖 **QTC** | **0%** | [QTC 教程](./QUANTUS.zh-CN.md) |
-| 在 **Kryptex、Peryn 或 F2Pool** 挖 PRL | 1% | [连其他矿池](./docs/other-pools.zh-CN.md) |
+| 币（算法） | 参数 | 连 PF 矿池 | 连其他矿池 | 教程 |
+| --- | --- | --- | --- | --- |
+| **PRL**（Pearlhash） | 默认 | **0%** | 1% | [快速开始](#快速开始在-pf-矿池挖-prl) · [连其他矿池](./docs/other-pools.zh-CN.md) |
+| **QTC**（Quantus） | `--algorithm quantus` | **0%** | 2% | [QTC 教程](./QUANTUS.zh-CN.md) |
+| **PROX**（Proxima） | `--algorithm proxima` | 不支持 | 1% | [Proxima](./docs/other-pools.zh-CN.md#proximaprox) |
 
-矿池另外收自己的手续费，PF 矿池的见[地址和手续费](./docs/pool.zh-CN.md)。
+这里是软件抽水，矿池另外收手续费，见 [PF 矿池手续费](./docs/pool.zh-CN.md)。实际抽水以启动时日志里的 `DEVFEE` 一行为准。
 
 ## 快速开始：在 PF 矿池挖 PRL
 

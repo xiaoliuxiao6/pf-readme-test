@@ -2,21 +2,21 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-An NVIDIA GPU miner for **Pearl (PRL)** and **Quantus (QTC)**.
+An NVIDIA GPU miner for **Pearl (PRL)**, **Quantus (QTC)** and **Proxima (PROX)**.
 
 **0% miner fee on PF Pool.**
 
 [Download](https://github.com/pearlfortune/pearl-miner/releases/latest) · [Pool website](https://pearlfortune.org/) · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [Discord](https://discord.gg/s6Hpcer4rK)
 
-## Which guide do I need?
+## Coins and miner fees
 
-| You want to | Miner fee | Guide |
-| --- | --- | --- |
-| Mine **PRL** on **PF Pool** (recommended) | **0%** | [Quick start](#quick-start-prl-on-pf-pool) |
-| Mine **QTC** on **PF Pool** | **0%** | [QTC guide](./QUANTUS.md) |
-| Mine PRL on **Kryptex, Peryn or F2Pool** | 1% | [Other pools](./docs/other-pools.md) |
+| Coin | Option | PF Pool | Other pools | Guide |
+| --- | --- | --- | --- | --- |
+| **PRL** (Pearlhash) | default | **0%** | 1% | [Quick start](#quick-start-prl-on-pf-pool) · [Other pools](./docs/other-pools.md) |
+| **QTC** (Quantus) | `--algorithm quantus` | **0%** | 2% | [QTC guide](./QUANTUS.md) |
+| **PROX** (Proxima) | `--algorithm proxima` | Not available | 1% | [Proxima](./docs/other-pools.md#proxima-prox) |
 
-Every pool also charges its own fee. For PF Pool, see [addresses and fees](./docs/pool.md).
+This is the miner fee. Each pool also charges its own fee: see [PF Pool fees](./docs/pool.md). The `DEVFEE` line at startup shows the miner fee that applies to you.
 
 ## Quick start: PRL on PF Pool
 

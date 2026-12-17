@@ -161,3 +161,18 @@ List pools in order of priority. The miner moves to the next one when a pool sta
 ```
 
 All of them use the same `--address`. F2Pool uses an account name, so do not mix it with pools that need a PRL address.
+
+## Proxima (PROX)
+
+You need v2.4.2 or newer. The miner fee is 1%. The address is an account ID of 64 hex characters:
+
+```sh
+"$(./pick-miner.sh)" --algorithm proxima \
+  --proxy fast-hk1.innovlab.cc:19701 \
+  --proxy fast-hk2.innovlab.cc:19701 \
+  --proxy hk.innovlab.cc:19701 \
+  --address 0xYOUR_ACCOUNT_ID \
+  --worker rig01
+```
+
+Overclocking options do not work with Proxima. Set clocks and power with another tool.
