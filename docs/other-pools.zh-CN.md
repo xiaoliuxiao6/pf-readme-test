@@ -4,7 +4,7 @@
 
 连其他 PRL 矿池需要 v2.4.3 或更高版本，软件抽水 1%。矿池另收手续费，收益由矿池直接付给你。
 
-Linux、Windows 和 Docker 见[各矿池的参数](../README.zh-CN.md#换币或换矿池)。Windows 的 `start-miner.bat` 里改 `PROXY` 和 `WALLET`。矿池断线时怎么切换，见[备用矿池](../README.zh-CN.md#备用矿池)。
+Linux、Windows 和 Docker 见[各矿池的参数](../README.zh-CN.md#其他币和矿池)。Windows 的 `start-miner.bat` 里改 `PROXY` 和 `WALLET`。矿池断线时怎么切换，见[备用矿池](../README.zh-CN.md#矿池断线时)。
 
 ## HiveOS 飞行表
 

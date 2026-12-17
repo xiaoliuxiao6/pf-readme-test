@@ -97,3 +97,7 @@ Check the file, then start the miner with it:
 ```
 
 `--proxy`, `--address`, `--worker`, `--gpu-devices`, `--tui` and the pool timeouts cannot be used together with `--config`. Put them in the file. To see every setting by name, add `--print-effective-config=toml` to your normal start command.
+
+## Restart automatically (Linux)
+
+`start.sh` in the package restarts the miner 5 seconds after it exits. Set `WALLET_ADDRESS` at the top of the file, then run `./start.sh`. On Windows, `start-miner.bat` does the same.

@@ -28,7 +28,7 @@ To switch modes, contact an admin in [Discord](https://discord.gg/s6Hpcer4rK).
 
 ## If PF Pool cannot be reached
 
-The miner switches to a backup pool. Earnings from that time are there, not on PF Pool. See [backup pools](../README.md#backup-pools).
+The miner switches to a backup pool. Earnings from that time are there, not on PF Pool. See [backup pools](../README.md#if-the-pool-goes-down).
 
 ## Track your earnings
 

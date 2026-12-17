@@ -97,3 +97,7 @@ power_limit_w = [250]
 ```
 
 用 `--config` 时，不能再写 `--proxy`、`--address`、`--worker`、`--gpu-devices`、`--tui` 和连接超时这些参数，要写进文件。想看全部设置项的名字，在平时的启动命令后面加 `--print-effective-config=toml`。
+
+## 自动重启（Linux）
+
+安装包里的 `start.sh` 会在软件退出 5 秒后自动重启。先填好文件开头的 `WALLET_ADDRESS`，再运行 `./start.sh`。Windows 的 `start-miner.bat` 也会自动重启。

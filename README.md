@@ -2,33 +2,29 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-A GPU miner for NVIDIA cards. It mines Pearl (PRL), Quantus (QTC) and Proxima (PROX) on Linux, Windows, HiveOS and Docker.
+NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX). Runs on Linux, Windows, HiveOS and Docker.
 
 - **0% miner fee on PF Pool**
-- Clock, power and fan settings for each GPU (Linux)
+- Switches to a backup pool when yours is down
 - [Power saving](./docs/power-save.md) for RTX 50 cards
-- Automatic switch to a backup pool
-- A locked-up GPU is set aside and the others keep mining
 
-**[Download v2.4.7](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [All options](./docs/options.md) · [Discord](https://discord.gg/s6Hpcer4rK)
+**[Download v2.4.7](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## Coins and miner fees
 
-| Coin | `--algorithm` | Fee on PF Pool | Fee on other pools |
+| Coin | Algorithm | PF Pool | Other pools |
 | --- | --- | --- | --- |
-| Pearl (PRL) | `pearlhash` (default) | **0%** | 1% |
-| Quantus (QTC) | `quantus` | **0%** | 2% |
-| Proxima (PROX) | `proxima` | Not available | 1% |
+| PRL | `pearlhash` | **0%** | 1% |
+| QTC | `quantus` | **0%** | 2% |
+| PROX | `proxima` | Not available | 1% |
 
-The miner takes this fee. Pools charge their own fee on top. At startup, the `DEVFEE` line in the log shows the fee in use.
+Pools charge their own fee on top. The `DEVFEE` line in the log shows the miner fee in use.
 
 ## Install and start
 
-- **GPU:** NVIDIA RTX 20 / 30 / 40 / 50, CMP, Tesla V100 and newer data center cards ([hashrates](./docs/hashrate.md)). GTX 10 / 16 cards can mine QTC.
-- **Driver:** RTX 50 needs 575 or newer. If a driver is too old, the miner stops and names the version you need.
-- **System:** 64-bit Linux or Windows, or HiveOS.
+**You need** an NVIDIA RTX 20 to 50, CMP or Tesla V100 card, or a newer data center card. RTX 50 needs driver 575 or newer.
 
-These examples mine PRL on PF Pool. Replace `YOUR_PRL_ADDRESS` with your own address, which starts with `prl1`. No address yet? Create one in the [official Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet).
+Replace `YOUR_PRL_ADDRESS` with your PRL address, which starts with `prl1`. You can create one in the [official Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet).
 
 **Click your system:**
 
@@ -45,9 +41,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-The miner stops when you close the terminal. To keep it running, start it inside `screen` or `tmux`. The package also has `start.sh`, which restarts the miner if it exits: set `WALLET_ADDRESS` in the file first.
-
-On a Tesla V100, use `./miner-cuda12` instead of `"$(./pick-miner.sh)"`.
+Keep the terminal open, or run it in `screen`. On a Tesla V100, replace `"$(./pick-miner.sh)"` with `./miner-cuda12`.
 
 </details>
 
@@ -56,9 +50,7 @@ On a Tesla V100, use `./miner-cuda12` instead of `"$(./pick-miner.sh)"`.
 
 1. Download [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and extract it.
 2. Right-click `start-miner.bat`, choose **Edit**, and set `WALLET` to your PRL address and `WORKER` to a name for this computer.
-3. Double-click `start-miner.bat`. It restarts the miner if it exits.
-
-For an RTX 50 card, install the latest NVIDIA driver first.
+3. Double-click `start-miner.bat`.
 
 </details>
 
@@ -66,8 +58,8 @@ For an RTX 50 card, install the latest NVIDIA driver first.
 <summary><b>HiveOS</b></summary>
 
 1. Add your PRL address as a wallet.
-2. Import the flight sheet below and select that wallet.
-3. Apply it to your rig. A Tesla V100 needs a driver older than 580 here.
+2. Import this flight sheet and select the wallet.
+3. Apply it to your rig. A Tesla V100 needs a driver older than 580.
 
 ```json
 {
@@ -93,96 +85,84 @@ For an RTX 50 card, install the latest NVIDIA driver first.
 }
 ```
 
-Put extra options in **Extra config arguments**.
-
 </details>
 
 <details name="system">
 <summary><b>Docker</b></summary>
 
-You need the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 
 ```sh
-docker run -d \
-  --name pearl-miner \
-  --restart unless-stopped \
-  --gpus all \
+docker run -d --name pearl-miner --restart unless-stopped --gpus all \
   pearlfortune/pearl-miner:v2.4.7 \
   --proxy global.pearlfortune.org:443 \
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"
-
-docker logs -f pearl-miner
 ```
+
+See the log with `docker logs -f pearl-miner`.
 
 </details>
 
-## Mine another coin or use another pool
+## Other coins and pools
 
-Change these two options in the start command:
+| Coin | Pool | `--proxy` | `--address` |
+| --- | --- | --- | --- |
+| PRL | PF Pool | `global.pearlfortune.org:443` | PRL address |
+| PRL | PF Pool, Japan | `jp.pearlfortune.org:443` | PRL address |
+| PRL | Kryptex | `stratum+ssl://prl.kryptex.network:8048` | PRL address |
+| PRL | Peryn | `stratum+ssl://pool.peryn.ai:3443` | PRL address |
+| PRL | F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | F2Pool account |
 
-| Coin and pool | `--proxy` | `--address` |
-| --- | --- | --- |
-| PRL, PF Pool | `global.pearlfortune.org:443` | PRL address |
-| PRL, Kryptex | `stratum+ssl://prl.kryptex.network:8048` | PRL address |
-| PRL, Peryn | `stratum+ssl://pool.peryn.ai:3443` | PRL address |
-| PRL, F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | F2Pool account name |
-| QTC, PF Pool | `quantus.pearlfortune.org:7000` | QTC address, starts with `qz` |
-| PROX, InnovLab | `fast-hk1.innovlab.cc:19701` | `0x` and 64 hex characters |
+**QTC** ([guide for every system](./QUANTUS.md)):
 
-For QTC, also add `--algorithm quantus`. For PROX, add `--algorithm proxima` and leave out the overclocking options.
+```sh
+"$(./pick-miner.sh)" --algorithm quantus \
+  --proxy quantus.pearlfortune.org:7000 \
+  --address YOUR_QTC_ADDRESS \
+  --worker "$(hostname)"
+```
 
-In Japan and nearby, use `jp.pearlfortune.org:443` for PRL on PF Pool.
+**PROX**:
 
-More: [HiveOS flight sheets for other pools](./docs/other-pools.md) · [QTC guide](./QUANTUS.md) · [PF Pool fees and payouts](./docs/pool.md)
+```sh
+"$(./pick-miner.sh)" --algorithm proxima \
+  --proxy fast-hk1.innovlab.cc:19701 \
+  --address 0xYOUR_ACCOUNT_ID \
+  --worker "$(hostname)"
+```
+
+Flight sheets for other pools are [here](./docs/other-pools.md).
 
 ## Common options
 
 | Option | What it does |
 | --- | --- |
-| `--worker NAME` | Name of this rig. The default is the host name |
-| `--gpu-devices 0,2` | Use only these GPUs, numbered as in `nvidia-smi`. The default is all |
+| `--worker rig01` | Rig name |
+| `--gpu-devices 0,2` | Use only these GPUs |
 | `--gpu-cclock 2900` | Lock the core clock (MHz) |
 | `--gpu-coffset 200` | Core clock offset (MHz) |
-| `--gpu-mclock 810` | Lock the memory clock (MHz). 405, 810 and 5001 depend on the card and driver |
+| `--gpu-mclock 810` | Lock the memory clock (MHz) |
 | `--gpu-plimit 250` | Power limit (W) |
-| `--power-save 1` | Lower the power draw, levels 1 to 3 |
-| `--socks5 HOST:PORT` | Connect through a SOCKS5 proxy |
-| `--tui` | Show the live dashboard |
+| `--power-save 1` | Use less power |
 
-The clock and power options need Linux and root. One value applies to every GPU. For separate values, list them in GPU order and use `*` to skip a GPU: `--gpu-cclock '*,2400,2400'`. The numbers above are examples, not recommended settings.
+The last five need Linux and root. The numbers are examples. To set GPUs one by one, separate values with commas: `2900,2700`.
 
-[All options and the config file](./docs/options.md)
+**[All options](./docs/options.md)**
 
-## Check that it works
-
-The log shows the coin, the pool and the fee at startup:
+## Is it working?
 
 ```text
-  * ALGO     pearlhash
-  * POOL     global.pearlfortune.org:443
-  * DEVFEE   0%
-```
-
-A line with `accepted=true` means the pool accepted your work:
-
-```text
+* POOL     global.pearlfortune.org:443
+* DEVFEE   0%
 event=submit.ack id=304 accepted=true outcome=accepted rtt=164ms device=7
 ```
 
-On PF Pool, look up your address on [pearlfortune.org](https://pearlfortune.org/) to see rigs, hashrate and payouts.
+`accepted=true` means the pool accepted your work. On PF Pool, look up your address on [pearlfortune.org](https://pearlfortune.org/) to see your hashrate and payouts.
 
-## Backup pools
+## If the pool goes down
 
-Repeat `--proxy` to add pools in order of priority. All of them use the same `--address`.
-
-```sh
---proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443
-```
-
-When a pool has been down for about 60 seconds, the miner moves to the next one. It goes back when the first pool recovers.
-
-When you mine PRL with a PRL address, the miner also adds PF Pool and then Kryptex as the last backups. Earnings from that time are in that pool, under the same address. The fee of that pool applies: 0% on PF Pool, 1% on Kryptex.
+After about 60 seconds the miner moves to a backup pool, and it goes back when your pool recovers. For PRL, the backups are PF Pool (0% fee) and then Kryptex (**1% fee**). Earnings from that time are in the backup pool, under the same PRL address. To set your own backups, add more `--proxy` options.
 
 ## FAQ
 
@@ -195,6 +175,7 @@ When you mine PRL with a PRL address, the miner also adds PF Pool and then Krypt
 - On Windows, remove overclock options. The miner does not support them there.
 
 </details>
+
 <details>
 <summary><b>I mined, but no PRL has arrived</b></summary>
 
@@ -205,29 +186,16 @@ When you mine PRL with a PRL address, the miner also adds PF Pool and then Krypt
 If you mine on another pool, that pool handles the payout. If the log shows that the miner switched to a backup pool, check that pool too.
 
 </details>
+
 <details>
 <summary><b>My antivirus flags the miner</b></summary>
 
 Antivirus tools often flag mining software. Download it only from the [Releases page](https://github.com/pearlfortune/pearl-miner/releases) or [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner), and do not use copies from anywhere else.
 
 </details>
-<details>
-<summary><b>I found this miner on my computer but never installed it</b></summary>
 
-Someone may have access to your computer.
-
-1. Note the wallet address after `--address` in the miner's command line.
-2. Stop the process, delete its files, and check startup items, scheduled tasks and cron jobs.
-3. Change your passwords, remove unknown SSH keys and install system updates.
-4. Report the wallet address in [Discord](https://discord.gg/s6Hpcer4rK) or in an [issue](https://github.com/pearlfortune/pearl-miner/issues).
-
-</details>
+Found PF Miner on a computer where you did not install it? [What to do](./docs/not-installed.md).
 
 ## More
 
-- [All options](./docs/options.md)
-- [Power saving](./docs/power-save.md)
-- [Hashrate of each card](./docs/hashrate.md)
-- [PF Pool fees and payouts](./docs/pool.md)
-- [Other miners on PF Pool](./docs/other-miners.md)
-- [Release notes](https://github.com/pearlfortune/pearl-miner/releases)
+[Hashrate of each card](./docs/hashrate.md) · [PF Pool fees and payouts](./docs/pool.md) · [Other miners on PF Pool](./docs/other-miners.md) · [Release notes](https://github.com/pearlfortune/pearl-miner/releases)

@@ -4,7 +4,7 @@
 
 Other PRL pools need v2.4.3 or newer. The miner fee is 1%. The pool charges its own fee and pays you directly.
 
-For Linux, Windows and Docker, see the [options for each pool](../README.md#mine-another-coin-or-use-another-pool). In `start-miner.bat` on Windows, change `PROXY` and `WALLET`. If your pool goes down, see [backup pools](../README.md#backup-pools).
+For Linux, Windows and Docker, see the [options for each pool](../README.md#other-coins-and-pools). In `start-miner.bat` on Windows, change `PROXY` and `WALLET`. If your pool goes down, see [backup pools](../README.md#if-the-pool-goes-down).
 
 ## HiveOS flight sheets
 
