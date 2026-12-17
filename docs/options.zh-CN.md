@@ -23,7 +23,7 @@
 | --- | --- |
 | `--socks5 HOST:PORT` | 走 SOCKS5 代理。带账号：`'socks5://USER:PASS@HOST:PORT'` |
 | `--failover-after-secs N` | 矿池断开多少秒后换下一个，默认 60 |
-| `--reconnect-delay TIME` | 第一次重连前等多久，默认 1s，最长 30s |
+| `--reconnect-delay TIME` | 第一次重连前等多久，最长 30s |
 | `--initial-connect-splay-secs N` | 首次连接前随机等几秒，默认 3 |
 | `--keepalive-interval TIME` | 多久没数据就发一次心跳，默认 15s |
 | `--keepalive-timeout TIME` | 等心跳回复多久，默认 45s |
@@ -89,7 +89,7 @@ core_clock_mhz = [2900]
 power_limit_w = [250]
 ```
 
-先检查，再用它启动：
+先检查格式，再用它启动。检查不会发现填错的地址，请自己核对：
 
 ```sh
 "$(./pick-miner.sh)" --config config.toml --check-config

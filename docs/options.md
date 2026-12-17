@@ -23,7 +23,7 @@ These are the options of v2.4.7. Run the miner with `--help` to see the list for
 | --- | --- |
 | `--socks5 HOST:PORT` | Connect through a SOCKS5 proxy. With a login: `'socks5://USER:PASS@HOST:PORT'` |
 | `--failover-after-secs N` | How long a pool may be down before the next one is used. Default 60 |
-| `--reconnect-delay TIME` | Wait before the first reconnect. Default 1s, at most 30s |
+| `--reconnect-delay TIME` | Wait before the first reconnect, at most 30s |
 | `--initial-connect-splay-secs N` | Random wait before the first connection. Default 3 |
 | `--keepalive-interval TIME` | Send a ping after this much silence. Default 15s |
 | `--keepalive-timeout TIME` | How long to wait for the ping reply. Default 45s |
@@ -89,7 +89,7 @@ core_clock_mhz = [2900]
 power_limit_w = [250]
 ```
 
-Check the file, then start the miner with it:
+Check the format, then start the miner with the file. The check does not catch a wrong address, so compare it yourself:
 
 ```sh
 "$(./pick-miner.sh)" --config config.toml --check-config
