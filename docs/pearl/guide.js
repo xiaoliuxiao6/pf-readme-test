@@ -56,7 +56,6 @@ function translate(){
   });
   $('copyHost').title=tr('复制矿池地址','Copy pool endpoint');
   $('copyHost').setAttribute('aria-label',$('copyHost').title);
-  $('close').setAttribute('aria-label',tr('关闭','Close'));
   theme();
   const faq=[
     [tr('HiveOS 里如何填写钱包和矿机名？','How do I set a wallet and worker name in HiveOS?'),
@@ -107,7 +106,8 @@ function changeRoute(){
 function clearDownload(){
   if(downloadURL)URL.revokeObjectURL(downloadURL);
   downloadURL=null;
-  for(const a of [$('download'),$('export')])a.removeAttribute('href');
+  $('download').removeAttribute('href');
+  $('copySheet').disabled=true;
   $('json').textContent='';
 }
 function prepareSheet(){
@@ -116,11 +116,20 @@ function prepareSheet(){
   const json=regionText(file);
   const name=active.id+'-prl-'+$('region').value+'.json';
   downloadURL=isJP?URL.createObjectURL(new Blob([json],{type:'application/json'})):null;
-  for(const el of [$('download'),$('export')]){
-    el.href=downloadURL||'hiveos/'+active.id+'.json';el.download=name;
-  }
+  $('download').href=downloadURL||'hiveos/'+active.id+'.json';
+  $('download').download=name;
+  $('copySheet').disabled=false;
   $('filename').textContent=name;
-  $('json').textContent=json;
+  // Keep exactly the same text for display, copying and download.
+  const pre=$('json');
+  const tokens=json.split(/("(?:[^"\\]|\\.)*"|\b(?:true|false|null)\b)/g);
+  pre.replaceChildren(...tokens.map((value,i)=>{
+    if(i%2===0)return document.createTextNode(value);
+    const node=document.createElement('span');
+    node.className=tokens[i+1].trimStart().startsWith(':')?'key':value.startsWith('"')?'str':'bool';
+    node.textContent=value;
+    return node;
+  }));
   const install=JSON.parse(json).items[0].miner_config.install_url;
   $('copyPackage').title=install;
   $('copyPackage').onclick=()=>copy(install,$('copyPackage'));
@@ -160,7 +169,7 @@ function render(){
   const fee=official?tr('软件抽水 0%','0% miner fee'):tr('抽水以项目说明为准','See release for fees');
   $('meta').textContent=active.name+version+'　·　'+active.gpu+'　·　'+fee;
   $('wallet').hidden=isHive;
-  $('sheet').hidden=!isHive||!available;
+  $('sheetCode').hidden=$('sheet').hidden=!isHive||!available;
   $('manual').hidden=isHive||active.id==='rgminer';
   $('command').hidden=isHive;
   $('notes').hidden=true;
@@ -211,8 +220,7 @@ function render(){
 }
 let timer;
 function notify(message){
-  const host=$('modal').open?$('modal'):document.body;
-  host.append($('toast'));$('toast').textContent=message;
+  $('toast').textContent=message;
   clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2100);
 }
 async function copy(text,button){
@@ -234,12 +242,9 @@ $('address').oninput=updateCommand;
 $('region').onchange=render;
 $('miner').onchange=render;
 $('copyHost').onclick=()=>copy($('host').textContent,$('copyHost'));
+$('copySheet').onclick=()=>copy($('json').textContent,$('copySheet'));
 $('copyJson').onclick=()=>copy($('json').textContent,$('copyJson'));
 $('copyCmd').onclick=()=>copy($('cmd').textContent,$('copyCmd'));
-$('preview').onclick=()=>{$('modal').showModal();$('json').scrollTop=0;};
-$('close').onclick=()=>$('modal').close();
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close();};
-$('modal').onclose=()=>{$('toast').textContent='';document.body.append($('toast'));};
 modes.forEach(b=>b.onclick=()=>{
   official=b.dataset.mode==='official';
   if(!official&&os==='docker')os='linux';

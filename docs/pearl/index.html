@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <title>Pearl 矿池接入指南 · Pearl Fortune</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="page.css">
-<script defer src="guide.js"></script>
+<link rel="stylesheet" href="page.css?v=2">
+<script defer src="guide.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -67,7 +67,7 @@
         <div id="sheet">
           <div class="actions">
             <a class="primary" id="download" href="hiveos/pf-miner.json" download="PF_Pearl.json"><i data-icon="download"></i><span data-en="Download flight sheet">下载 HiveOS 飞行表</span></a>
-            <button class="outline" id="preview"><i data-icon="code"></i><span data-en="Preview JSON">预览 JSON</span></button>
+            <button class="outline" id="copySheet" disabled><i data-icon="copy"></i><span data-en="Copy JSON">复制 JSON</span></button>
           </div>
           <div class="footlinks">
             <a id="hiveLink" target="_blank" rel="noopener" href="https://the.hiveos.farm/"><span data-en="Open HiveOS">打开 HiveOS 控制台</span><i data-icon="arrow"></i></a>
@@ -90,7 +90,14 @@
         </div>
       </aside>
     </div>
-    <div id="command" hidden>
+    <section id="sheetCode" class="codepanel" hidden>
+      <div class="cmdtop">
+        <strong id="filename"></strong>
+        <button id="copyJson"><i data-icon="copy"></i><span data-en="Copy JSON">复制 JSON</span></button>
+      </div>
+      <pre id="json" aria-labelledby="filename" tabindex="0"></pre>
+    </section>
+    <div id="command" class="codepanel" hidden>
       <div class="cmdtop"><strong id="cmdtype"></strong><button id="copyCmd"><i data-icon="copy"></i><span data-en="Copy command">复制命令</span></button></div>
       <pre id="cmd" tabindex="0"></pre>
     </div>
@@ -105,12 +112,6 @@
   </section>
 </main>
 <footer class="wrap"><span>Pearl Fortune　/　<span data-en="Setup preview">接入指南演示版</span></span><a href="https://discord.gg/mHy9jQkk4J" target="_blank" rel="noopener">Discord <i data-icon="arrow"></i></a></footer>
-<dialog id="modal" aria-labelledby="filename">
-  <div class="cmdtop"><strong id="filename"></strong><button id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
-  <pre id="json" tabindex="0"></pre>
-  <div class="dialogActions"><button class="outline" id="copyJson"><i data-icon="copy"></i><span data-en="Copy JSON">复制 JSON</span></button>
-  <a id="export" class="primary" download><i data-icon="download"></i><span data-en="Download">下载飞行表</span></a></div>
-</dialog>
 <div id="toast" role="status"></div>
 </body>
 </html>
