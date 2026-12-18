@@ -141,7 +141,7 @@ const RU = {
   '.':'.', 'Flight sheet JSON':'JSON полётного листа', 'Command Prompt':'Командная строка',
   'Closing the terminal stops the miner. Use screen to keep it running.':'Если закрыть терминал, майнер остановится. Чтобы он продолжал работать в фоне, используйте screen.',
   'Open Command Prompt in the extracted folder and run this line.':'Откройте командную строку в папке с распакованными файлами и выполните эту команду.',
-  'When you see ':'Если в логе появилось ', ' in the log, the pool has accepted a share. ':', значит пул принял шару. ',
+  'When you see ':'Если в логе есть ', ' in the log, the pool has accepted a share. ':' — пул принял шару. ',
   'Enter your address at ':'Введите адрес на ', ' to check hashrate and earnings.':', чтобы увидеть хешрейт и доход.',
   'Copy JSON':'Копировать JSON', 'Copy command':'Копировать команду', 'Copied':'Скопировано', 'Selected — copy now':'Выделено — скопируйте',
   'PRL addresses start with prl1.':'Адрес PRL начинается с prl1.', 'Invalid PRL checksum or length. Check the address.':'Неверная контрольная сумма или длина адреса PRL. Проверьте адрес.',
