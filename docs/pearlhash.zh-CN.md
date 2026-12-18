@@ -1,6 +1,6 @@
 # Pearl (PRL)
 
-[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/)
 
 命令里的 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址（`prl1` 开头）。还没有地址？可以用官方[网页钱包](https://compute.pearlresearch.ai/)或[电脑钱包](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true#release-pearl-wallet-v3.0.0)创建，也可以用交易所的 PRL 充值地址。
 

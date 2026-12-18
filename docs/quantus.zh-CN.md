@@ -1,6 +1,6 @@
 # Quantus (QTC)
 
-[English](./quantus.md) | [简体中文](./quantus.zh-CN.md)　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[English](./quantus.md) | [简体中文](./quantus.zh-CN.md)　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/)
 
 ## PF Pool
 

@@ -4,7 +4,7 @@
 
 使用 NVIDIA 显卡挖 Pearl、Quantus 和 Proxima，支持 Linux、Windows、HiveOS 和 Docker。
 
-**[下载最新版](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/) · [显卡算力](./docs/hashrate.zh-CN.md) · [Discord](https://discord.gg/s6Hpcer4rK)
+**[下载最新版](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/) · [显卡算力](./docs/hashrate.zh-CN.md) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## 支持的算法
 

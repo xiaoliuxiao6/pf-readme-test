@@ -4,7 +4,7 @@ English | [简体中文](./README.zh-CN.md)
 
 Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and Docker.
 
-**[Download latest](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/) · [GPU hashrates](./docs/hashrate.md) · [Discord](https://discord.gg/s6Hpcer4rK)
+**[Download latest](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Command builder](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/) · [GPU hashrates](./docs/hashrate.md) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## Supported algorithms
 

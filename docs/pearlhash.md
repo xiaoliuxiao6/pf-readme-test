@@ -1,6 +1,6 @@
 # Pearl (PRL)
 
-[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Command builder](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/)
 
 Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address (starts with `prl1`). No address yet? Create one in the official [web wallet](https://compute.pearlresearch.ai/) or [desktop wallet](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true#release-pearl-wallet-v3.0.0), or use a PRL deposit address from an exchange.
 
