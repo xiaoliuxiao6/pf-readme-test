@@ -9,7 +9,7 @@
 将 `YOUR_QTC_ADDRESS` 换成你的 QTC 收款地址。请勿使用 PRL 地址。
 
 <details>
-<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
+<summary>启动命令</summary>
 
 **Linux**
 

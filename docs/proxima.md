@@ -9,7 +9,7 @@ Miner fee **1%** · [Pool website](https://innovlab.cc/)
 Replace `0xYOUR_ACCOUNT_ID` with your account ID (`0x` followed by 64 hexadecimal digits). Remove overclocking options for PROX.
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 

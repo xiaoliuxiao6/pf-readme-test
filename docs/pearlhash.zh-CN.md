@@ -14,7 +14,7 @@
 ## PF Pool
 
 <details>
-<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
+<summary>启动命令</summary>
 
 **Linux**
 
@@ -82,7 +82,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## F2Pool
 
 <details>
-<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
+<summary>启动命令</summary>
 
 **Linux**
 
@@ -148,7 +148,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Kryptex
 
 <details>
-<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
+<summary>启动命令</summary>
 
 **Linux**
 
@@ -214,7 +214,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Peryn
 
 <details>
-<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
+<summary>启动命令</summary>
 
 **Linux**
 

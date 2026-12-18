@@ -9,7 +9,7 @@ Miner fee **0%** · [Pool website](https://pearlfortune.org/)　·　[Pool fees 
 Replace `YOUR_QTC_ADDRESS` with your QTC payout address. A PRL address will not work.
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 

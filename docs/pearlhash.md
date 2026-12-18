@@ -14,7 +14,7 @@ Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create
 ## PF Pool
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 
@@ -82,7 +82,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## F2Pool
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 
@@ -148,7 +148,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Kryptex
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 
@@ -214,7 +214,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Peryn
 
 <details>
-<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
+<summary>Start commands</summary>
 
 **Linux**
 
