@@ -13,8 +13,6 @@ Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create
 
 ## PF Pool
 
-If the miner falls back to Kryptex, the miner fee is 1%. Check Kryptex for those earnings.
-
 <details>
 <summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
 

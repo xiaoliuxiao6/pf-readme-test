@@ -13,8 +13,6 @@
 
 ## PF Pool
 
-切换到备用矿池 Kryptex 时，软件抽水为 1%，收益在 Kryptex 查询。
-
 <details>
 <summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
