@@ -4,7 +4,7 @@
 
 **[下载](https://github.com/pearlfortune/pearl-miner/releases)** · **[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)** · **[显卡算力](./docs/hashrate.zh-CN.md)** · **[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
 
-NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
+NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），支持 Linux、Windows、HiveOS 和 Docker。
 
 **连 PF 矿池，软件抽水 0%！**
 
