@@ -249,8 +249,9 @@ footer .logo svg {width:31px}
 .runTop span {width:10px;height:10px;border-radius:50%;background:#33415f}
 .runHead {padding:12px 18px 4px;min-height:0;max-height:none;font:inherit;color:#8fa3c4;white-space:pre}
 .run table {width:calc(100% - 36px);margin:6px 18px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.run td,.run th {font-size:inherit;border-bottom:0;font-weight:400}
 .run th {color:#7f93b5;font-weight:400;text-align:left;padding:2px 8px 4px 0;border-bottom:1px solid #22304d}
-.run td {padding:1px 8px 1px 0;white-space:nowrap}
+.run td {padding:1px 8px 1px 0;white-space:nowrap;color:inherit}
 .run td:nth-child(3) {color:#e9eef7}
 .run tfoot td {border-top:1px solid #22304d;padding-top:4px;color:#e9eef7}
 .runLog {margin:10px 18px 0;color:#8fa3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -261,6 +262,6 @@ footer .logo svg {width:31px}
   .run .eff {display:none}
 }
 @media(max-width:700px) {
-  .run {width:100%;margin:0;font-size:12px}
+  .run {width:100%;margin:0 0 24px;font-size:12px}
   .runLog {white-space:normal;overflow-wrap:anywhere}
 }
