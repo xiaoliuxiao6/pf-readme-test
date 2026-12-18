@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PF Miner · NVIDIA 显卡挖矿软件</title>
   <link rel="icon" href="assets/pf-logo-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1218e">
-  <script defer src="app.js?v=1218e"></script>
+  <link rel="stylesheet" href="style.css?v=1218f">
+  <script defer src="app.js?v=1218f"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -43,24 +43,25 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <h1>PF Miner <span>v2.4.7</span></h1>
+        <h1>PF Miner</h1>
         <p data-i="subtitle"></p>
+        <ul class="facts"><li>v2.4.7</li><li data-i="factFee"></li><li>Linux · Windows · HiveOS · Docker</li><li data-i="factGpu"></li></ul>
         <div class="actions">
           <a class="primary" href="https://github.com/pearlfortune/pearl-miner/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg><span data-i="download"></span></a>
           <a class="secondary" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener"><svg><use href="#book"/></svg><span data-i="docs"></span></a>
         </div>
       </div>
     </section>
-    <section id="start" class="card">
+    <section id="start" class="more"><h2 data-i="builder"></h2>
+    <div class="card startGrid">
       <div class="config">
-        <h2><svg><use href="#sliders"/></svg><span data-i="builder"></span></h2>
         <div class="pair">
           <div class="select" id="coinSelect"><span id="coinLabel" data-i="coin"></span><button id="coin" aria-labelledby="coinLabel coin" aria-expanded="false" aria-controls="coins"></button><div class="menu" id="coins" hidden></div></div>
           <div class="select" id="poolSelect"><span id="poolLabel" data-i="pool"></span><button id="poolBtn" aria-labelledby="poolLabel poolBtn" aria-expanded="false" aria-controls="pools"></button><div class="menu" id="pools" hidden></div></div>
         </div>
         <div><span id="srvLabel" data-i="servers"></span><div id="servers" role="group" aria-labelledby="srvLabel"></div><p class="srvHint" id="serversHint" data-i="serversHint"></p></div>
-        <div><span id="osLabel" data-i="os"></span><div id="systems" role="group" aria-labelledby="osLabel"></div></div>
-        <div id="addressGroup">
+        <div class="grp"><span id="osLabel" data-i="os"></span><div id="systems" role="group" aria-labelledby="osLabel"></div></div>
+        <div id="addressGroup" class="grp">
           <div class="labelRow"><label id="addrLabel" for="address"></label><button id="help" aria-controls="wallet" aria-expanded="false" data-i="help"></button></div>
           <input id="address" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="addrError">
           <div class="error" id="addrError" aria-live="polite"></div>
@@ -91,6 +92,7 @@
         <div class="hint" id="after"></div>
         <div class="hint" id="success"></div>
       </div>
+    </div>
     </section>
     <section id="support" class="more"><h2 data-i="support"></h2>
       <div class="card supportGrid">
@@ -102,7 +104,7 @@
         </table><p data-i="fees"></p></div>
       </div>
     </section>
-    <section id="features" class="more"><h2 data-i="features"></h2><div id="featureList"></div></section>
+    <section id="features" class="more"><h2 data-i="features"></h2><div class="card" id="featureList"></div></section>
   </main>
   <footer class="wrap"><a href="#top" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a data-i="docs" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener"></a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
 </body>

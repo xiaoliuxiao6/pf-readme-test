@@ -106,6 +106,7 @@ const tr = (zh, english) => en ? english : zh;
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
+  factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
@@ -140,7 +141,7 @@ function features() {
     [tr('实时面板','Live dashboard'),tr('在终端查看每张卡的算力、温度和份额，每 2 秒刷新。','Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.'),'--tui']
   ];
   $('featureList').replaceChildren(...rows.map(([title, desc, param]) =>
-    el('details',{},el('summary',{},title,icon('down')),el('p',{},desc,...(param ? [' ',el('code',{},param)] : [])))));
+    el('div',{className:'feat'},el('h3',{},title),el('div',{},el('p',{},desc),...(param ? [el('code',{},param)] : [])))));
 }
 
 function dropdown(trigger, menu, entries, selected, contents, pick) {
@@ -195,7 +196,7 @@ document.addEventListener('keydown',event => {
 function render() {
   const r = build();
   dropdown('coin','coins',COINS,st.coin,(key,c) => [
-    el('span',{className:'token '+key,'aria-hidden':'true'},key === 'prl' ? '' : c.n[0]),
+    key === 'prox' ? el('span',{className:'token','aria-hidden':'true'},'P') : el('img',{className:'token',src:'assets/coin-'+key+'.svg',alt:''}),
     c.n,el('span',{className:'fullName'},coinNames[key])
   ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
