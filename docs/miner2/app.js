@@ -19,7 +19,7 @@ try {
   const saved = JSON.parse(localStorage.getItem('pfcmd') || '{}');
   if (Object.hasOwn(COINS, saved.coin) && Object.hasOwn(OSES, saved.os)) {
     for (const key of Object.keys(st)) {
-      if (key !== 'addr' && key !== 'srv' && typeof saved[key] === typeof st[key]) st[key] = saved[key];
+      if (key !== 'addr' && key !== 'srv' && key !== 'pool' && typeof saved[key] === typeof st[key]) st[key] = saved[key];
     }
     for (const key of [...Object.keys(COINS), 'f2']) {
       if (typeof saved.addr?.[key] === 'string') st.addr[key] = saved.addr[key];
@@ -196,7 +196,7 @@ function render() {
   dropdown('coin','coins',COINS,st.coin,(key,c) => [
     el('span',{className:'token '+key,'aria-hidden':'true'},key === 'prl' ? '' : c.n[0]),
     c.n,el('span',{className:'fullName'},coinNames[key])
-  ],key => st.coin = key);
+  ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
     icon('pool'),el('span',{},poolName(p)),
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
