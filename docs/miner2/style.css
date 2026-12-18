@@ -343,3 +343,8 @@ footer .logo svg {width:34px;height:21px}
 .notFound .links {display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}
 .notFound .links a {color:var(--blue);font-weight:500;min-height:40px}
 .notFound .links a:hover {text-decoration:underline}
+#lang {display:flex;align-items:center;gap:2px}
+#lang svg {margin-right:4px}
+#lang a {min-width:40px;padding:0 4px}
+#lang a[aria-current] {color:var(--ink);font-weight:650}
+@media(max-width:700px) {#lang svg {display:none} #lang a {min-width:36px;padding:0 2px}}

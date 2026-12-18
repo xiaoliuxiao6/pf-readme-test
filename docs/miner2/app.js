@@ -103,10 +103,55 @@ function build() {
 const $ = i => document.getElementById(i);
 const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const x in a) x in e ? e[x] = a[x] : e.setAttribute(x, a[x]); e.append(...k); return e; };
 
-// 中英文是两个网址(/ 和 /zh/),语言跟随页面;资源路径相对样式表所在目录
-const en = document.documentElement.lang === 'en';
+// 每种语言一个网址(/、/zh/、/ru/),语言跟随页面;资源路径相对样式表所在目录
+// 俄语按英文原文查 RU 表;拼接的句子在调用处直接给第三个参数。漏译时控制台提示并显示英文
+const LANG = document.documentElement.lang.slice(0, 2);
 const ROOT = document.querySelector('link[rel=stylesheet]').getAttribute('href').replace(/style\.css.*$/, '');
-const tr = (zh, english) => en ? english : zh;
+const RU = {
+  'Command builder':'Генератор команд', 'Features':'Возможности', 'Compatibility & fees':'Совместимость и комиссии',
+  'NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).':'Майнер для видеокарт NVIDIA: Pearl (PRL), Quantus (QTC) и Proxima (PROX).',
+  '0% fee on PF Pool':'Комиссия 0% на PF Pool', 'Use this or HiveOS OC, not both':'Не вместе с разгоном HiveOS',
+  'Choose a pool':'Выберите пул', 'Choose your system':'Выберите систему', 'Enter your address':'Введите адрес', 'Copy and run':'Скопируйте и запустите',
+  'RTX 20–50 series':'RTX 20–50 серий', 'Download PF Miner':'Скачать PF Miner', 'Docs':'Документация', 'Start mining':'Начать майнинг',
+  'Coin':'Монета', 'Pool':'Пул', 'Pool addresses':'Адреса пула',
+  'Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.':'Можно выбрать несколько. Первый адрес основной; после 60 секунд без связи майнер переключается на следующий.',
+  'Operating system':'Операционная система', 'Need an address?':'Нет адреса?', 'Web wallet ↗':'Веб-кошелёк ↗', 'Desktop wallet ↗':'Кошелёк для ПК ↗',
+  'You can also use a PRL deposit address from an exchange.':'Подойдёт и адрес для пополнения PRL на бирже.',
+  'Worker name':'Имя воркера', '(optional)':'(необязательно)', 'Overclocking':'Разгон',
+  'Overclocking requires root. Leave a field blank to omit that setting. A fan value of 0 stops the fans.':'Для разгона нужны права root. Пустое поле не добавляет параметр. Значение вентилятора 0 останавливает вентиляторы.',
+  'Supported GPUs':'Поддерживаемые видеокарты',
+  'NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.':'NVIDIA RTX 20–50 серий, CMP, Tesla V100 и более новые серверные видеокарты.',
+  'RTX 50 series cards require driver 575 or later.':'Для RTX 50 серии нужен драйвер 575 или новее.',
+  'Algorithm':'Алгоритм', 'PF Pool':'PF Pool', 'Other pools':'Другие пулы', 'N/A':'Нет', 'Miner fees only. Pool fees are separate.':'Указана комиссия майнера. Комиссия пула взимается отдельно.',
+  'Power saving':'Энергосбережение',
+  'PRL on Linux only. With the core clock locked, RTX 50 series GPUs used about 2–7% less power in tests with little change in hashrate.':'Только PRL на Linux. С фиксированной частотой ядра RTX 50 серии в тестах потребляли примерно на 2–7% меньше при почти том же хешрейте.',
+  'GPU tuning':'Разгон видеокарт',
+  'Set power limits, core and memory clocks, and fan speeds per GPU as root on Linux and HiveOS. Unavailable on Windows or PROX. On HiveOS, put them in Extra config arguments and leave HiveOS overclocking off.':'Лимит мощности, частоты ядра и памяти и обороты вентиляторов для каждой карты, с правами root на Linux и HiveOS. Недоступно на Windows и для PROX. В HiveOS укажите параметры в Extra config arguments и не включайте разгон HiveOS.',
+  'GPU isolation':'Изоляция видеокарт',
+  'If a GPU hangs, it stays offline until the next restart. Other GPUs keep mining. Enabled by default.':'Зависшая видеокарта отключается до следующей перезагрузки, остальные продолжают майнить. Включено по умолчанию.',
+  'Pool failover':'Резервный пул',
+  'Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.':'Повторите --proxy, чтобы добавить резервные пулы. После 60 секунд без связи майнер переключается, а когда основной пул снова доступен, возвращается.',
+  'Live dashboard':'Панель в терминале',
+  'Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.':'Хешрейт, температура и шары по каждой карте прямо в терминале. Обновление каждые 2 секунды.',
+  'Fee ':'Комиссия ', 'Global':'Глобальный', 'Japan':'Япония',
+  'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес, начинающийся с prl1',
+  'Address starting with qz':'Адрес, начинающийся с qz', '64 hex digits, optional 0x prefix':'64 шестнадцатеричных символа, можно с 0x',
+  'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Использовать версию CUDA 12', ', ':', ',
+  'Core offset':'Смещение ядра', 'Lock core clock':'Частота ядра', 'Memory offset':'Смещение памяти', 'Lock memory clock':'Частота памяти', 'Power limit':'Лимит мощности', 'Fan':'Вентилятор',
+  '.':'.', 'Flight sheet JSON':'JSON полётного листа', 'Command Prompt':'Командная строка',
+  'Closing the terminal stops the miner. Use screen to keep it running.':'Если закрыть терминал, майнер остановится. Чтобы он работал постоянно, используйте screen.',
+  'Open Command Prompt in the extracted folder and run this line.':'Откройте командную строку в распакованной папке и выполните эту строку.',
+  'When you see ':'Если в логе появилось ', ' in the log, the pool has accepted a share. ':', значит пул принял шару. ',
+  'Enter your address at ':'Введите адрес на ', ' to check hashrate and earnings.':', чтобы увидеть хешрейт и доход.',
+  'Copy JSON':'Копировать JSON', 'Copy command':'Копировать команду', 'Copied':'Скопировано', 'Selected — copy now':'Выделено — скопируйте',
+  'PRL addresses start with prl1.':'Адрес PRL начинается с prl1.', 'Invalid PRL checksum or length. Check the address.':'Неверная контрольная сумма или длина адреса PRL. Проверьте адрес.',
+  'Use 2–40 letters, numbers, hyphens or underscores.':'От 2 до 40 символов: латинские буквы, цифры, дефис и подчёркивание.',
+  'Check the QTC address. It must start with qz.':'Проверьте адрес QTC: он должен начинаться с qz.', 'Use 64 hex digits with an optional 0x prefix.':'Нужно 64 шестнадцатеричных символа, можно с 0x.',
+  'Use letters, numbers, dots, hyphens or underscores.':'Только латинские буквы, цифры, точка, дефис и подчёркивание.',
+  'Enter 0 to 100':'Введите от 0 до 100', 'Enter up to 5 digits':'Не больше 5 цифр',
+  'Core':'Ядро', 'Mem offset':'Смещение памяти', 'Memory':'Память', 'Power':'Мощность', 'Not set':'Не задан', 'Check tuning values':'Проверьте параметры разгона'
+};
+const tr = (zh, english, ru) => LANG === 'zh' ? zh : LANG !== 'ru' ? english : ru ?? RU[english] ?? (console.warn('ru missing:', english), english);
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX）。','NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).'],
@@ -231,7 +276,7 @@ function render() {
   }));
   $('addressGroup').hidden = !r.needAddr;
   $('workerGroup').hidden = !r.needWorker;
-  $('addrLabel').textContent = tr(r.label, r.p.acct ? 'F2Pool account' : r.c.n+' payout address');
+  $('addrLabel').textContent = tr(r.label, r.p.acct ? 'F2Pool account' : r.c.n+' payout address', r.p.acct ? 'Аккаунт F2Pool' : 'Адрес ' + r.c.n + ' для выплат');
   $('address').placeholder = r.p.acct ? tr('输入 F2Pool 账号名，不填地址','Enter your account name, not an address') :
     {prl:tr('输入以 prl1 开头的地址','Address starting with prl1'),qtc:tr('输入以 qz 开头的地址','Address starting with qz'),prox:tr('64 位十六进制，可带 0x','64 hex digits, optional 0x prefix')}[st.coin];
   $('address').value = st.addr[addrKey()] || '';
@@ -255,21 +300,25 @@ function render() {
   $('before').replaceChildren();
   if (b) {
     const first = {windows:'Download and extract ',docker:'Install ',hive:'Add a '+r.c.n+' wallet in HiveOS'}[r.os];
-    $('before').append(icon('info'),el('div',{},tr(b[0],first),...(b.length > 1 ? [link(b[2],b[1])] : []),tr('。','.')));
+    const firstRu = {windows:'Скачайте и распакуйте ',docker:'Установите ',hive:'Добавьте кошелёк '+r.c.n+' в HiveOS'}[r.os];
+    $('before').append(icon('info'),el('div',{},tr(b[0],first,firstRu),...(b.length > 1 ? [link(b[2],b[1])] : []),tr('。','.')));
   }
   $('file').textContent = r.os === 'hive' ? tr('飞行表 JSON','Flight sheet JSON') :
-    r.os === 'windows' ? tr(r.lang,'Command Prompt') : OSES[r.os] + tr(' 终端',' terminal');
+    r.os === 'windows' ? tr(r.lang,'Command Prompt') : tr(OSES[r.os] + ' 终端', OSES[r.os] + ' terminal', 'Терминал ' + OSES[r.os]);
   const after = {
     linux:'Closing the terminal stops the miner. Use screen to keep it running.',
     windows:'Open Command Prompt in the extracted folder and run this line.',
     hive:'Import the flight sheet and apply it to your rig.' + (r.urls.length > 1 ? ' Backup addresses go in Extra config arguments.' : '') + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
   };
+  const afterRu = {
+    hive:'Импортируйте полётный лист и примените его к ригу.' + (r.urls.length > 1 ? ' Резервные адреса укажите в Extra config arguments.' : '') + (st.coin === 'prl' ? ' Для Tesla V100 нужен драйвер ниже 580.' : '')
+  };
   $('after').replaceChildren();
-  if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os])));
+  if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os],afterRu[r.os])));
   $('success').replaceChildren(icon('ok'), el('div',{},tr('日志出现 ','When you see '),el('code',{},'accepted=true'),
     tr(' 表示矿池已收下份额。',' in the log, the pool has accepted a share. '),
     ...(r.p.site ? [tr('在 ','Enter your address at '),link('https://pearlfortune.org/','pearlfortune.org'),tr(' 输入地址查算力和收益。',' to check hashrate and earnings.')] :
-      [tr('在 '+r.p.n+' 查看收益。','Check earnings on '+r.p.n+'.')])));
+      [tr('在 '+r.p.n+' 查看收益。','Check earnings on '+r.p.n+'.','Доход смотрите на '+r.p.n+'.')])));
   preview(r);
 }
 

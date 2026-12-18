@@ -1,6 +1,7 @@
 // 教程页:给每个代码块加复制按钮
-const zh = document.documentElement.lang.startsWith('zh');
-const label = zh ? '复制' : 'Copy';
+const L = { zh: ['复制', '已复制', '已选中，请复制'], ru: ['Копировать', 'Скопировано', 'Выделено — скопируйте'], en: ['Copy', 'Copied', 'Selected — copy now'] };
+const T = L[document.documentElement.lang.slice(0, 2)] || L.en;
+const label = T[0];
 for (const pre of document.querySelectorAll('.doc pre')) {
   const box = document.createElement('div');
   const btn = document.createElement('button');
@@ -17,7 +18,7 @@ for (const pre of document.querySelectorAll('.doc pre')) {
       getSelection().removeAllRanges();
       getSelection().addRange(range);
     }
-    btn.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '已选中，请复制' : 'Selected — copy now');
+    btn.textContent = ok ? T[1] : T[2];
     setTimeout(() => { btn.textContent = label; }, 2000);
   };
   pre.replaceWith(box);
