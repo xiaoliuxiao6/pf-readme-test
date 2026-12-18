@@ -95,7 +95,7 @@ const tr = (zh, english) => en ? english : zh;
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
-  download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['启动命令生成器','Command builder'],
+  download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
   worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['高级设置','Advanced settings'],
