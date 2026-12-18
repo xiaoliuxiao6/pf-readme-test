@@ -29,7 +29,7 @@ header {background:#fff;border-bottom:1px solid #e6ebf4;position:relative;z-inde
 #lang {margin-left:24px}
 #lang:before {content:"";height:20px;border-left:1px solid var(--line);margin-right:14px}
 main {isolation:isolate}
-.hero {display:flex;position:relative;align-items:center;height:clamp(324px,25.5vw,374px)}
+.hero {display:flex;position:relative;align-items:center;gap:48px;min-height:clamp(324px,25.5vw,374px);padding:40px 0}
 .intro {z-index:1}
 h1 {display:flex;align-items:center;gap:20px;font-size:clamp(62px,5.55vw,82px);font-weight:750;line-height:1.09;letter-spacing:-.059em}
 h1 span {font-size:14px;color:#225bf2;background:#e6efff;border:1px solid #c9ddff;border-radius:100px;letter-spacing:.01em;font-weight:600;padding:6px 11px;margin-top:7px}
@@ -40,16 +40,6 @@ h1 span {font-size:14px;color:#225bf2;background:#e6efff;border:1px solid #c9ddf
 .primary:hover {background:#114bda;color:white}
 .secondary {border:1px solid #ced8e7;background:#fff;box-shadow:0 2px 4px #1b3b6808}
 .secondary:hover {border-color:#94b2ef}
-.art {width:50%;height:100%;position:absolute;right:0;top:0;display:grid;place-items:center;pointer-events:none;z-index:-1}
-.art img {position:absolute;width:100%;max-height:100%;object-fit:contain;top:51%;transform:translateY(-50%)}
-.art:before,.art:after {content:"";position:absolute;inset:0 -9% -20% -21%}
-.art:before {background:radial-gradient(ellipse at 53% 55%,#c6dcff 0%,#dfebff99 47%,transparent 72%)}
-.art:after {background-image:linear-gradient(17deg,transparent 49%,#87b0f255 49.7%,#87b0f255 50.3%,transparent 51%),linear-gradient(-17deg,transparent 49%,#87b0f255 49.7%,#87b0f255 50.3%,transparent 51%);background-size:118px 36px;mask-image:radial-gradient(ellipse,#000 25%,transparent 71%);z-index:-1}
-.art i {position:absolute;width:11px;height:11px;background:linear-gradient(#78a4ee,#78a4ee) center/100% 1.5px no-repeat,linear-gradient(#78a4ee,#78a4ee) center/1.5px 100% no-repeat}
-.art i:first-child {left:13%;top:27%}
-.art i:nth-child(2) {left:0;top:76%}
-.art i:nth-child(3) {right:1%;top:20%}
-.art i:nth-child(4) {right:13%;top:80%}
 .card {position:relative;border:1px solid #dfe6f1;border-radius:22px;background:white;box-shadow:0 10px 35px #17366509,0 2px 5px #1a355909;padding:34px}
 #start {display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:38px;align-items:start}
 h2 {font-size:25px;letter-spacing:-.035em;line-height:1.36;font-weight:680;display:flex;align-items:center;gap:12px}
@@ -149,8 +139,7 @@ footer .logo svg {width:31px}
   #start {gap:24px;padding:25px;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
   .pair {gap:12px}
   pre {padding:18px;font-size:13px}
-  .art:before,.art:after {right:-8%}
-  #systems button {gap:4px}
+    #systems button {gap:4px}
 }
 @media(max-width:1000px) {
   .external span,.select>button .fullName {display:none}
@@ -162,10 +151,9 @@ footer .logo svg {width:31px}
   #systems svg {width:16px}
   #poolBtn .fee {padding-inline:4px}
   #poolBtn>svg:first-child {display:none}
-  .hero {height:302px}
+  .hero {min-height:302px}
   .intro p {font-size:16px}
-  .art {width:48%}
-  .supportGrid {gap:4%}
+    .supportGrid {gap:4%}
 }
 @media(max-width:890px) {
   .wrap {width:90%;max-width:740px}
@@ -175,8 +163,7 @@ footer .logo svg {width:31px}
   #systems button,.select>button {font-size:15px;gap:8px}
   #systems svg {width:19px}
   .intro p {max-width:310px;margin:12px 0 23px}
-  .art {width:50%}
-  h1 {font-size:53px;gap:14px}
+    h1 {font-size:53px;gap:14px}
   h1 span {font-size:12px}
   .actions a {padding:0 17px;font-size:14px;gap:7px;height:46px}
   .supportGrid {grid-template-columns:1fr;gap:20px}
@@ -189,15 +176,11 @@ footer .logo svg {width:31px}
   #lang {gap:6px;margin:0}
   #lang:before {display:none}
   .external {margin-right:9px}
-  .hero {height:auto;flex-direction:column;align-items:center;padding:36px 0 0;text-align:center}
+  .hero {min-height:0;flex-direction:column;align-items:center;gap:28px;padding:36px 0 0;text-align:center}
   h1 {font-size:54px;justify-content:center}
   h1 span {padding:5px 8px}
   .intro p {font-size:15px;max-width:none;margin:12px 0 20px}
-  .art {width:100%;height:clamp(172px,50vw,228px);position:relative;margin:8px 0 5px}
-  .art:before,.art:after {inset:-10px -17px -10px}
-  .art i:nth-child(3) {right:6%}
-  .art i:nth-child(2) {left:4%}
-  .actions {justify-content:center;gap:10px}
+          .actions {justify-content:center;gap:10px}
   .actions a {padding:0 18px}
   .card,#start {padding:22px 18px;border-radius:17px}
   #start {gap:22px}
@@ -258,4 +241,26 @@ footer .logo svg {width:31px}
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   * {transition:none!important}
+}
+
+/* 首屏右侧:真实运行画面(6 张 RTX 5060 Ti 的运行日志) */
+.run {margin:0 0 0 auto;width:min(52%,600px);flex:none;background:#0e1627;color:#c9d4e6;border-radius:14px;padding:0 0 16px;box-shadow:0 18px 40px #0e16272e;font:13px/1.7 var(--mono);overflow:hidden;text-align:left}
+.runTop {display:flex;gap:7px;padding:12px 16px;background:#16203a}
+.runTop span {width:10px;height:10px;border-radius:50%;background:#33415f}
+.runHead {padding:12px 18px 4px;min-height:0;max-height:none;font:inherit;color:#8fa3c4;white-space:pre}
+.run table {width:calc(100% - 36px);margin:6px 18px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.run th {color:#7f93b5;font-weight:400;text-align:left;padding:2px 8px 4px 0;border-bottom:1px solid #22304d}
+.run td {padding:1px 8px 1px 0;white-space:nowrap}
+.run td:nth-child(3) {color:#e9eef7}
+.run tfoot td {border-top:1px solid #22304d;padding-top:4px;color:#e9eef7}
+.runLog {margin:10px 18px 0;color:#8fa3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runLog b {color:#4ade80;font-weight:400}
+.run figcaption {margin:10px 18px 0;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#6f82a3}
+@media(max-width:890px) {
+  .run {width:min(54%,520px);font-size:12px}
+  .run .eff {display:none}
+}
+@media(max-width:700px) {
+  .run {width:100%;margin:0;font-size:12px}
+  .runLog {white-space:normal;overflow-wrap:anywhere}
 }
