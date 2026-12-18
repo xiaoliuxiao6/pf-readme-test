@@ -8,11 +8,13 @@
 
 ## 支持的算法
 
-| 币种 | 算法 | PF 矿池抽水 | 其他矿池抽水 | 启动命令 |
-| --- | --- | ---: | ---: | --- |
-| **PRL** | pearlhash | **0%** | 1% | [查看命令](./docs/pearlhash.zh-CN.md) |
-| **QTC** | quantus | **0%** | 2% | [查看命令](./docs/quantus.zh-CN.md) |
-| **PROX** | proxima | — | 1% | [查看命令](./docs/proxima.zh-CN.md) |
+> #### PF Miner + PF Pool = Miner fee 0%
+
+| 币种     | 算法      |  Fee | 启动命令                              |
+| -------- | --------- | ---: | ------------------------------------- |
+| **PRL**  | pearlhash |   1% | [查看命令](./docs/pearlhash.zh-CN.md) |
+| **QTC**  | quantus   |   2% | [查看命令](./docs/quantus.zh-CN.md)   |
+| **PROX** | proxima   |   1% | [查看命令](./docs/proxima.zh-CN.md)   |
 
 ## 功能特点
 
@@ -33,3 +35,4 @@
 ## 进阶使用
 
 [显卡超频](./docs/overclock.zh-CN.md) · [省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装与排错](./docs/start.zh-CN.md)
+
