@@ -88,6 +88,7 @@ summary::-webkit-details-marker {display:none}
 #advanced summary {width:100%;min-height:48px;padding:0 14px;gap:10px;color:var(--ink);font-weight:600;font-size:15px}
 #advanced summary:hover {color:var(--ink)}
 #advanced summary .lead {width:19px;height:19px;color:var(--blue);flex:none}
+#advanced .ocTitle {white-space:nowrap;flex:none}
 #advanced .ocTitle small {font-weight:400;color:var(--muted);margin-left:4px;font-size:13px}
 #ocState {margin-left:auto;font-weight:400;font-size:13px;color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ocState.set {color:#184ed5;font-weight:500}
