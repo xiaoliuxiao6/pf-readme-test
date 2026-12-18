@@ -4,14 +4,12 @@
 
 `pearlhash`　·　v2.4.7　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
-- **[PF Pool](#pf-pool)** · miner fee **0%** · `global.pearlfortune.org:443`
-- **[F2Pool](#f2pool)** · miner fee 1% · `stratum+tcp://pearl.f2pool.com:5500` · use your F2Pool account name for `--address`
-- **[Kryptex](#kryptex)** · miner fee 1% · `stratum+ssl://prl.kryptex.network:8048`
-- **[Peryn](#peryn)** · miner fee 1% · `stratum+ssl://pool.peryn.ai:3443`
+- **[PF Pool](#pf-pool)** · miner fee **0%** · `global.pearlfortune.org:443` · [Website](https://pearlfortune.org/) · [Pool fees and payouts](./pool.md#pool-fees-prl)
+- **[F2Pool](#f2pool)** · miner fee 1% · `stratum+tcp://pearl.f2pool.com:5500` · use your F2Pool account name for `--address` · [Website](https://www.f2pool.com/)
+- **[Kryptex](#kryptex)** · miner fee 1% · `stratum+ssl://prl.kryptex.network:8048` · [Website](https://pool.kryptex.com/prl)
+- **[Peryn](#peryn)** · miner fee 1% · `stratum+ssl://pool.peryn.ai:3443` · [Website](https://peryn.ai/)
 
 ## PF Pool
-
-Miner fee **0%** · [Pool website](https://pearlfortune.org/)　·　[Pool fees and payouts](./pool.md#pool-fees-prl)
 
 Replace `YOUR_PRL_ADDRESS` with your PRL payout address. [Create a Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet) if you need an address.
 
@@ -85,8 +83,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## F2Pool
 
-Miner fee **1%** · [Pool website](https://www.f2pool.com/)
-
 Replace `YOUR_F2POOL_ACCOUNT` with your **F2Pool account name**. A wallet address will not work.
 
 <details>
@@ -155,8 +151,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## Kryptex
 
-Miner fee **1%** · [Pool website](https://pool.kryptex.com/prl)
-
 Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
 
 <details>
@@ -224,8 +218,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 </details>
 
 ## Peryn
-
-Miner fee **1%** · [Pool website](https://peryn.ai/)
 
 Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
 

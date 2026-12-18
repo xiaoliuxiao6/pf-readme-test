@@ -4,14 +4,12 @@
 
 `pearlhash`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
-- **[PF Pool](#pf-pool)**　软件抽水 **0%**　`global.pearlfortune.org:443`
-- **[F2Pool](#f2pool)**　软件抽水 1%　`stratum+tcp://pearl.f2pool.com:5500`　`--address` 填 F2Pool 账号名
-- **[Kryptex](#kryptex)**　软件抽水 1%　`stratum+ssl://prl.kryptex.network:8048`
-- **[Peryn](#peryn)**　软件抽水 1%　`stratum+ssl://pool.peryn.ai:3443`
+- **[PF Pool](#pf-pool)**　软件抽水 **0%**　`global.pearlfortune.org:443`　[官网](https://pearlfortune.org/) · [手续费与结算](./pool.zh-CN.md#矿池手续费prl)
+- **[F2Pool](#f2pool)**　软件抽水 1%　`stratum+tcp://pearl.f2pool.com:5500`　`--address` 填 F2Pool 账号名　[官网](https://www.f2pool.com/)
+- **[Kryptex](#kryptex)**　软件抽水 1%　`stratum+ssl://prl.kryptex.network:8048`　[官网](https://pool.kryptex.com/prl)
+- **[Peryn](#peryn)**　软件抽水 1%　`stratum+ssl://pool.peryn.ai:3443`　[官网](https://peryn.ai/)
 
 ## PF Pool
-
-软件抽水 **0%**　·　[矿池官网](https://pearlfortune.org/)　·　[手续费与结算](./pool.zh-CN.md#矿池手续费prl)
 
 将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。还没有地址？[创建 Pearl 钱包](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet)。
 
@@ -85,8 +83,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## F2Pool
 
-软件抽水 **1%**　·　[矿池官网](https://www.f2pool.com/)
-
 将 `YOUR_F2POOL_ACCOUNT` 换成 **F2Pool 账号名**，不要填钱包地址。
 
 <details>
@@ -155,8 +151,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## Kryptex
 
-软件抽水 **1%**　·　[矿池官网](https://pool.kryptex.com/prl)
-
 将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。
 
 <details>
@@ -224,8 +218,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 </details>
 
 ## Peryn
-
-软件抽水 **1%**　·　[矿池官网](https://peryn.ai/)
 
 将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。
 
