@@ -4,7 +4,7 @@
 
 **[下载](https://github.com/pearlfortune/pearl-miner/releases)** · **[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
 
-NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
+NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 
 **连 PF 矿池，软件抽水 0%！**
 
