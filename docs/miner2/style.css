@@ -89,7 +89,8 @@ img.token {object-fit:cover;background:none}
 #systems button[aria-pressed=true] {color:var(--ink);background:white;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.1)}
 .labelRow {display:flex;align-items:center;justify-content:space-between}
 #help {font-size:14px;font-weight:500;color:var(--blue);margin:-15px 0 -8px;padding-top:7px}
-#help:hover,.hint a:hover,.notes a:hover {text-decoration:underline}
+#poolSite {font-size:14px;font-weight:500;color:var(--blue);margin:-15px 0 -8px;padding-top:7px;min-width:0;white-space:nowrap}
+#help:hover,#poolSite:hover,.hint a:hover,.notes a:hover {text-decoration:underline}
 small {color:var(--faint);font-weight:400;font-size:14px}
 .config input::placeholder {color:#94a3b8;font-weight:400;font-size:14px}
 .config input[aria-invalid=true] {border-color:#d44242}

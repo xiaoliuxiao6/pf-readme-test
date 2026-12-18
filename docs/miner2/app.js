@@ -5,14 +5,14 @@ const setVersion = v => { V = v; REL = `https://github.com/pearlfortune/pearl-mi
 setVersion('2.4.7');
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
-    kx: { n: 'Kryptex', fee: 1, url: ['stratum+ssl://prl.kryptex.network:8048'] },
-    py: { n: 'Peryn', fee: 1, url: ['stratum+ssl://pool.peryn.ai:3443'] },
-    f2: { n: 'F2Pool', fee: 1, url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 } } },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
+    kx: { n: 'Kryptex', fee: 1, web: 'https://pool.kryptex.com/prl', url: ['stratum+ssl://prl.kryptex.network:8048'] },
+    py: { n: 'Peryn', fee: 1, web: 'https://peryn.ai/', url: ['stratum+ssl://pool.peryn.ai:3443'] },
+    f2: { n: 'F2Pool', fee: 1, web: 'https://www.f2pool.com/coin/pearl', url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 } } },
   qtc: { n: 'QTC', alg: 'quantus', ph: 'YOUR_QTC_ADDRESS', ex: 'qz 开头', old: 'RTX 20、GTX 16 / 10、CMP、V100、H100', bat: 'start-qtc.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, url: ['quantus.pearlfortune.org:7000'], site: 1 } } },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/quantus', url: ['quantus.pearlfortune.org:7000'], site: 1 } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
-    il: { n: 'InnovLab', fee: 1, url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
+    il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
 // 顺序同 SuanZu 超频:核心偏移、锁核心、显存偏移、锁显存、功耗、风扇
 const OC = { co: ['核心偏移', 'MHz', 'coffset'], cc: ['锁核心频率', 'MHz', 'cclock'], mo: ['显存偏移', 'MHz', 'moffset'], mc: ['锁显存频率', 'MHz', 'mclock'], pl: ['功耗上限', 'W', 'plimit'], fan: ['风扇', '%', 'fan'] };
@@ -207,6 +207,8 @@ function render() {
     icon('pool'),el('span',{},poolName(p)),
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
   ],key => st.pool = key);
+  $('poolSite').href = r.p.web;
+  $('poolSite').textContent = r.p.web.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') + ' ↗';
   const on = picked(r.p);
   $('serversHint').hidden = r.p.url.length < 2;
   $('servers').replaceChildren(...r.p.url.map((u, i) => {
