@@ -6,14 +6,14 @@
 
 **PRL**
 
-| 地区 | PF Miner | 其他挖矿软件 |
-| --- | --- | --- |
-| 全球 | `global.pearlfortune.org:443` | `global.pearlfortune.org:8888` |
-| 日本 | `jp.pearlfortune.org:443` | `jp.pearlfortune.org:8888` |
+| 地区 | PRL 矿池地址（所有矿工） |
+| --- | --- |
+| 全球 | `global.pearlfortune.org:443` |
+| 日本 | `jp.pearlfortune.org:443` |
 
 **QTC**：所有软件都用 `quantus.pearlfortune.org:7000`，见 [QTC 教程](../QUANTUS.zh-CN.md)。
 
-PRL 的两个端口都支持 SSL，不需要密码。不过请按各示例的写法填地址，有些软件改了前缀会连不上。
+PRL 的 443 端口支持 SSL，不需要密码。不过请按各示例的写法填地址，有些软件改了前缀会连不上。
 
 ## 矿池手续费（PRL）
 

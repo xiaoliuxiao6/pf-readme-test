@@ -6,14 +6,14 @@
 
 **PRL**
 
-| Region | PF Miner | Other miners |
-| --- | --- | --- |
-| Global | `global.pearlfortune.org:443` | `global.pearlfortune.org:8888` |
-| Japan | `jp.pearlfortune.org:443` | `jp.pearlfortune.org:8888` |
+| Region | PRL endpoint for all miners |
+| --- | --- |
+| Global | `global.pearlfortune.org:443` |
+| Japan | `jp.pearlfortune.org:443` |
 
 **QTC:** `quantus.pearlfortune.org:7000` for every miner. See the [QTC guide](../QUANTUS.md).
 
-Both PRL ports support SSL, and no password is needed. Still, use the address exactly as each example shows it, because some miners fail when the prefix is changed.
+The PRL endpoint on port 443 supports SSL, and no password is needed. Still, use the address exactly as each example shows it, because some miners fail when the prefix is changed.
 
 ## Pool fees (PRL)
 
