@@ -25,8 +25,8 @@
   <meta name="twitter:image" content="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/assets/og-zh.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PF Miner", "alternateName": "pearl-miner", "description": "PF Miner 是 NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），PF 矿池抽水 0%。支持 Linux、Windows、HiveOS 和 Docker，在线生成启动命令。", "url": "https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/", "inLanguage": "zh-CN", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, HiveOS, Docker", "softwareVersion": "2.4.7", "downloadUrl": "https://github.com/pearlfortune/pearl-miner/releases/latest", "image": "https://xiaoliuxiao6.github.io/pf-readme-test/miner2/assets/og-zh.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Pearl Fortune", "url": "https://pearlfortune.org/"}, "sameAs": ["https://github.com/pearlfortune/pearl-miner"]}</script>
   <link rel="icon" href="../assets/pf-logo-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=1218u">
-  <script defer src="../app.js?v=1218u"></script>
+  <link rel="stylesheet" href="../style.css?v=1218v">
+  <script defer src="../app.js?v=1218v"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -64,84 +64,90 @@
     <section class="hero">
       <div class="intro">
         <h1>PF Miner <span id="ver">v2.4.7</span></h1>
-        <p data-i="subtitle"></p>
-        <ul class="facts"><li data-i="factFee"></li><li>Linux · Windows · HiveOS · Docker</li><li data-i="factGpu"></li></ul>
+        <p data-i="subtitle">NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX）。</p>
+        <ul class="facts"><li data-i="factFee">PF 矿池抽水 0%</li><li>Linux · Windows · HiveOS · Docker</li><li data-i="factGpu">RTX 20–50 系</li></ul>
         <div class="actions">
-          <a class="primary" href="https://github.com/pearlfortune/pearl-miner/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg><span data-i="download"></span></a>
-          <a class="secondary" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener"><svg><use href="#book"/></svg><span data-i="docs"></span></a>
+          <a class="primary" href="https://github.com/pearlfortune/pearl-miner/releases/latest" target="_blank" rel="noopener"><svg><use href="#download"/></svg><span data-i="download">下载 PF Miner</span></a>
+          <a class="secondary" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener"><svg><use href="#book"/></svg><span data-i="docs">使用文档</span></a>
         </div>
       </div>
     </section>
-    <section id="start" class="more"><h2 data-i="builder"></h2>
+    <section id="start" class="more"><h2 data-i="builder">开始挖矿</h2>
     <div class="card startGrid">
       <div class="config">
         <div class="band">
-        <h3 class="step"><span class="num">1</span><span data-i="step1"></span></h3>
+        <h3 class="step"><span class="num">1</span><span data-i="step1">选择矿池</span></h3>
         <div class="pair">
-          <div class="select" id="coinSelect"><span id="coinLabel" data-i="coin"></span><button id="coin" aria-labelledby="coinLabel coin" aria-expanded="false" aria-controls="coins"></button><div class="menu" id="coins" hidden></div></div>
-          <div class="select" id="poolSelect"><span id="poolLabel" data-i="pool"></span><button id="poolBtn" aria-labelledby="poolLabel poolBtn" aria-expanded="false" aria-controls="pools"></button><div class="menu" id="pools" hidden></div></div>
+          <div class="select" id="coinSelect"><span id="coinLabel" data-i="coin">币种</span><button id="coin" aria-labelledby="coinLabel coin" aria-expanded="false" aria-controls="coins"><img class="token" src="../assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="coins" hidden><button aria-pressed="true"><img class="token" src="../assets/coin-prl.svg" alt="">PRL<span class="fullName">Pearl</span></button><button aria-pressed="false"><img class="token" src="../assets/coin-qtc.svg" alt="">QTC<span class="fullName">Quantus</span></button><button aria-pressed="false"><span class="token" aria-hidden="true">P</span>PROX<span class="fullName">Proxima</span></button></div></div>
+          <div class="select" id="poolSelect"><span id="poolLabel" data-i="pool">矿池</span><button id="poolBtn" aria-labelledby="poolLabel poolBtn" aria-expanded="false" aria-controls="pools"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF 矿池</span><span class="fee">抽水 0%</span><svg aria-hidden="true"><use href="#down"></use></svg></button><div class="menu" id="pools" hidden><button aria-pressed="true"><svg aria-hidden="true"><use href="#pool"></use></svg><span>PF 矿池</span><span class="fee">抽水 0%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Kryptex</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>Peryn</span><span class="fee paid">抽水 1%</span></button><button aria-pressed="false"><svg aria-hidden="true"><use href="#pool"></use></svg><span>F2Pool</span><span class="fee paid">抽水 1%</span></button></div></div>
         </div>
-        <div><span id="srvLabel" data-i="servers"></span><div id="servers" role="group" aria-labelledby="srvLabel"></div><p class="srvHint" id="serversHint" data-i="serversHint"></p></div>
-        </div>
-        <div class="band">
-        <h3 class="step"><span class="num">2</span><span id="osLabel" data-i="step2"></span></h3>
-        <div id="systems" role="group" aria-labelledby="osLabel"></div>
+        <div><span id="srvLabel" data-i="servers">矿池地址</span><div id="servers" role="group" aria-labelledby="srvLabel"><button aria-pressed="true" id="srv-0"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">global.pearlfortune.org:443</span><span class="area">全球</span></button><button aria-pressed="true" id="srv-1"><span class="box" aria-hidden="true"><svg aria-hidden="true"><use href="#check"></use></svg></span><span class="host">jp.pearlfortune.org:443</span><span class="area">日本</span></button></div><p class="srvHint" id="serversHint" data-i="serversHint">可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。</p></div>
         </div>
         <div class="band">
-        <h3 class="step"><span class="num">3</span><span data-i="step3"></span></h3>
+        <h3 class="step"><span class="num">2</span><span id="osLabel" data-i="step2">选择系统</span></h3>
+        <div id="systems" role="group" aria-labelledby="osLabel"><button aria-pressed="true" id="sys-linux"><svg aria-hidden="true"><use href="#linux"></use></svg>Linux</button><button aria-pressed="false" id="sys-windows"><svg aria-hidden="true"><use href="#windows"></use></svg>Windows</button><button aria-pressed="false" id="sys-hive"><svg aria-hidden="true"><use href="#hive"></use></svg>HiveOS</button><button aria-pressed="false" id="sys-docker"><svg aria-hidden="true"><use href="#docker"></use></svg>Docker</button></div>
+        </div>
+        <div class="band">
+        <h3 class="step"><span class="num">3</span><span data-i="step3">填写收款地址</span></h3>
         <div class="row2 rowAddr">
         <div id="addressGroup">
-          <div class="labelRow"><label id="addrLabel" for="address"></label><button id="help" aria-controls="wallet" aria-expanded="false" data-i="help"></button></div>
-          <input id="address" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="addrError">
+          <div class="labelRow"><label id="addrLabel" for="address">PRL 收款地址</label><button id="help" aria-controls="wallet" aria-expanded="false" data-i="help">没有地址？</button></div>
+          <input id="address" placeholder="输入以 prl1 开头的地址" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="addrError">
           <div class="error" id="addrError" aria-live="polite"></div>
           <div class="notes" id="wallet" hidden>
-            <a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener" data-i="web"></a>
-            <a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true#release-pearl-wallet-v3.0.0" target="_blank" rel="noopener" data-i="desktop"></a>
-            <p data-i="exchange"></p>
+            <a href="https://compute.pearlresearch.ai/" target="_blank" rel="noopener" data-i="web">官方网页钱包 ↗</a>
+            <a href="https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&amp;expanded=true#release-pearl-wallet-v3.0.0" target="_blank" rel="noopener" data-i="desktop">官方电脑钱包 ↗</a>
+            <p data-i="exchange">也可以使用交易所的 PRL 充值地址。</p>
           </div>
         </div>
-        <div id="workerGroup"><label for="worker"><span data-i="worker"></span> <small data-i="optional"></small></label>
-          <input id="worker" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="workerError">
+        <div id="workerGroup"><label for="worker"><span data-i="worker">矿机名</span> <small data-i="optional">（可选）</small></label>
+          <input id="worker" placeholder="默认使用主机名" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="workerError">
           <div class="error" id="workerError" aria-live="polite"></div>
         </div>
         </div>
         <div class="row2">
-        <details id="advanced"><summary><svg class="lead"><use href="#sliders"/></svg><span class="ocTitle"><span data-i="advanced"></span><small data-i="optional"></small></span><span class="ocHive" id="hiveOcNote" data-i="hiveOc" hidden></span><span id="ocState"></span><span class="error" id="advancedError"></span><svg class="chev"><use href="#down"/></svg></summary>
-          <div id="tuning"><p data-i="tuning"></p><div class="pair" id="ocFields"></div></div>
+        <details id="advanced"><summary><svg class="lead"><use href="#sliders"/></svg><span class="ocTitle"><span data-i="advanced">超频</span><small data-i="optional">（可选）</small></span><span class="ocHive" id="hiveOcNote" data-i="hiveOc" hidden>与 HiveOS 自带超频二选一</span><span id="ocState">未设置</span><span class="error" id="advancedError"></span><svg class="chev"><use href="#down"/></svg></summary>
+          <div id="tuning"><p data-i="tuning">显卡超频需要 root 权限。留空则不添加对应参数。风扇填 0 会让风扇停转。</p><div class="pair" id="ocFields"><label>核心偏移<input id="co" placeholder="MHz" autocomplete="off" aria-describedby="coError" aria-invalid="false"><span class="error" id="coError"></span></label><label>锁核心频率<input id="cc" placeholder="MHz" autocomplete="off" aria-describedby="ccError" aria-invalid="false"><span class="error" id="ccError"></span></label><label>显存偏移<input id="mo" placeholder="MHz" autocomplete="off" aria-describedby="moError" aria-invalid="false"><span class="error" id="moError"></span></label><label>锁显存频率<input id="mc" placeholder="MHz" autocomplete="off" aria-describedby="mcError" aria-invalid="false"><span class="error" id="mcError"></span></label><label>功耗上限<input id="pl" placeholder="W" autocomplete="off" aria-describedby="plError" aria-invalid="false"><span class="error" id="plError"></span></label><label>风扇<input id="fan" placeholder="%" autocomplete="off" aria-describedby="fanError" aria-invalid="false"><span class="error" id="fanError"></span></label></div></div>
         </details>
-        <label class="legacy"><input type="checkbox" id="old"><span id="oldLabel"></span></label>
+        <label class="legacy"><input type="checkbox" id="old"><span id="oldLabel">使用 CUDA 12 版本 (Tesla V100)</span></label>
         </div>
         </div>
       </div>
       <div class="band last">
-      <h3 class="step"><span class="num">4</span><span data-i="step4"></span></h3>
+      <h3 class="step"><span class="num">4</span><span data-i="step4">复制命令运行</span></h3>
       <div class="result">
         <div id="before" class="hint"></div>
         <div class="console">
           <div class="consoleBar">
-            <span><svg><use href="#terminal"/></svg><span id="file"></span></span>
-            <button id="copyBtn" class="primary" aria-live="polite"></button>
+            <span><svg><use href="#terminal"/></svg><span id="file">Linux 终端</span></span>
+            <button id="copyBtn" class="primary" aria-live="polite"><svg aria-hidden="true"><use href="#copy"></use></svg>复制命令</button>
           </div>
-          <pre id="output" tabindex="0" dir="ltr"></pre>
+          <pre id="output" tabindex="0" dir="ltr"><span class="syntax">wget</span> https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.<span class="syntax">tar</span>.gz
+<span class="syntax">tar</span> xzf pearlfortune-v2.4.7.<span class="syntax">tar</span>.gz &amp;&amp; <span class="syntax">cd</span> pearlfortune
+"$(./pick-miner.sh)" \
+  <span class="syntax">--proxy</span> global.pearlfortune.org:443 \
+  <span class="syntax">--proxy</span> jp.pearlfortune.org:443 \
+  <span class="syntax">--address</span> <mark>YOUR_PRL_ADDRESS</mark> \
+  <span class="syntax">--worker</span> <mark>"$(hostname)"</mark></pre>
         </div>
-        <div class="hint" id="after"></div>
-        <div class="hint" id="success"></div>
+        <div class="hint" id="after"><svg aria-hidden="true"><use href="#info"></use></svg><div>关掉终端就会停。要一直跑，放进 screen。</div></div>
+        <div class="hint" id="success"><svg aria-hidden="true"><use href="#ok"></use></svg><div>日志出现 <code>accepted=true</code> 表示矿池已收下份额。在 <a href="https://pearlfortune.org/" target="_blank" rel="noopener">pearlfortune.org</a> 输入地址查算力和收益。</div></div>
       </div>
       </div>
     </div>
     </section>
-    <section id="support" class="more"><h2 data-i="support"></h2>
+    <section id="support" class="more"><h2 data-i="support">支持与费率</h2>
       <div class="card supportGrid">
-        <div><h3 data-i="gpu"></h3><p data-i="hardware"></p><p data-i="driver"></p></div>
-        <div><table><thead><tr><th data-i="coin"></th><th data-i="algorithm"></th><th data-i="pf"></th><th data-i="others"></th></tr></thead>
+        <div><h3 data-i="gpu">支持的显卡</h3><p data-i="hardware">NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。</p><p data-i="driver">RTX 50 系需要 575 或更新的驱动。</p></div>
+        <div><table><thead><tr><th data-i="coin">币种</th><th data-i="algorithm">算法</th><th data-i="pf">PF 矿池</th><th data-i="others">其他矿池</th></tr></thead>
           <tbody><tr><td>PRL <span>Pearl</span></td><td>pearlhash</td><td>0%</td><td>1%</td></tr>
           <tr><td>QTC <span>Quantus</span></td><td>quantus</td><td>0%</td><td>2%</td></tr>
-          <tr><td>PROX <span>Proxima</span></td><td>proxima</td><td data-i="na"></td><td>1%</td></tr></tbody>
-        </table><p data-i="fees"></p></div>
+          <tr><td>PROX <span>Proxima</span></td><td>proxima</td><td data-i="na">不支持</td><td>1%</td></tr></tbody>
+        </table><p data-i="fees">表中为软件抽水，矿池手续费另计。</p></div>
       </div>
     </section>
-    <section id="features" class="more"><h2 data-i="features"></h2><div class="card" id="featureList"></div></section>
+    <section id="features" class="more"><h2 data-i="features">功能特性</h2><div class="card" id="featureList"><div class="feat"><h3>省电模式</h3><div><p>仅限 Linux 上的 PRL。RTX 50 系锁定核心频率后，实测省电约 2%–7%，算力基本不变。</p><code>--power-save 1</code></div></div><div class="feat"><h3>显卡超频</h3><div><p>Linux 和 HiveOS 下以 root 身份逐卡设置功耗上限、核心和显存频率、风扇。Windows 和 PROX 不支持。HiveOS 写在飞行表「其他参数」里，不要同时用 HiveOS 自带超频。</p></div></div><div class="feat"><h3>故障隔离</h3><div><p>单张显卡卡死时，将它隔离到下次重启，其他卡继续挖矿。默认开启。</p><code>--gpu-hang-isolate on</code></div></div><div class="feat"><h3>备用矿池</h3><div><p>多次指定 --proxy 即可添加备用矿池。主矿池断开 60 秒后自动切换，恢复后切回。</p></div></div><div class="feat"><h3>实时面板</h3><div><p>在终端查看每张卡的算力、温度和份额，每 2 秒刷新。</p><code>--tui</code></div></div></div></section>
   </main>
-  <footer class="wrap"><a href="#top" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a data-i="docs" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener"></a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
+  <footer class="wrap"><a href="#top" class="logo"><svg><use href="#brand"/></svg>PF Miner</a><a data-i="docs" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/README.zh-CN.md" target="_blank" rel="noopener">使用文档</a><a href="https://discord.gg/s6Hpcer4rK" target="_blank" rel="noopener">Discord</a><a href="https://github.com/pearlfortune/pearl-miner" target="_blank" rel="noopener">GitHub</a></footer>
 </body>
 </html>
