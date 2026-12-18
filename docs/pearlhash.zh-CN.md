@@ -4,10 +4,12 @@
 
 命令里的 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。还没有地址？[创建 Pearl 钱包](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet)。
 
-- **[PF Pool](#pf-pool)**　软件抽水 **0%**　`global.pearlfortune.org:443`　[官网](https://pearlfortune.org/) · [手续费与结算](./pool.zh-CN.md#矿池手续费prl)
-- **[F2Pool](#f2pool)**　软件抽水 1%　`stratum+tcp://pearl.f2pool.com:5500`　`--address` 填 F2Pool 账号名　[官网](https://www.f2pool.com/)
-- **[Kryptex](#kryptex)**　软件抽水 1%　`stratum+ssl://prl.kryptex.network:8048`　[官网](https://pool.kryptex.com/prl)
-- **[Peryn](#peryn)**　软件抽水 1%　`stratum+ssl://pool.peryn.ai:3443`　[官网](https://peryn.ai/)
+| 矿池 | 软件抽水 | `--address` 填 | 链接 |
+| --- | ---: | --- | --- |
+| [PF Pool](#pf-pool) | **0%** | PRL 收款地址 | [官网](https://pearlfortune.org/) · [手续费与结算](./pool.zh-CN.md#矿池手续费prl) |
+| [F2Pool](#f2pool) | 1% | F2Pool 账号名 | [官网](https://www.f2pool.com/) |
+| [Kryptex](#kryptex) | 1% | PRL 收款地址 | [官网](https://pool.kryptex.com/prl) |
+| [Peryn](#peryn) | 1% | PRL 收款地址 | [官网](https://peryn.ai/) |
 
 ## PF Pool
 

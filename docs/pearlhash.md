@@ -4,10 +4,12 @@
 
 Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create a Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet) if you need one.
 
-- **[PF Pool](#pf-pool)** · miner fee **0%** · `global.pearlfortune.org:443` · [Website](https://pearlfortune.org/) · [Pool fees and payouts](./pool.md#pool-fees-prl)
-- **[F2Pool](#f2pool)** · miner fee 1% · `stratum+tcp://pearl.f2pool.com:5500` · use your F2Pool account name for `--address` · [Website](https://www.f2pool.com/)
-- **[Kryptex](#kryptex)** · miner fee 1% · `stratum+ssl://prl.kryptex.network:8048` · [Website](https://pool.kryptex.com/prl)
-- **[Peryn](#peryn)** · miner fee 1% · `stratum+ssl://pool.peryn.ai:3443` · [Website](https://peryn.ai/)
+| Pool | Miner fee | `--address` | Links |
+| --- | ---: | --- | --- |
+| [PF Pool](#pf-pool) | **0%** | PRL payout address | [Website](https://pearlfortune.org/) · [Pool fees and payouts](./pool.md#pool-fees-prl) |
+| [F2Pool](#f2pool) | 1% | F2Pool account name | [Website](https://www.f2pool.com/) |
+| [Kryptex](#kryptex) | 1% | PRL payout address | [Website](https://pool.kryptex.com/prl) |
+| [Peryn](#peryn) | 1% | PRL payout address | [Website](https://peryn.ai/) |
 
 ## PF Pool
 
