@@ -142,26 +142,22 @@ function dropdown(trigger, menu, entries, selected, contents, pick) {
   }));
 }
 function closeMenus() {
-  for (const id of ['coin','poolBtn','navToggle']) {
+  for (const id of ['coin','poolBtn']) {
     const btn = $(id);
     btn.setAttribute('aria-expanded','false');
     const target = $(btn.getAttribute('aria-controls'));
-    if (id === 'navToggle') target.classList.remove('open');
-    else target.hidden = true;
+    target.hidden = true;
   }
 }
-for (const id of ['coin','poolBtn','navToggle']) {
+for (const id of ['coin','poolBtn']) {
   const btn = $(id), list = $(btn.getAttribute('aria-controls'));
   btn.onclick = () => {
     const open = btn.getAttribute('aria-expanded') === 'true';
     closeMenus();
     if (!open) {
       btn.setAttribute('aria-expanded','true');
-      if (id === 'navToggle') list.classList.add('open');
-      else {
-        list.hidden = false;
-        list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
-      }
+      list.hidden = false;
+      list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
     }
   };
   list.addEventListener('keydown',event => {
@@ -172,10 +168,10 @@ for (const id of ['coin','poolBtn','navToggle']) {
   });
 }
 document.addEventListener('click',event => {
-  if (!event.target.closest('.select, #navToggle')) closeMenus();
+  if (!event.target.closest('.select')) closeMenus();
 });
 document.addEventListener('focusin',event => {
-  if (!event.target.closest('.select:has([aria-expanded=true]), #navToggle, nav')) closeMenus();
+  if (!event.target.closest('.select:has([aria-expanded=true])')) closeMenus();
 });
 document.addEventListener('keydown',event => {
   if (event.key === 'Escape') {
@@ -304,7 +300,6 @@ $('copyBtn').onclick = async () => {
 function translate() {
   document.documentElement.lang = tr('zh-CN','en');
   document.title = tr('PF Miner · NVIDIA 显卡挖矿软件','PF Miner · NVIDIA GPU miner');
-  $('navToggle').setAttribute('aria-label',tr('导航菜单','Navigation menu'));
   document.querySelectorAll('[data-i]').forEach(item => item.textContent = textFor(item.dataset.i));
   features();
   render();
