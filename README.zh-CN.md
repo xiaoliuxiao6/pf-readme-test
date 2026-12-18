@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-**[下载](https://github.com/pearlfortune/pearl-miner/releases)** · **[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
+**[下载](https://github.com/pearlfortune/pearl-miner/releases)** · **[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)** · **[显卡算力](./docs/hashrate.zh-CN.md)** · **[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
 
 NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 
@@ -174,6 +174,4 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 
 ## 文档
 
-- [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)：选好币种和矿池，生成命令
-- [各显卡算力](./docs/hashrate.zh-CN.md)
 - [用其他软件连 PF 矿池](./docs/other-miners.zh-CN.md)
