@@ -106,7 +106,7 @@ const tr = (zh, english) => en ? english : zh;
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
-  factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
+  factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], step1:['选择矿池','Choose a pool'], step2:['选择系统','Choose your system'], step3:['填写收款地址','Enter your address'], step4:['复制命令运行','Copy and run'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
