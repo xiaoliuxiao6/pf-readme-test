@@ -39,8 +39,8 @@ h1 {font-size:clamp(40px,3.6vw,52px);font-weight:700;line-height:1.1;letter-spac
 .facts {display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:12px 0 22px;padding:0;font-size:15px;color:var(--text);font-weight:500}
 .facts li {display:flex;align-items:center;gap:22px}
 .facts li+li:before {content:"";width:4px;height:4px;border-radius:50%;background:#cbd5e1;margin-left:-13px;margin-right:-13px}
-.facts li:first-child {color:var(--faint);font-weight:400}
-.facts li:nth-child(2) {color:#047857;font-weight:600}
+.facts li:first-child {color:#047857;font-weight:600}
+h1 span {font-size:18px;font-weight:500;color:var(--faint);letter-spacing:0;margin-left:6px}
 .actions {display:flex;gap:14px}
 .actions a {padding:0 22px;height:46px;border-radius:10px;font-size:16px;font-weight:600;gap:10px}
 .primary {background:var(--blue);color:white}

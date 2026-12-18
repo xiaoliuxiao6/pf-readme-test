@@ -1,6 +1,8 @@
 // 与 core.js 共用命令格式和本地存储键。界面只对生成结果做高亮和翻译。
-const V = '2.4.7', REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`;
-const TGZ = `pearlfortune-v${V}.tar.gz`, ZIP = `miner-windows-v${V}.zip`;
+// 写死的版本只作兜底，页面打开后从 GitHub 取最新正式版替换
+let V, REL, TGZ, ZIP;
+const setVersion = v => { V = v; REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`; TGZ = `pearlfortune-v${V}.tar.gz`; ZIP = `miner-windows-v${V}.zip`; };
+setVersion('2.4.7');
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
     pf: { n: 'PF 矿池', fee: 0, url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
@@ -339,6 +341,16 @@ function translate() {
   features();
   render();
 }
+fetch('https://api.github.com/repos/pearlfortune/pearl-miner/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    const m = d && /^v(\d+\.\d+\.\d+)$/.exec(d.tag_name || '');
+    if (!m || m[1] === V) return;
+    setVersion(m[1]);
+    $('ver').textContent = 'v' + V;
+    render();
+  })
+  .catch(() => {});
 $('lang').onclick = () => {
   en = !en;
   try { localStorage.setItem('pfLang', en ? 'en' : 'zh'); } catch {}
