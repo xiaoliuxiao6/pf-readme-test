@@ -1,26 +1,31 @@
-# PRL（pearlhash）启动命令
+<p align="center"><img src="../assets/pearl.svg" width="100%" alt="PF Miner · PRL 启动命令 · pearlhash"></p>
 
-[返回首页](../README.zh-CN.md)
+[← 返回首页](../README.zh-CN.md)　 · 　[生成启动命令](https://xiaoliuxiao6.github.io/pf-readme-test/)　 · 　[显卡算力](./hashrate.zh-CN.md)
 
-把 `YOUR_PRL_ADDRESS` 换成你的 PRL 地址。Windows 把 `rig01` 换成这台电脑的名字。
+## 选择矿池
 
-点开你的矿池：
+展开矿池，选择系统，复制对应的启动命令。
 
 <details name="pool">
-<summary><b>PF 矿池 · 软件抽水 0%</b></summary>
+<summary><b>PF 矿池</b>　 · 　软件抽水 0%　 · 　PRL 地址</summary>
 
-官网：[pearlfortune.org](https://pearlfortune.org/)
+将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。HiveOS 飞行表保留 `%WAL%`。
 
-**PF 矿池**：全球 `global.pearlfortune.org:443`，日本 `jp.pearlfortune.org:443`。
+**矿池手续费**　PPS（默认）4% · PPLNS 2% · 满 1 PRL 支付。
 
-| 结算方式 | 矿池手续费 |
-| --- | --- |
-| PPS（默认） | 4% |
-| PPLNS | 2% |
+PF 矿池连不上时，软件会自动换到备用线路和 Kryptex（软件抽水 1%），恢复后切回。
 
-满 1 PRL 支付，最新费率以[矿池网站](https://pearlfortune.org/pearl/)为准，切换结算方式请到 [Discord](https://discord.gg/s6Hpcer4rK) 找管理员。PF 矿池连不上时，软件会自动换到备用线路和 Kryptex（抽水 1%），恢复后切回。
+<details>
+<summary><b>节点地址、最新费率与结算方式切换</b></summary>
 
-**Linux**
+全球 `global.pearlfortune.org:443`，日本 `jp.pearlfortune.org:443`。
+
+最新费率以[矿池网站](https://pearlfortune.org/pearl/)为准，切换结算方式请到 [Discord](https://discord.gg/s6Hpcer4rK) 找管理员。
+
+</details>
+
+<details>
+<summary><b>Linux · 下载并启动</b></summary>
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -33,7 +38,21 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-**HiveOS**：导入飞行表
+</details>
+
+<details>
+<summary><b>Windows · 启动命令</b></summary>
+
+将 `rig01` 换成这台电脑的名字。解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+
+```bat
+miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --address YOUR_PRL_ADDRESS --worker rig01
+```
+
+</details>
+
+<details>
+<summary><b>HiveOS · 导入飞行表</b></summary>
 
 ```json
 {
@@ -59,13 +78,12 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-**Windows**：解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+</details>
 
-```bat
-miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --address YOUR_PRL_ADDRESS --worker rig01
-```
+<details>
+<summary><b>Docker · 启动容器</b></summary>
 
-**Docker**：先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.7 \
@@ -77,14 +95,19 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 </details>
 
+[pearlfortune.org](https://pearlfortune.org/)
+
+</details>
+
+---
+
 <details name="pool">
-<summary><b>F2Pool · 软件抽水 1%</b></summary>
+<summary><b>F2Pool</b>　 · 　软件抽水 1%　 · 　账号名</summary>
 
-官网：[f2pool.com](https://www.f2pool.com/)
+> **填写 F2Pool 账号名**，将 `YOUR_F2POOL_ACCOUNT` 换成账号名，勿填钱包地址。
 
-`YOUR_F2POOL_ACCOUNT` 填 F2Pool 账号名，不是钱包地址。
-
-**Linux**
+<details>
+<summary><b>Linux · 下载并启动</b></summary>
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -96,7 +119,21 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-**HiveOS**：导入飞行表
+</details>
+
+<details>
+<summary><b>Windows · 启动命令</b></summary>
+
+将 `rig01` 换成这台电脑的名字。解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+
+```bat
+miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCOUNT --worker rig01
+```
+
+</details>
+
+<details>
+<summary><b>HiveOS · 导入飞行表</b></summary>
 
 ```json
 {
@@ -122,13 +159,12 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-**Windows**：解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+</details>
 
-```bat
-miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCOUNT --worker rig01
-```
+<details>
+<summary><b>Docker · 启动容器</b></summary>
 
-**Docker**：先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.7 \
@@ -139,12 +175,19 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 </details>
 
+[f2pool.com](https://www.f2pool.com/)
+
+</details>
+
+---
+
 <details name="pool">
-<summary><b>Kryptex · 软件抽水 1%</b></summary>
+<summary><b>Kryptex</b>　 · 　软件抽水 1%　 · 　PRL 地址</summary>
 
-官网：[pool.kryptex.com/prl](https://pool.kryptex.com/prl)
+将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。HiveOS 飞行表保留 `%WAL%`。
 
-**Linux**
+<details>
+<summary><b>Linux · 下载并启动</b></summary>
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -156,7 +199,21 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-**HiveOS**：导入飞行表
+</details>
+
+<details>
+<summary><b>Windows · 启动命令</b></summary>
+
+将 `rig01` 换成这台电脑的名字。解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+
+```bat
+miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDRESS --worker rig01
+```
+
+</details>
+
+<details>
+<summary><b>HiveOS · 导入飞行表</b></summary>
 
 ```json
 {
@@ -182,13 +239,12 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-**Windows**：解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+</details>
 
-```bat
-miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDRESS --worker rig01
-```
+<details>
+<summary><b>Docker · 启动容器</b></summary>
 
-**Docker**：先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.7 \
@@ -199,12 +255,19 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 </details>
 
+[pool.kryptex.com/prl](https://pool.kryptex.com/prl)
+
+</details>
+
+---
+
 <details name="pool">
-<summary><b>Peryn · 软件抽水 1%</b></summary>
+<summary><b>Peryn</b>　 · 　软件抽水 1%　 · 　PRL 地址</summary>
 
-官网：[peryn.ai](https://peryn.ai/)
+将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。HiveOS 飞行表保留 `%WAL%`。
 
-**Linux**
+<details>
+<summary><b>Linux · 下载并启动</b></summary>
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -216,7 +279,21 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-**HiveOS**：导入飞行表
+</details>
+
+<details>
+<summary><b>Windows · 启动命令</b></summary>
+
+将 `rig01` 换成这台电脑的名字。解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+
+```bat
+miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --worker rig01
+```
+
+</details>
+
+<details>
+<summary><b>HiveOS · 导入飞行表</b></summary>
 
 ```json
 {
@@ -242,13 +319,12 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-**Windows**：解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+</details>
 
-```bat
-miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --worker rig01
-```
+<details>
+<summary><b>Docker · 启动容器</b></summary>
 
-**Docker**：先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.7 \
@@ -256,5 +332,9 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)"
 ```
+
+</details>
+
+[peryn.ai](https://peryn.ai/)
 
 </details>

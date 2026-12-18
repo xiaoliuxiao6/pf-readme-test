@@ -1,28 +1,43 @@
-# PF Miner 挖矿软件
+<p align="center"><img src="./assets/home.svg" width="100%" alt="PF Miner · NVIDIA 显卡挖矿软件 · Linux、Windows、HiveOS、Docker"></p>
 
-[English](./README.md) | 简体中文
+<p align="center">
+  <a href="https://github.com/pearlfortune/pearl-miner/releases"><img src="./assets/download.svg" width="160" alt="下载 PF Miner"></a>&nbsp;&nbsp;
+  <a href="https://xiaoliuxiao6.github.io/pf-readme-test/"><img src="./assets/generate.svg" width="160" alt="生成启动命令"></a>
+</p>
 
-**[下载](https://github.com/pearlfortune/pearl-miner/releases)** · **[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)** · **[显卡算力](./docs/hashrate.zh-CN.md)** · **[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
+<p align="center"><a href="./docs/hashrate.zh-CN.md">显卡算力</a>　 · 　<a href="https://pearlfortune.org/">矿池官网</a>　 · 　<a href="https://discord.gg/s6Hpcer4rK">Discord</a>　 · 　<a href="./README.md">English</a></p>
 
-NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX），支持 Linux、Windows、HiveOS 和 Docker。
+## 选择币种
 
-**连 PF 矿池，软件抽水 0%！**
+<p align="center">
+  <a href="./docs/pearlhash.zh-CN.md"><img src="./assets/prl.svg" width="32%" alt="PRL · Pearl 启动命令"></a>&nbsp;
+  <a href="./docs/quantus.zh-CN.md"><img src="./assets/qtc.svg" width="32%" alt="QTC · Quantus 启动命令"></a>&nbsp;
+  <a href="./docs/proxima.zh-CN.md"><img src="./assets/prox.svg" width="32%" alt="PROX · Proxima 启动命令"></a>
+</p>
 
-## 支持的算法
+PF 矿池挖 PRL、QTC **软件抽水 0%**。
 
-| 算法 | 币种 | 连 PF 矿池 | 连其他矿池 | 启动命令 |
-| --- | --- | --- | --- | --- |
-| pearlhash | PRL | **0%** | 1% | [PF 矿池、F2Pool、Kryptex、Peryn](./docs/pearlhash.zh-CN.md) |
-| quantus | QTC | **0%** | 2% | [PF 矿池](./docs/quantus.zh-CN.md) |
-| proxima | PROX | — | 1% | [innovlab](./docs/proxima.zh-CN.md) |
+<details>
+<summary>查看各币种费率与支持的矿池</summary>
 
-## 参数
+矿池手续费另计。
 
-### 常用
+| 币种 | 算法 | 支持的矿池示例 | PF 池软件抽水 | 其他池软件抽水 |
+| --- | --- | --- | ---: | ---: |
+| [PRL](./docs/pearlhash.zh-CN.md) | pearlhash | PF、F2Pool、Kryptex、Peryn | **0%** | 1% |
+| [QTC](./docs/quantus.zh-CN.md) | quantus | PF | **0%** | 2% |
+| [PROX](./docs/proxima.zh-CN.md) | proxima | innovlab | — | 1% |
+
+</details>
+
+## 参数参考
+
+<details>
+<summary><b>常用参数</b>　矿池、钱包与矿机名</summary>
 
 | 参数 | 作用 |
 | --- | --- |
-| `-a`, `--algorithm NAME` | `pearlhash`、`quantus` 或 `proxima`。不写时，QTC 地址自动用 `quantus`，其他用 `pearlhash` |
+| `-a`, `--algorithm NAME` | PRL 用 `pearlhash`，QTC 用 `quantus`，PROX 用 `proxima` |
 | `--proxy POOL` | 矿池地址。备用矿池用逗号隔开，或者多写几个 `--proxy` |
 | `--address ADDRESS` | 收款地址或矿池账号 |
 | `--worker NAME` | 矿机名，默认用主机名 |
@@ -30,7 +45,14 @@ NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（P
 | `--socks5 HOST:PORT` | 走 SOCKS5 代理。带账号：`'socks5://USER:PASS@HOST:PORT'` |
 | `--tui` | 打开终端实时面板 |
 
-### 超频
+省略 `-a` 时，QTC 地址自动使用 `quantus`，其他地址默认使用 `pearlhash`。
+
+</details>
+
+<details>
+<summary><b>显卡超频</b>　功耗、频率与风扇</summary>
+
+> **仅限 Linux，需 root 权限。** Windows 和 PROX 不支持超频。HiveOS 请在系统超频设置里调整，避免两边同时设。
 
 | 参数 | 作用 |
 | --- | --- |
@@ -39,39 +61,47 @@ NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（P
 | `--gpu-coffset MHz` | 核心频率偏移，可以是负数 |
 | `--gpu-mclock MHz` | 锁显存频率 |
 | `--gpu-moffset MHz` | 显存频率偏移，可以是负数 |
-| `--gpu-fan %` | 固定风扇转速，0 到 100。`0` 会让风扇停转 |
-| `--power-save 0-3` | 省电档位，只用于 PRL，见下面[省电](#省电) |
+| `--gpu-fan %` | 固定风扇转速，0 到 100。**`0` 会让风扇停转** |
+| `--power-save 0-3` | 省电档位，只用于 PRL，详见下方「PRL 省电」 |
 
-接在启动命令后面：
+以下两种写法任选一种，追加到启动命令末尾。
+
+**所有显卡使用相同设置**
 
 ```sh
-# 写一个值，所有显卡都用它：功耗 250 W，锁核心 2900 MHz，偏移 +600
 --gpu-plimit 250 --gpu-cclock 2900 --gpu-coffset 600
-
-# 每张卡不同：按显卡顺序用逗号隔开，* 表示这张卡不动
-# 第 1 张不动，第 2、3 张分别锁 2540、1800 MHz
---gpu-cclock '*,2540,1800'
-
-# 只能在 Linux 上用，要 root；Windows 和挖 PROX 时不能用
-# HiveOS 上请在 HiveOS 的超频设置里调，不要两边同时设
 ```
 
-### 省电
+**按卡设置**　用逗号分隔，`*` 表示跳过这张卡。示例跳过第 1 张卡，第 2、3 张分别锁定 2540 和 1800 MHz。
+
+```sh
+--gpu-cclock '*,2540,1800'
+```
+
+</details>
+
+<details>
+<summary><b>PRL 省电</b>　档位、实测与驱动限制</summary>
+
+> **仅限 PRL** · Linux · 驱动 595 / 610 / 615 / 620<br>
+> 可能挂卡，建议从 1 档开始。退出时恢复原值。
+
+锁定核心频率后效果更好。RTX 50 系实测省电 2%～7%，算力基本不变。RTX 30、40 系省电不到 2%。档位越高不一定越好。
+
+**所有显卡使用 1 档**
 
 ```sh
 --power-save 1
-# 也可以按卡写，* 表示这张卡不动
+```
+
+**按卡设置**　跳过第 1 张，第 2、3 张分别用 1 档和 2 档。
+
+```sh
 --power-save '*,1,2'
 ```
 
-- 在你的超频设置上再省一点电，锁了核心频率效果更好。**只用于挖 PRL。**
-- 值得试：RTX 50 系，实测省 2%～7%，算力基本不变。30、40 系省得少，不到 2%。
-- 档位越高不一定越好，先从 1 档开始。
-- 和其他超频一样，可能挂卡。
-- 只在 Linux、驱动 595 / 610 / 615 / 620 上生效，退出时恢复原值。
-
 <details>
-<summary><b>各档位</b></summary>
+<summary><b>0～3 档的区别</b></summary>
 
 | 档位 | 作用 |
 | --- | --- |
@@ -83,7 +113,7 @@ NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（P
 </details>
 
 <details>
-<summary><b>实测数据</b></summary>
+<summary><b>RTX 50 系功耗与算力实测</b></summary>
 
 2 档实测（锁核心频率 + 核心偏移，显存锁 810 MHz，每项 30 分钟）：
 
@@ -97,7 +127,7 @@ NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（P
 </details>
 
 <details>
-<summary><b>注意事项</b></summary>
+<summary><b>显卡限制与崩溃后的自动处理</b></summary>
 
 - 其他显卡按 CUDA 计算能力使用通用值，省得很少：RTX 30 / 40 系不到 2%，CMP 50HX 在 140 W 下没有变化。
 - 上面的省电数字都是在锁核心频率、加核心偏移的条件下测的。不锁频时，省下的功耗会被显卡拿去自动升频，可能看不出变化。
@@ -106,14 +136,15 @@ NVIDIA 显卡挖矿软件，挖 Pearl（PRL）、Quantus（QTC）和 Proxima（P
 
 </details>
 
-### 高级参数
+</details>
 
 <details>
-<summary>点开查看</summary>
+<summary><b>高级参数</b>　连接、显卡与日志</summary>
 
 v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms` 或 `5m`，只写数字就是秒。
 
-**矿池地址写法**
+<details>
+<summary><b>矿池地址写法</b></summary>
 
 | 写法 | 连接方式 |
 | --- | --- |
@@ -123,7 +154,10 @@ v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms`
 
 `--address` 写成 `地址.矿机名`，可以同时设置矿机名。
 
-**重连和超时**
+</details>
+
+<details>
+<summary><b>重连和超时</b></summary>
 
 | 参数 | 作用 |
 | --- | --- |
@@ -136,7 +170,10 @@ v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms`
 | `--initial-job-timeout TIME` | 等第一个任务多久，默认 30s |
 | `--submit-ack-timeout TIME` | 等份额回复多久，默认 120s |
 
-**显卡**
+</details>
+
+<details>
+<summary><b>显卡</b></summary>
 
 | 参数 | 作用 |
 | --- | --- |
@@ -146,7 +183,10 @@ v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms`
 | `--gpu-disable-oc` | 忽略所有超频参数 |
 | `--print-gpu-instances` | 列出会用来挖矿的显卡 |
 
-**省电手动给值（有挂卡风险）**
+</details>
+
+<details>
+<summary><b>省电手动给值（有挂卡风险）</b></summary>
 
 | 参数 | 设置 | 范围 | 默认 |
 | --- | --- | --- | --- |
@@ -168,7 +208,10 @@ v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms`
 - 超出测试范围的值照样写入，日志里会有一条 `hidden_power_untested` 警告。
 - HiveOS 上把这些参数填在飞行表的 **Extra config arguments** 里。
 
-**面板和其他**
+</details>
+
+<details>
+<summary><b>面板和其他</b></summary>
 
 | 参数 | 作用 |
 | --- | --- |
@@ -182,6 +225,8 @@ v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms`
 
 </details>
 
-## 文档
+</details>
 
-- [用其他软件连 PF 矿池](./docs/other-miners.zh-CN.md)
+---
+
+[用其他挖矿软件连接 PF 矿池 →](./docs/other-miners.zh-CN.md)
