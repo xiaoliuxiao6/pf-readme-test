@@ -154,6 +154,13 @@ code {font: .92em var(--mono);color:#334155;background:var(--soft);border-radius
 .feat h3 {font-size:16px;font-weight:600;line-height:1.75}
 .feat code {display:inline-block;margin-top:6px}
 .feat p,.supportGrid p {line-height:1.65;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+#about a,.faq a {color:var(--blue);font-weight:500}
+#about a:hover,.faq a:hover {text-decoration:underline}
+.faq details+details {border-top:1px solid var(--soft)}
+.faq summary {display:flex;justify-content:space-between;gap:16px;padding:12px 0;min-height:52px}
+.faq summary h3 {font-size:16px;font-weight:600;line-height:1.5;color:var(--ink)}
+.faq summary:hover h3 {color:var(--blue)}
+.faq details p {padding:0 32px 16px 0;line-height:1.7;color:var(--muted);font-size:15px;max-width:860px;overflow-wrap:anywhere}
 .supportGrid {display:grid;grid-template-columns:2fr 3fr;gap:6%}
 .supportGrid h3 {margin:4px 0 12px;font-size:16px;font-weight:600}
 .supportGrid p {margin-top:10px}
