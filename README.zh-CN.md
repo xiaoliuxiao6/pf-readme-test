@@ -34,8 +34,6 @@
 
 ## 显卡超频
 
-[English](./overclock.md) | [简体中文](./overclock.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
-
 **仅限 Linux，需要 root 权限。** Windows 和 PROX 不支持超频。HiveOS 请使用系统超频设置，避免两处同时设置。
 
 | 参数 | 作用 |
