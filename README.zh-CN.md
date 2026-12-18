@@ -16,7 +16,52 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 | quantus | QTC | **0%** | 2% | [PF 矿池](./docs/quantus.zh-CN.md) |
 | proxima | PROX | — | 1% | [innovlab](./docs/proxima.zh-CN.md) |
 
-## 超频参数
+## 参数
+
+v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`500ms` 或 `5m`，只写数字就是秒。
+
+### 挖矿
+
+| 参数 | 作用 |
+| --- | --- |
+| `-a`, `--algorithm NAME` | `pearlhash`、`quantus` 或 `proxima`。不写时，QTC 地址会自动用 `quantus`，其他都用 `pearlhash` |
+| `--proxy POOL` | 矿池地址。写多个就是备用矿池 |
+| `--address ADDRESS` | 收款地址或矿池账号。写成 `地址.矿机名` 可以同时设置矿机名 |
+| `--worker NAME` | 矿机名，默认用主机名 |
+| `--gpu-devices LIST` | 使用哪些显卡，默认 `all` |
+| `--gpu-hang-isolate on\|off` | 默认 `on`：卡死的显卡会隔离到下次重启，其他卡继续挖 |
+
+`--gpu-devices` 填 `nvidia-smi` 里的编号，例如 `0,2`。怕编号变动，可以写 `pci:0000:81:00.0` 或 `uuid:GPU-…` 固定到某张卡。
+
+### 矿池连接
+
+| 写法 | 连接方式 |
+| --- | --- |
+| `HOST:PORT` | 先试加密连接，连 PF 矿池就这样写 |
+| `stratum+ssl://HOST:PORT` | 只用加密连接 |
+| `stratum+tcp://HOST:PORT` | 不加密，例如 F2Pool |
+
+| 参数 | 作用 |
+| --- | --- |
+| `--socks5 HOST:PORT` | 走 SOCKS5 代理。带账号：`'socks5://USER:PASS@HOST:PORT'` |
+
+<details>
+<summary>重连和超时（一般不用改）</summary>
+
+| 参数 | 作用 |
+| --- | --- |
+| `--failover-after-secs N` | 矿池断开多少秒后换下一个，默认 60 |
+| `--reconnect-delay TIME` | 第一次重连前等多久，最长 30s |
+| `--initial-connect-splay-secs N` | 首次连接前随机等几秒，默认 3 |
+| `--keepalive-interval TIME` | 多久没数据就发一次心跳，默认 15s |
+| `--keepalive-timeout TIME` | 等心跳回复多久，默认 45s |
+| `--handshake-timeout TIME` | 等矿池登录多久，默认 30s |
+| `--initial-job-timeout TIME` | 等第一个任务多久，默认 30s |
+| `--submit-ack-timeout TIME` | 等份额回复多久，默认 120s |
+
+</details>
+
+### 超频
 
 | 参数 | 作用 |
 | --- | --- |
@@ -25,7 +70,9 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 | `--gpu-coffset MHz` | 核心频率偏移，可以是负数 |
 | `--gpu-mclock MHz` | 锁显存频率 |
 | `--gpu-moffset MHz` | 显存频率偏移，可以是负数 |
-| `--gpu-fan %` | 固定风扇转速，0 到 100 |
+| `--gpu-fan %` | 固定风扇转速，0 到 100。`0` 会让风扇停转 |
+| `--gpu-reset-oc` | 应用你的设置前，先恢复显卡默认值 |
+| `--gpu-disable-oc` | 忽略所有超频参数 |
 | `--power-save 0-3` | 省电档位，见下面[省电](#省电) |
 
 接在启动命令后面：
@@ -108,10 +155,26 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 
 </details>
 
+### 显示和其他
+
+<details>
+<summary>面板、统计、版本</summary>
+
+| 参数 | 作用 |
+| --- | --- |
+| `--tui` | 终端实时面板 |
+| `--tui-interval TIME` | 面板刷新间隔，默认 2s |
+| `--tui-log-file PATH` | 开着面板时把日志写到这个文件，要写完整路径 |
+| `--tui-charset auto\|unicode\|ascii` | 边框乱码时用 `ascii` |
+| `--no-telemetry` | 关闭使用统计。仍会发送匿名心跳，内容是版本、运行时间和抽水计数 |
+| `--version` | 显示版本 |
+| `--help` | 显示帮助 |
+
+</details>
+
 ## 文档
 
 - [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)：选好币种和矿池，生成命令
-- [全部参数](./docs/options.zh-CN.md)
 - [各显卡算力](./docs/hashrate.zh-CN.md)
 - [用其他软件连 PF 矿池](./docs/other-miners.zh-CN.md)
 - [没装过，电脑上却有它](./docs/not-installed.zh-CN.md)
