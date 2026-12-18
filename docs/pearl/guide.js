@@ -31,7 +31,7 @@ const pref = (key,value) => {
 let en = pref('lang')==='en';
 let dark = pref('theme')==='dark';
 const tr=(zh,english)=>en?english:zh;
-const docs=(name)=>'https://github.com/xiaoliuxiao6/pf-readme-test/blob/preview-e/docs/'+name+tr('.zh-CN.md','.md');
+const docs=(name)=>'https://github.com/xiaoliuxiao6/pf-readme-test/blob/main/docs/'+name+tr('.zh-CN.md','.md');
 const pool='https://pearlfortune.org/pearl/';
 const hive='https://the.hiveos.farm/';
 const toolkit='https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html';
