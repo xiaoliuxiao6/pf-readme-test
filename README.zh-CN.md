@@ -8,11 +8,11 @@
 
 ## 支持的算法
 
-| 币种 | 算法 | PF 矿池抽水 | 其他矿池抽水 |
-| --- | --- | ---: | ---: |
-| **[PRL](./docs/pearlhash.zh-CN.md)** | pearlhash | **0%** | 1% |
-| **[QTC](./docs/quantus.zh-CN.md)** | quantus | **0%** | 2% |
-| **[PROX](./docs/proxima.zh-CN.md)** | proxima | — | 1% |
+| 币种 | 算法 | PF 矿池抽水 | 其他矿池抽水 | 启动命令 |
+| --- | --- | ---: | ---: | --- |
+| **PRL** | pearlhash | **0%** | 1% | [查看命令](./docs/pearlhash.zh-CN.md) |
+| **QTC** | quantus | **0%** | 2% | [查看命令](./docs/quantus.zh-CN.md) |
+| **PROX** | proxima | — | 1% | [查看命令](./docs/proxima.zh-CN.md) |
 
 ## 功能特点
 
