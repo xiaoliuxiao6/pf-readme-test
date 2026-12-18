@@ -67,12 +67,13 @@ function build() {
   const wErr = /^[A-Za-z0-9_.-]*$/.test(st.worker) ? '' : '只能用英文字母、数字、点、横线和下划线';
   const worker = { k: 'worker', v: st.worker && !wErr ? st.worker : os === 'windows' ? 'rig01' : '"$(hostname)"' };
   const NL = ' \\\n  ', r = { c, p, os, raw, err, wErr, ph, label: p.acct ? 'F2Pool 账号' : `${c.n} 收款地址`, needAddr: os !== 'hive' || !!p.acct,
-    needWorker: os !== 'hive', canOld: os === 'linux', canOC: os === 'linux' && !c.noOC, before: null, after: '', lang: '终端' };
+    needWorker: os !== 'hive', canOld: os === 'linux', canOC: (os === 'linux' || os === 'hive') && !c.noOC, before: null, after: '', lang: '终端' };
   const urls = picked(p).map(i => p.url[i]);
+  const ocSet = r.canOC ? Object.keys(OC).filter(k => /^-?\d{1,5}$/.test(st[k])) : [];
   r.urls = urls;
   const args = [...(c.alg ? [NL, `--algorithm ${c.alg}`] : []), ...urls.flatMap(u => [NL, `--proxy ${u}`]), NL, '--address ', addr, NL, '--worker ', worker];
   if (os === 'linux') {
-    if (r.canOC) for (const k in OC) if (/^-?\d{1,5}$/.test(st[k])) args.push(NL, `--gpu-${OC[k][2]} `, { k, v: st[k] });
+    for (const k of ocSet) args.push(NL, `--gpu-${OC[k][2]} `, { k, v: st[k] });
     r.code = [`wget ${REL}${TGZ}\ntar xzf ${TGZ} && cd pearlfortune\n`, st.old ? './miner-cuda12' : '"$(./pick-miner.sh)"', ...args];
     r.after = '关掉终端就会停。要一直跑，放进 screen。';
   } else if (os === 'docker') {
@@ -86,7 +87,7 @@ function build() {
     r.before = [`先在 HiveOS 添加 ${c.n} 钱包`]; r.lang = '飞行表';
     const t = p.acct ? '@@.%WORKER_NAME%' : p.site ? '%WAL%' : '%WAL%.%WORKER_NAME%';
     const j = JSON.stringify({ name: `${p.site ? 'PF' : p.n}_${c.n}`, isFavorite: false, items: [{ coin: c.n, pool_ssl: false, dpool_ssl: false, miner: 'custom', miner_alt: 'pearlfortune',
-      miner_config: { url: urls[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: [...(c.alg ? [`--algorithm ${c.alg}`] : []), ...urls.slice(1).map(u => `--proxy ${u}`)].join('\n') }, pool_geo: [] }] }, null, 2).split('@@');
+      miner_config: { url: urls[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: [...(c.alg ? [`--algorithm ${c.alg}`] : []), ...urls.slice(1).map(u => `--proxy ${u}`), ...ocSet.map(k => `--gpu-${OC[k][2]} ${st[k]}`)].join('\n') }, pool_geo: [] }] }, null, 2).split('@@');
     r.code = j.length > 1 ? [j[0], addr, j[1]] : j;
     r.after = '导入飞行表，应用到矿机。' + (urls.length > 1 ? '备用地址写在「其他参数」里。' : '') + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
   }
@@ -133,7 +134,7 @@ let result, copyTimer;
 function features() {
   const rows = [
     [tr('省电模式','Power saving'),tr('仅限 Linux 上的 PRL。RTX 50 系锁定核心频率后，实测省电约 2%–7%，算力基本不变。','PRL on Linux only. With the core clock locked, RTX 50 series GPUs used about 2–7% less power in tests with little change in hashrate.'),'--power-save 1'],
-    [tr('显卡超频','GPU tuning'),tr('Linux 下以 root 身份逐卡设置功耗上限、核心和显存频率、风扇。Windows 和 PROX 不支持，HiveOS 请用系统超频。','Set power limits, core and memory clocks, and fan speeds per GPU as root on Linux. Unavailable on Windows or PROX. Use HiveOS settings on HiveOS.')],
+    [tr('显卡超频','GPU tuning'),tr('Linux 和 HiveOS 下以 root 身份逐卡设置功耗上限、核心和显存频率、风扇。Windows 和 PROX 不支持。HiveOS 写在飞行表「其他参数」里，不要同时用 HiveOS 自带超频。','Set power limits, core and memory clocks, and fan speeds per GPU as root on Linux and HiveOS. Unavailable on Windows or PROX. On HiveOS, put them in Extra config arguments and leave HiveOS overclocking off.')],
     [tr('故障隔离','GPU isolation'),tr('单张显卡卡死时，将它隔离到下次重启，其他卡继续挖矿。默认开启。','If a GPU hangs, it stays offline until the next restart. Other GPUs keep mining. Enabled by default.'),'--gpu-hang-isolate on'],
     [tr('备用矿池','Pool failover'),tr('多次指定 --proxy 即可添加备用矿池。主矿池断开 60 秒后自动切换，恢复后切回。','Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.')],
     [tr('实时面板','Live dashboard'),tr('在终端查看每张卡的算力、温度和份额，每 2 秒刷新。','Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.'),'--tui']
@@ -232,7 +233,8 @@ function render() {
   $('help').hidden = addrKey() !== 'prl';
   $('wallet').hidden = true;
   $('help').setAttribute('aria-expanded','false');
-  $('advanced').hidden = !r.canOld;
+  $('advanced').hidden = !r.canOld && !r.canOC;
+  $('old').closest('label').hidden = !r.canOld;
   $('old').checked = st.old;
   $('oldLabel').textContent = tr('使用 CUDA 12 版本','Use the CUDA 12 binary') + ' (' + r.c.old.replaceAll('、',tr('、',', ')) + ')';
   $('tuning').hidden = !r.canOC;
