@@ -23,8 +23,6 @@ NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
 | quantus | QTC | **0%** | 2% | [PF 矿池](./docs/quantus.zh-CN.md) |
 | proxima | PROX | — | 1% | [innovlab](./docs/proxima.zh-CN.md) |
 
-点矿池名，就有 Linux、HiveOS、Windows、Docker 的启动命令，直接复制。
-
 ## 超频参数
 
 | 参数 | 作用 |
