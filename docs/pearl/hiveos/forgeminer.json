@@ -1,0 +1,26 @@
+{
+  "name": "PF_Pearl_Forge",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "pool_urls": [
+        "global.pearlfortune.org:443"
+      ],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "ForgeMiner",
+      "miner_config": {
+        "url": "global.pearlfortune.org:443",
+        "algo": "pearlhash",
+        "pass": "x",
+        "miner": "ForgeMiner",
+        "template": "%WAL%.%WORKER_NAME%",
+        "install_url": "https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5.tar.gz",
+        "user_config": "--algorithm pearlhash"
+      },
+      "pool_geo": []
+    }
+  ]
+}

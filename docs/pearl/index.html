@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Pearl 矿池接入指南 · Pearl Fortune</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="page.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://pearlfortune.org/"><img src="mark.svg" alt="" width="34" height="34">Pearl Fortune</a>
+    <nav aria-label="Pearl">
+      <a href="https://pearlfortune.org/pearl/#overview" data-en="Overview">矿池概览</a>
+      <a href="https://pearlfortune.org/pearl/#blocks" data-en="Blocks">区块</a>
+      <a href="https://pearlfortune.org/pearl/#miner" data-en="Address">地址查询</a>
+      <a href="https://pearlfortune.org/pearl/#pplns" data-en="Settlement">结算</a>
+      <a href="#faq" aria-current="page" data-en="Guide & FAQ">接入指南</a>
+    </nav>
+    <div class="utils">
+      <button id="lang"><i data-icon="globe"></i><span>EN</span></button>
+      <button id="theme" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="kicker"><span></span> PRL &nbsp; / &nbsp; PEARLHASH</div>
+    <h1 data-en="Connect to Pearl Pool">接入 Pearl 矿池</h1>
+    <p data-en="Choose your miner and system to get a flight sheet or a launch command.">选择挖矿软件和系统，获取飞行表或启动命令。</p></div>
+    <img src="pearl.svg" width="550" height="240" alt="">
+  </section>
+  <section class="panel" aria-label="Miner setup">
+    <div class="tabs">
+      <button data-mode="official" aria-pressed="true">PF Miner <small data-en="Official">官方</small></button>
+      <button data-mode="other" aria-pressed="false" data-en="Third-party miners">第三方矿工</button>
+      <a id="guide" href="https://github.com/xiaoliuxiao6/pf-readme-test/blob/preview-e/docs/pearlhash.zh-CN.md" target="_blank" rel="noopener"><i data-icon="book"></i><span data-en="Full guide">使用文档</span><i data-icon="arrow"></i></a>
+    </div>
+    <div class="content">
+      <section class="setup">
+        <div id="third" hidden>
+          <label for="miner" data-en="Mining software">挖矿软件</label>
+          <div class="select"><select id="miner"></select><i data-icon="chev"></i></div>
+        </div>
+        <h2 data-en="Operating system">操作系统</h2>
+        <div class="systems">
+          <a href="#hiveos" data-os="hiveos" aria-current="true"><i data-icon="hive"></i>HiveOS</a>
+          <a href="#linux" data-os="linux"><i data-icon="linux"></i>Linux</a>
+          <a href="#windows" data-os="windows"><i data-icon="windows"></i>Windows</a>
+          <a href="#docker" data-os="docker"><i data-icon="docker"></i>Docker</a>
+        </div>
+        <div class="meta" id="meta">PF Miner v2.4.7　·　NVIDIA　·　软件抽水 0%</div>
+        <label for="region" data-en="Pool endpoint">矿池节点</label>
+        <div class="endpoint">
+          <div class="select"><i data-icon="globe"></i><select id="region"><option value="global" data-en="Global">全球</option><option value="jp" data-en="Japan">日本</option></select><i data-icon="chev"></i></div>
+          <code id="host">global.pearlfortune.org:443</code><button id="copyHost" aria-label="复制节点"><i data-icon="copy"></i></button>
+        </div>
+        <div id="wallet" hidden>
+          <label for="address" data-en="PRL payout address (optional)">PRL 收款地址（可选）</label>
+          <input id="address" placeholder="prl1…" aria-describedby="hint" autocomplete="off" spellcheck="false" maxlength="128">
+          <p id="hint" class="meta"></p>
+        </div>
+        <div id="sheet">
+          <div class="actions">
+            <a class="primary" id="download" href="hiveos/pf-miner.json" download="PF_Pearl.json"><i data-icon="download"></i><span data-en="Download flight sheet">下载 HiveOS 飞行表</span></a>
+            <button class="outline" id="preview"><i data-icon="code"></i><span data-en="Preview JSON">预览 JSON</span></button>
+          </div>
+          <div class="footlinks">
+            <a id="hiveLink" target="_blank" rel="noopener" href="https://the.hiveos.farm/"><span data-en="Open HiveOS">打开 HiveOS 控制台</span><i data-icon="arrow"></i></a>
+            <button id="copyPackage"><i data-icon="copy"></i><span data-en="Copy install URL">复制安装包链接</span></button>
+          </div>
+        </div>
+        <div id="manual" hidden>
+          <a class="primary" id="release" target="_blank" rel="noopener"><span></span><i data-icon="arrow"></i></a>
+        </div>
+        <p id="notes" hidden></p>
+      </section>
+      <aside>
+        <div class="instruction">
+          <h2><i data-icon="list"></i><span id="how" data-en="Import a flight sheet">如何导入飞行表</span></h2>
+          <ol id="steps">
+            <li><b>添加 PRL 钱包</b><p>打开 HiveOS，在矿场的钱包中添加 PRL 收款地址。</p></li>
+            <li><b>导入飞行表</b><p>在飞行表页面导入下载的 JSON，选择 PRL 钱包。</p></li>
+            <li><b>应用到矿机</b><p>选中矿机，点击飞行表旁的火箭图标启动。</p></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+    <div id="command" hidden>
+      <div class="cmdtop"><strong id="cmdtype"></strong><button id="copyCmd"><i data-icon="copy"></i><span data-en="Copy command">复制命令</span></button></div>
+      <pre id="cmd" tabindex="0"></pre>
+    </div>
+    <div class="check">
+      <i data-icon="check"></i><div><span data-en="Look for ">启动后，日志出现 </span><code>accepted=true</code><span data-en=" or an accepted share in your miner log."> 或已接受份额，表示接入成功。</span></div>
+      <a href="https://pearlfortune.org/pearl/#miner" target="_blank" rel="noopener"><span data-en="Check hashrate">查询算力</span><i data-icon="arrow"></i></a>
+    </div>
+  </section>
+  <section class="questions">
+    <h2 data-en="Frequently asked questions">常见问题</h2>
+    <div id="answers"></div>
+  </section>
+</main>
+<footer class="wrap"><span>Pearl Fortune　/　<span data-en="Setup preview">接入指南演示版</span></span><a href="https://discord.gg/mHy9jQkk4J" target="_blank" rel="noopener">Discord <i data-icon="arrow"></i></a></footer>
+<dialog id="modal" aria-labelledby="filename">
+  <div class="cmdtop"><strong id="filename"></strong><button id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <pre id="json" tabindex="0"></pre>
+  <div class="dialogActions"><button class="outline" id="copyJson"><i data-icon="copy"></i><span data-en="Copy JSON">复制 JSON</span></button>
+  <a id="export" class="primary" download><i data-icon="download"></i><span data-en="Download">下载飞行表</span></a></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

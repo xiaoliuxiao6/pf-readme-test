@@ -1,0 +1,21 @@
+{
+  "name": "PF_Pearl",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "pearlfortune",
+      "miner_config": {
+        "url": "global.pearlfortune.org:443",
+        "miner": "pearlfortune",
+        "template": "%WAL%",
+        "install_url": "https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz",
+        "user_config": ""
+      },
+      "pool_geo": []
+    }
+  ]
+}

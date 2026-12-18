@@ -1,0 +1,26 @@
+{
+  "name": "PF_Pearl_OneZeroMiner",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "pool_urls": [
+        "global.pearlfortune.org:443"
+      ],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "onezerominer",
+      "miner_config": {
+        "url": "global.pearlfortune.org:443",
+        "algo": "pearl",
+        "pass": "x",
+        "miner": "onezerominer",
+        "template": "%WAL%",
+        "install_url": "https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz",
+        "user_config": "--worker %WORKER_NAME%"
+      },
+      "pool_geo": []
+    }
+  ]
+}

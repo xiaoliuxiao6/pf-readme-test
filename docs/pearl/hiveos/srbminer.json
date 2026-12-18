@@ -1,0 +1,26 @@
+{
+  "name": "PF_Pearl_SRB",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "pool_urls": [
+        "global.pearlfortune.org:443"
+      ],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "srbminer_custom",
+      "miner_config": {
+        "url": "global.pearlfortune.org:443",
+        "algo": "pearlhash",
+        "pass": "x",
+        "miner": "srbminer_custom",
+        "template": "%WAL%.%WORKER_NAME%",
+        "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/srbminer_custom-3.7.3.tar.gz",
+        "user_config": "--algorithm-gpu pearlhash --wallet %WAL%.%WORKER_NAME% --pool global.pearlfortune.org:443"
+      },
+      "pool_geo": []
+    }
+  ]
+}

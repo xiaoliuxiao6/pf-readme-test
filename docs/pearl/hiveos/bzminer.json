@@ -1,0 +1,26 @@
+{
+  "name": "PF_Pearl_Bz",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "pool_urls": [
+        "global.pearlfortune.org:443"
+      ],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "bzminer_custom",
+      "miner_config": {
+        "url": "global.pearlfortune.org:443",
+        "algo": "pearl",
+        "pass": "x",
+        "miner": "bzminer_custom",
+        "template": "%WAL%",
+        "install_url": "https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_custom-v100.45.tar.gz",
+        "user_config": "--nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1"
+      },
+      "pool_geo": []
+    }
+  ]
+}

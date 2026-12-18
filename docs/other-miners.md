@@ -4,12 +4,12 @@
 
 These miners come from independent projects. Each one sets its own GPU support, miner fee and options.
 
-**Global:** `global.pearlfortune.org:8888`\
-**Japan:** `jp.pearlfortune.org:8888`
+**Global:** `global.pearlfortune.org:443`\
+**Japan:** `jp.pearlfortune.org:443`
 
 - Replace `YOUR_PRL_ADDRESS` with your PRL address. Keep `%WAL%` and `%WORKER_NAME%` as they are in HiveOS.
 - Keep the `stratum+tcp://` prefix and the HiveOS SSL setting exactly as shown. Changing them can break the connection.
-- To use the Japan address, replace every `global.pearlfortune.org` in the command or flight sheet with `jp.pearlfortune.org`. Keep port `8888`.
+- To use the Japan address, replace every `global.pearlfortune.org` in the command or flight sheet with `jp.pearlfortune.org`. Keep port `443`.
 - The examples were tested with the versions shown. Newer versions may use different options.
 - On Windows, download the Windows package from the miner's releases page first.
 - For QTC, see the [QTC guide](../QUANTUS.md).
@@ -26,7 +26,7 @@ Jump to: [SRBMiner](#srbminer) · [PeakMiner](#peakminer) · [ForgeMiner](#forge
 ```sh
 wget https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/SRBMiner-Multi-3-7-3-Linux.tar.gz
 tar xzf SRBMiner-Multi-3-7-3-Linux.tar.gz && cd SRBMiner-Multi-3-7-3
-./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:8888 --wallet YOUR_PRL_ADDRESS
+./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -35,7 +35,7 @@ tar xzf SRBMiner-Multi-3-7-3-Linux.tar.gz && cd SRBMiner-Multi-3-7-3
 <summary><b>Windows</b></summary>
 
 ```bat
-SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:8888 --wallet YOUR_PRL_ADDRESS
+SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -52,19 +52,19 @@ SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortun
       "coin": "PRL",
       "pool_ssl": false,
       "pool_urls": [
-        "global.pearlfortune.org:8888"
+        "global.pearlfortune.org:443"
       ],
       "dpool_ssl": false,
       "miner": "custom",
       "miner_alt": "srbminer_custom",
       "miner_config": {
-        "url": "global.pearlfortune.org:8888",
+        "url": "global.pearlfortune.org:443",
         "algo": "pearlhash",
         "pass": "x",
         "miner": "srbminer_custom",
         "template": "%WAL%.%WORKER_NAME%",
         "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/srbminer_custom-3.7.3.tar.gz",
-        "user_config": "--algorithm-gpu pearlhash --wallet %WAL%.%WORKER_NAME% --pool global.pearlfortune.org:8888"
+        "user_config": "--algorithm-gpu pearlhash --wallet %WAL%.%WORKER_NAME% --pool global.pearlfortune.org:443"
       },
       "pool_geo": []
     }
@@ -84,7 +84,7 @@ SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortun
 ```sh
 wget https://github.com/peakminer/peakminer/releases/download/v2.18.0/peakminer-2.18.0.tar.gz
 tar xzf peakminer-2.18.0.tar.gz && cd peakminer
-./peakminer --coin pearl -o stratum+tcp://global.pearlfortune.org:8888 -u YOUR_PRL_ADDRESS
+./peakminer --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -93,7 +93,7 @@ tar xzf peakminer-2.18.0.tar.gz && cd peakminer
 <summary><b>Windows</b></summary>
 
 ```bat
-peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:8888 -u YOUR_PRL_ADDRESS
+peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -110,13 +110,13 @@ peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:8888 -u YOUR
       "coin": "PRL",
       "pool_ssl": false,
       "pool_urls": [
-        "global.pearlfortune.org:8888"
+        "global.pearlfortune.org:443"
       ],
       "dpool_ssl": false,
       "miner": "custom",
       "miner_alt": "PeakMiner",
       "miner_config": {
-        "url": "global.pearlfortune.org:8888",
+        "url": "global.pearlfortune.org:443",
         "algo": "pearlhash",
         "pass": "x",
         "miner": "peakminer",
@@ -142,7 +142,7 @@ peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:8888 -u YOUR
 ```sh
 wget https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5-linux.tar.gz
 tar xzf ForgeMiner-1.8.5-linux.tar.gz
-./forge --algorithm pearlhash --pool global.pearlfortune.org:8888 --wallet YOUR_PRL_ADDRESS
+./forge --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -151,7 +151,7 @@ tar xzf ForgeMiner-1.8.5-linux.tar.gz
 <summary><b>Windows</b></summary>
 
 ```bat
-forge.exe --algorithm pearlhash --pool global.pearlfortune.org:8888 --wallet YOUR_PRL_ADDRESS
+forge.exe --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
 </details>
@@ -168,13 +168,13 @@ forge.exe --algorithm pearlhash --pool global.pearlfortune.org:8888 --wallet YOU
       "coin": "PRL",
       "pool_ssl": false,
       "pool_urls": [
-        "global.pearlfortune.org:8888"
+        "global.pearlfortune.org:443"
       ],
       "dpool_ssl": false,
       "miner": "custom",
       "miner_alt": "ForgeMiner",
       "miner_config": {
-        "url": "global.pearlfortune.org:8888",
+        "url": "global.pearlfortune.org:443",
         "algo": "pearlhash",
         "pass": "x",
         "miner": "ForgeMiner",
@@ -202,7 +202,7 @@ Adjust the `--nvidia`, `--amd`, and `--intel` switches to match your hardware.
 ```sh
 wget https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_v100.45_linux.tar.gz
 tar xzf bzminer_v100.45_linux.tar.gz && cd bzminer_v100.45_linux
-./bzminer -a pearl -p stratum+tcp://global.pearlfortune.org:8888 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1
+./bzminer -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1
 ```
 
 </details>
@@ -211,7 +211,7 @@ tar xzf bzminer_v100.45_linux.tar.gz && cd bzminer_v100.45_linux
 <summary><b>Windows</b></summary>
 
 ```bat
-bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:8888 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1
+bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1
 ```
 
 </details>
@@ -228,13 +228,13 @@ bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:8888 -w YOUR_PRL_A
       "coin": "PRL",
       "pool_ssl": false,
       "pool_urls": [
-        "global.pearlfortune.org:8888"
+        "global.pearlfortune.org:443"
       ],
       "dpool_ssl": false,
       "miner": "custom",
       "miner_alt": "bzminer_custom",
       "miner_config": {
-        "url": "global.pearlfortune.org:8888",
+        "url": "global.pearlfortune.org:443",
         "algo": "pearl",
         "pass": "x",
         "miner": "bzminer_custom",
@@ -263,7 +263,7 @@ bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:8888 -w YOUR_PRL_A
 ```sh
 wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz
 tar xzf onezerominer-1.8.0.tar.gz && cd onezerominer
-./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:8888 --worker $(hostname)
+./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443 --worker $(hostname)
 ```
 
 </details>
@@ -272,7 +272,7 @@ tar xzf onezerominer-1.8.0.tar.gz && cd onezerominer
 <summary><b>Windows</b></summary>
 
 ```bat
-onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:8888
+onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443
 ```
 
 </details>
@@ -289,13 +289,13 @@ onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortu
       "coin": "PRL",
       "pool_ssl": false,
       "pool_urls": [
-        "global.pearlfortune.org:8888"
+        "global.pearlfortune.org:443"
       ],
       "dpool_ssl": false,
       "miner": "custom",
       "miner_alt": "onezerominer",
       "miner_config": {
-        "url": "global.pearlfortune.org:8888",
+        "url": "global.pearlfortune.org:443",
         "algo": "pearl",
         "pass": "x",
         "miner": "onezerominer",
