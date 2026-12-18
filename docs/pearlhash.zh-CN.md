@@ -1,4 +1,4 @@
-# PRL（pearlhash）现成命令
+# PRL（pearlhash）启动命令
 
 [返回首页](../README.zh-CN.md)
 

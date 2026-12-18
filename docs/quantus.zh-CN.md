@@ -1,4 +1,4 @@
-# QTC（quantus）现成命令
+# QTC（quantus）启动命令
 
 [返回首页](../README.zh-CN.md)
 

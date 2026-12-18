@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-**[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)** · **[报告问题](https://github.com/pearlfortune/pearl-miner/issues)**
+**[矿池网站](https://pearlfortune.org/)** · **[Discord](https://discord.gg/s6Hpcer4rK)**
 
 NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
 
@@ -19,11 +19,11 @@ NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
 
 | 算法 | 币种 | 连 PF 矿池 | 连其他矿池 | 启动命令 |
 | --- | --- | --- | --- | --- |
-| pearlhash | PRL | **0%** | 1% | [现成命令](./docs/pearlhash.zh-CN.md) |
-| quantus | QTC | **0%** | 2% | [现成命令](./docs/quantus.zh-CN.md) |
-| proxima | PROX | — | 1% | [现成命令](./docs/proxima.zh-CN.md) |
+| pearlhash | PRL | **0%** | 1% | [PF 矿池、F2Pool、Kryptex、Peryn](./docs/pearlhash.zh-CN.md) |
+| quantus | QTC | **0%** | 2% | [PF 矿池](./docs/quantus.zh-CN.md) |
+| proxima | PROX | — | 1% | [innovlab](./docs/proxima.zh-CN.md) |
 
-点进去选矿池，Linux、HiveOS、Windows、Docker 的命令都有，直接复制。PF 矿池的地址和手续费也在里面。
+点矿池名，就有 Linux、HiveOS、Windows、Docker 的启动命令，直接复制。
 
 ## 超频参数
 
@@ -51,20 +51,6 @@ NVIDIA 显卡挖矿软件，支持 Linux、Windows、HiveOS 和 Docker。
 ```
 
 接在启动命令后面即可。
-
-<details>
-<summary>写进配置文件</summary>
-
-```toml
-[overclock]
-power_limit_w = [250]
-core_clock_mhz = [2900]
-core_offset_mhz = [600]
-```
-
-完整写法见[全部参数](./docs/options.zh-CN.md#配置文件)。
-
-</details>
 
 ### 省电
 

@@ -1,4 +1,4 @@
-# PROX（proxima）现成命令
+# PROX（proxima）启动命令
 
 [返回首页](../README.zh-CN.md)
 
