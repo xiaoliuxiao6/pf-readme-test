@@ -197,6 +197,8 @@ footer .logo svg {width:34px;height:21px}
   .hero {flex-direction:column;align-items:center;padding:40px 0 28px;text-align:center}
   h1 {font-size:42px}
   .facts {justify-content:center;font-size:14px;margin:14px 0 22px}
+  .facts {gap:6px 16px}
+  .facts li+li:before {display:none}
   .intro p {font-size:15px;max-width:none;margin:10px 0 0}
           .actions {justify-content:center;gap:10px}
   .actions a {padding:0 18px}
