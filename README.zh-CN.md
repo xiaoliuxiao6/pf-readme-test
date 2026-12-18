@@ -14,20 +14,6 @@
 | **[QTC](./docs/quantus.zh-CN.md)** | quantus | **0%** | 2% |
 | **[PROX](./docs/proxima.zh-CN.md)** | proxima | — | 1% |
 
-## 快速开始
-
-在 Linux 上连 PF 矿池挖 PRL，把 `YOUR_PRL_ADDRESS` 换成你的收款地址：
-
-```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
-tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
-"$(./pick-miner.sh)" \
-  --proxy global.pearlfortune.org:443 \
-  --address YOUR_PRL_ADDRESS
-```
-
-Windows、HiveOS、Docker 和其他矿池的命令，点上表里的币种查看。
-
 ## 功能特点
 
 - **省电模式**　RTX 50 系锁定核心频率后，挖 PRL 实测省电约 2%～7%。

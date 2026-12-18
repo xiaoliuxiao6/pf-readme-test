@@ -14,20 +14,6 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 | **[QTC](./docs/quantus.md)** | quantus | **0%** | 2% |
 | **[PROX](./docs/proxima.md)** | proxima | — | 1% |
 
-## Quick start
-
-Mine PRL on PF Pool from Linux. Replace `YOUR_PRL_ADDRESS` with your payout address:
-
-```sh
-wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
-tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
-"$(./pick-miner.sh)" \
-  --proxy global.pearlfortune.org:443 \
-  --address YOUR_PRL_ADDRESS
-```
-
-For Windows, HiveOS, Docker and other pools, click a coin in the table above.
-
 ## Features
 
 - **Power saving** reduced power draw by about 2–7% in PRL tests on RTX 50 cards with locked core clocks.
