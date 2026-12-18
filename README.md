@@ -8,11 +8,11 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 
 ## Supported algorithms
 
-| Coin | Algorithm | Fee | Guide |
+| Coin | Algorithm | Fee | How to |
 | --- | --- | ---: | --- |
-| **PRL** | `pearlhash` | 1% | [Start →](./docs/pearlhash.md) |
-| **QTC** | `quantus` | 2% | [Start →](./docs/quantus.md) |
-| **PROX** | `proxima` | 1% | [Start →](./docs/proxima.md) |
+| **PRL** | pearlhash | 1% | [Start](./docs/pearlhash.md) |
+| **QTC** | quantus | 2% | [Start](./docs/quantus.md) |
+| **PROX** | proxima | 1% | [Start](./docs/proxima.md) |
 
 On [PF Pool](./docs/pool.md), the **miner fee is 0%** for PRL and QTC. Pool fees are separate.
 

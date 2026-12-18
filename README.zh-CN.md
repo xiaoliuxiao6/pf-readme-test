@@ -4,15 +4,15 @@
 
 使用 NVIDIA 显卡挖 Pearl、Quantus 和 Proxima，支持 Linux、Windows、HiveOS 和 Docker。
 
-**[下载最新版](https://github.com/pearlfortune/pearl-miner/releases/latest)**　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)　·　[显卡算力](./docs/hashrate.zh-CN.md)　·　[Discord](https://discord.gg/s6Hpcer4rK)
+**[下载最新版](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/) · [显卡算力](./docs/hashrate.zh-CN.md) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## 支持的算法
 
-| 币种 | 算法 | 软件抽水 | 启动命令 |
+| 币种 | 算法 | 抽水 | 指南 |
 | --- | --- | ---: | --- |
-| **PRL** | `pearlhash` | 1% | [开始挖矿 →](./docs/pearlhash.zh-CN.md) |
-| **QTC** | `quantus` | 2% | [开始挖矿 →](./docs/quantus.zh-CN.md) |
-| **PROX** | `proxima` | 1% | [开始挖矿 →](./docs/proxima.zh-CN.md) |
+| **PRL** | pearlhash | 1% | [启动](./docs/pearlhash.zh-CN.md) |
+| **QTC** | quantus | 2% | [启动](./docs/quantus.zh-CN.md) |
+| **PROX** | proxima | 1% | [启动](./docs/proxima.zh-CN.md) |
 
 连接 [PF Pool](./docs/pool.zh-CN.md) 挖 PRL 或 QTC，**软件抽水 0%**。矿池手续费另计。
 
