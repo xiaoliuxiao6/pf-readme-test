@@ -2,7 +2,7 @@
 
 [English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
-`pearlhash`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
 命令里的 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。还没有地址？[创建 Pearl 钱包](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet)。
 

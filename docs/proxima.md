@@ -2,7 +2,7 @@
 
 [English](./proxima.md) | [简体中文](./proxima.zh-CN.md)　·　[Home](../README.md)
 
-`proxima`　·　v2.4.7　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
 ## innovlab
 

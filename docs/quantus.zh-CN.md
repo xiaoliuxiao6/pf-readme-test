@@ -2,7 +2,7 @@
 
 [English](./quantus.md) | [简体中文](./quantus.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
-`quantus`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
 ## PF Pool
 
