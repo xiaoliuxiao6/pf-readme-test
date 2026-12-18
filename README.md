@@ -21,7 +21,9 @@ Mine PRL on PF Pool from Linux. Replace `YOUR_PRL_ADDRESS` with your payout addr
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
 tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
-"$(./pick-miner.sh)" --proxy global.pearlfortune.org:443 --address YOUR_PRL_ADDRESS
+"$(./pick-miner.sh)" \
+  --proxy global.pearlfortune.org:443 \
+  --address YOUR_PRL_ADDRESS
 ```
 
 For Windows, HiveOS, Docker and other pools, click a coin in the table above.

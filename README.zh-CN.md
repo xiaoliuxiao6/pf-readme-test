@@ -21,7 +21,9 @@
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
 tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
-"$(./pick-miner.sh)" --proxy global.pearlfortune.org:443 --address YOUR_PRL_ADDRESS
+"$(./pick-miner.sh)" \
+  --proxy global.pearlfortune.org:443 \
+  --address YOUR_PRL_ADDRESS
 ```
 
 Windows、HiveOS、Docker 和其他矿池的命令，点上表里的币种查看。
