@@ -4,14 +4,14 @@
 
 `pearlhash`　·　v2.4.7　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
+Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create a Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet) if you need one.
+
 - **[PF Pool](#pf-pool)** · miner fee **0%** · `global.pearlfortune.org:443` · [Website](https://pearlfortune.org/) · [Pool fees and payouts](./pool.md#pool-fees-prl)
 - **[F2Pool](#f2pool)** · miner fee 1% · `stratum+tcp://pearl.f2pool.com:5500` · use your F2Pool account name for `--address` · [Website](https://www.f2pool.com/)
 - **[Kryptex](#kryptex)** · miner fee 1% · `stratum+ssl://prl.kryptex.network:8048` · [Website](https://pool.kryptex.com/prl)
 - **[Peryn](#peryn)** · miner fee 1% · `stratum+ssl://pool.peryn.ai:3443` · [Website](https://peryn.ai/)
 
 ## PF Pool
-
-Replace `YOUR_PRL_ADDRESS` with your PRL payout address. [Create a Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet) if you need an address.
 
 If the miner falls back to Kryptex, the miner fee is 1%. Check Kryptex for those earnings.
 
@@ -83,8 +83,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## F2Pool
 
-Replace `YOUR_F2POOL_ACCOUNT` with your **F2Pool account name**. A wallet address will not work.
-
 <details>
 <summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
 
@@ -151,8 +149,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 ## Kryptex
 
-Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
-
 <details>
 <summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
 
@@ -218,8 +214,6 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 </details>
 
 ## Peryn
-
-Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
 
 <details>
 <summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
