@@ -26,6 +26,15 @@ PRL 的两个端口都支持 SSL，不需要密码。不过请按各示例的写
 
 要切换结算方式，请到 [Discord](https://discord.gg/s6Hpcer4rK) 联系管理员。
 
+## 矿池手续费（QTC）
+
+| 结算方式 | 手续费 |
+| --- | ---: |
+| FPPS（默认） | 5% |
+| PPLNS | 2% |
+
+每小时支付一次，最低支付 **0.1 QTC**。最新费率以[矿池官网](https://pearlfortune.org/)为准。切换结算方式请联系 [Discord](https://discord.gg/s6Hpcer4rK) 管理员。
+
 ## 连不上 PF 矿池时
 
 软件会自动换到备用矿池，恢复后再切回来。挖 PRL 时，依次试 PF 矿池的其他线路（抽水 0%）和 Kryptex（抽水 1%）。换到 Kryptex 的那段时间，收益用同一个地址在 Kryptex 查。
@@ -33,3 +42,7 @@ PRL 的两个端口都支持 SSL，不需要密码。不过请按各示例的写
 ## 查看收益
 
 在 [pearlfortune.org](https://pearlfortune.org/) 查询你的收款地址，可以看到矿机、份额、入账和支付记录。
+
+## 使用其他挖矿软件
+
+[查看其他软件连接 PF Pool 的方法](./other-miners.zh-CN.md)

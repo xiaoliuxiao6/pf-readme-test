@@ -1,6 +1,8 @@
 # 安装和启动
 
-[返回首页](../README.zh-CN.md)
+[English](./start.md) | [简体中文](./start.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
+
+支持 NVIDIA RTX 20 至 50 系、CMP、Tesla V100 和更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。
 
 下面以 PF 矿池挖 PRL 为例。把 `YOUR_PRL_ADDRESS` 换成你的 PRL 地址。没有地址，先装 [Pearl 钱包](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet)。
 
@@ -70,16 +72,22 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all \
 
 出现 `accepted=true`，就是矿池收下了你的份额。到 [pearlfortune.org](https://pearlfortune.org/) 查你的地址，能看到算力和收益。
 
+日志里的 `DEVFEE` 显示当前软件抽水。Docker 用户可以运行 `docker logs -f pearl-miner` 查看日志。
+
 ## 挖其他币、换矿池
 
-- QTC：[QTC 教程](../QUANTUS.zh-CN.md)
-- PROX：[PROX 命令](./other-pools.zh-CN.md#proximaprox)
-- 换矿池：[其他矿池](./other-pools.zh-CN.md)
+[PRL 启动命令](./pearlhash.zh-CN.md) · [QTC 启动命令](./quantus.zh-CN.md) · [PROX 启动命令](./proxima.zh-CN.md) · [其他矿池飞行表](./other-pools.zh-CN.md)
+
+## 矿池断开时
+
+默认断开约 60 秒后切换到备用矿池，主矿池恢复后切回。可重复指定 `--proxy` 设置备用矿池。挖 PRL 时，软件会尝试 PF Pool 的其他线路和 Kryptex。切到 Kryptex 后软件抽水为 1%，这段收益在 Kryptex 查询。
 
 ## 遇到问题
 
-- **一启动就退出**：运行 `nvidia-smi`，报错就先修好驱动；不报错就看日志最后几行。
-- **没收到 PRL**：满 1 PRL 才支付，先在 [pearlfortune.org](https://pearlfortune.org/) 查余额。
-- **杀毒软件报警**：挖矿软件经常被拦截，请只从本页的链接下载。
+- **一启动就退出**　运行 `nvidia-smi` 检查驱动，查看终端最后几行日志，确认显卡没有被其他程序占用。Windows 请移除超频参数。
+- **没收到 PRL**　确认日志里有 `accepted=true`，再到实际接收份额的矿池查询。[PF Pool 收益与支付](./pool.zh-CN.md)
+- **杀毒软件报警**　请核对下载来源，只从 [GitHub Releases](https://github.com/pearlfortune/pearl-miner/releases) 或 [Docker Hub](https://hub.docker.com/r/pearlfortune/pearl-miner) 获取软件。
 
-还没解决，到 [Discord](https://discord.gg/s6Hpcer4rK) 或 [issue](https://github.com/pearlfortune/pearl-miner/issues) 问。
+如果你没有安装过 PF Miner，请查看[处理步骤](./not-installed.zh-CN.md)。
+
+还没解决，可以到 [Discord](https://discord.gg/s6Hpcer4rK) 或 [GitHub Issues](https://github.com/pearlfortune/pearl-miner/issues) 提问。

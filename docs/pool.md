@@ -26,10 +26,23 @@ The minimum payout is **1 PRL**. Current fees are shown on the [pool website](ht
 
 To switch modes, contact an admin in [Discord](https://discord.gg/s6Hpcer4rK).
 
+## Pool fees (QTC)
+
+| Payout mode | Pool fee |
+| --- | ---: |
+| FPPS (default) | 5% |
+| PPLNS | 2% |
+
+Payouts run hourly with a **0.1 QTC** minimum. Check the [pool website](https://pearlfortune.org/) for current fees. To change payout modes, contact an admin on [Discord](https://discord.gg/s6Hpcer4rK).
+
 ## If PF Pool cannot be reached
 
-The miner switches to a backup pool. Earnings from that time are there, not on PF Pool. See [backup pools](../README.md#if-the-pool-goes-down).
+For PRL, the miner tries other PF Pool endpoints (0% miner fee) and then Kryptex (1% miner fee). Check Kryptex for earnings while connected there. The miner switches back when the primary pool recovers. See [backup pools](./start.md#if-the-pool-goes-down).
 
 ## Track your earnings
 
 Look up your payout address on [pearlfortune.org](https://pearlfortune.org/). You can see your workers, shares, credits and payouts.
+
+## Other mining software
+
+[Connect other miners to PF Pool](./other-miners.md)
