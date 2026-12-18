@@ -133,7 +133,7 @@ const RU = {
   'Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.':'Повторите --proxy, чтобы добавить резервные пулы. После 60 секунд без связи майнер переключается, а когда основной пул снова доступен, возвращается.',
   'Live dashboard':'Панель в терминале',
   'Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.':'Хешрейт, температура и шары по каждой карте прямо в терминале. Обновление каждые 2 секунды.',
-  'Fee ':'Комиссия ', 'Global':'Глобальный', 'Japan':'Япония',
+  'Fee ':'Комиссия ', 'Global':'Мир', 'Japan':'Япония',
   'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес, начинающийся с prl1',
   'Address starting with qz':'Адрес, начинающийся с qz', '64 hex digits, optional 0x prefix':'64 шестнадцатеричных символа, можно с 0x',
   'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Использовать версию CUDA 12', ', ':', ',
