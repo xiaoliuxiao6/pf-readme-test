@@ -86,9 +86,9 @@ function build() {
     r.before = [`先在 HiveOS 添加 ${c.n} 钱包`]; r.lang = '飞行表';
     const t = p.acct ? '@@.%WORKER_NAME%' : p.site ? '%WAL%' : '%WAL%.%WORKER_NAME%';
     const j = JSON.stringify({ name: `${p.site ? 'PF' : p.n}_${c.n}`, isFavorite: false, items: [{ coin: c.n, pool_ssl: false, dpool_ssl: false, miner: 'custom', miner_alt: 'pearlfortune',
-      miner_config: { url: urls[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: c.alg ? `--algorithm ${c.alg}` : '' }, pool_geo: [] }] }, null, 2).split('@@');
+      miner_config: { url: urls[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: [...(c.alg ? [`--algorithm ${c.alg}`] : []), ...urls.slice(1).map(u => `--proxy ${u}`)].join('\n') }, pool_geo: [] }] }, null, 2).split('@@');
     r.code = j.length > 1 ? [j[0], addr, j[1]] : j;
-    r.after = '导入飞行表，应用到矿机。' + (urls.length > 1 ? '飞行表只填第一个地址。' : '') + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
+    r.after = '导入飞行表，应用到矿机。' + (urls.length > 1 ? '备用地址写在「其他参数」里。' : '') + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
   }
   r.text = r.code.map(x => x.v ?? x).join('');
   r.ready = !r.needAddr || (!!raw && !err);
@@ -252,7 +252,7 @@ function render() {
   const after = {
     linux:'Closing the terminal stops the miner. Use screen to keep it running.',
     windows:'Open Command Prompt in the extracted folder and run this line.',
-    hive:'Import the flight sheet and apply it to your rig.' + (r.urls.length > 1 ? ' The flight sheet uses the first address only.' : '') + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
+    hive:'Import the flight sheet and apply it to your rig.' + (r.urls.length > 1 ? ' Backup addresses go in Extra config arguments.' : '') + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
   };
   $('after').replaceChildren();
   if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os])));
