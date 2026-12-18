@@ -23,7 +23,7 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 | 参数 | 作用 |
 | --- | --- |
 | `-a`, `--algorithm NAME` | `pearlhash`、`quantus` 或 `proxima`。不写时，QTC 地址自动用 `quantus`，其他用 `pearlhash` |
-| `--proxy POOL` | 矿池地址。写多个就是备用矿池 |
+| `--proxy POOL` | 矿池地址。备用矿池用逗号隔开，或者多写几个 `--proxy` |
 | `--address ADDRESS` | 收款地址或矿池账号 |
 | `--worker NAME` | 矿机名，默认用主机名 |
 | `--gpu-devices LIST` | 用哪些显卡，默认 `all`；填 `nvidia-smi` 里的编号，例如 `0,2` |
