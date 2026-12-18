@@ -9,6 +9,8 @@
 <details name="pool">
 <summary><b>innovlab · 软件抽水 1%</b></summary>
 
+官网：[innovlab.cc](https://innovlab.cc/)
+
 **Linux**
 
 ```sh

@@ -9,6 +9,8 @@
 <details name="pool">
 <summary><b>PF 矿池 · 软件抽水 0%</b></summary>
 
+官网：[pearlfortune.org](https://pearlfortune.org/)
+
 **PF 矿池**：全球 `global.pearlfortune.org:443`，日本 `jp.pearlfortune.org:443`。
 
 | 结算方式 | 矿池手续费 |
@@ -78,6 +80,8 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 <details name="pool">
 <summary><b>F2Pool · 软件抽水 1%</b></summary>
 
+官网：[f2pool.com](https://www.f2pool.com/)
+
 `YOUR_F2POOL_ACCOUNT` 填 F2Pool 账号名，不是钱包地址。
 
 **Linux**
@@ -138,6 +142,8 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 <details name="pool">
 <summary><b>Kryptex · 软件抽水 1%</b></summary>
 
+官网：[pool.kryptex.com/prl](https://pool.kryptex.com/prl)
+
 **Linux**
 
 ```sh
@@ -195,6 +201,8 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 
 <details name="pool">
 <summary><b>Peryn · 软件抽水 1%</b></summary>
+
+官网：[peryn.ai](https://peryn.ai/)
 
 **Linux**
 

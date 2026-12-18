@@ -9,6 +9,8 @@
 <details name="pool">
 <summary><b>PF 矿池 · 软件抽水 0%</b></summary>
 
+官网：[pearlfortune.org](https://pearlfortune.org/)
+
 **PF 矿池**：`quantus.pearlfortune.org:7000`。
 
 | 结算方式 | 矿池手续费 |
