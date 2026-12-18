@@ -79,5 +79,3 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ```
 
 </details>
-
-Look for `accepted=true` in the log to confirm the pool accepted a share. [Setup and troubleshooting](./start.md)

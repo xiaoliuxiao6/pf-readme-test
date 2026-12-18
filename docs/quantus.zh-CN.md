@@ -75,5 +75,3 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ```
 
 </details>
-
-日志中出现 `accepted=true` 表示矿池已接收份额。 [安装与排错](./start.zh-CN.md)
