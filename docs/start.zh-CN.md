@@ -4,7 +4,7 @@
 
 支持 NVIDIA RTX 20 至 50 系、CMP、Tesla V100 和更新的数据中心显卡。RTX 50 系需要 575 或更新的驱动。
 
-下面以 PF 矿池挖 PRL 为例。把 `YOUR_PRL_ADDRESS` 换成你的 PRL 地址。还没有地址？可以用官方[网页钱包](https://compute.pearlresearch.ai/)或[电脑钱包](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true)创建，也可以用交易所的 PRL 充值地址。
+下面以 PF 矿池挖 PRL 为例。把 `YOUR_PRL_ADDRESS` 换成你的 PRL 地址。还没有地址？可以用官方[网页钱包](https://compute.pearlresearch.ai/)或[电脑钱包](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true#release-pearl-wallet-v3.0.0)创建，也可以用交易所的 PRL 充值地址。
 
 ## Linux
 

@@ -2,7 +2,7 @@
 
 [English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
-Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address (starts with `prl1`). No address yet? Create one in the official [web wallet](https://compute.pearlresearch.ai/) or [desktop wallet](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true), or use a PRL deposit address from an exchange.
+Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address (starts with `prl1`). No address yet? Create one in the official [web wallet](https://compute.pearlresearch.ai/) or [desktop wallet](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true#release-pearl-wallet-v3.0.0), or use a PRL deposit address from an exchange.
 
 | Pool | Miner fee | `--address` | Links |
 | --- | ---: | --- | --- |
