@@ -8,13 +8,23 @@
 
 ## 支持的算法
 
-| 币种 | 算法 | 抽水 | 指南 |
-| --- | --- | ---: | --- |
-| **PRL** | pearlhash | 1% | [启动](./docs/pearlhash.zh-CN.md) |
-| **QTC** | quantus | 2% | [启动](./docs/quantus.zh-CN.md) |
-| **PROX** | proxima | 1% | [启动](./docs/proxima.zh-CN.md) |
+| 币种 | 算法 | PF 矿池抽水 | 其他矿池抽水 |
+| --- | --- | ---: | ---: |
+| **[PRL](./docs/pearlhash.zh-CN.md)** | pearlhash | **0%** | 1% |
+| **[QTC](./docs/quantus.zh-CN.md)** | quantus | **0%** | 2% |
+| **[PROX](./docs/proxima.zh-CN.md)** | proxima | — | 1% |
 
-连接 [PF Pool](./docs/pool.zh-CN.md) 挖 PRL 或 QTC，**软件抽水 0%**。矿池手续费另计。
+## 快速开始
+
+在 Linux 上连 PF 矿池挖 PRL，把 `YOUR_PRL_ADDRESS` 换成你的收款地址：
+
+```sh
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
+tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
+"$(./pick-miner.sh)" --proxy global.pearlfortune.org:443 --address YOUR_PRL_ADDRESS
+```
+
+Windows、HiveOS、Docker 和其他矿池的命令，点上表里的币种查看。
 
 ## 功能特点
 
@@ -25,15 +35,13 @@
 
 ## 常用参数
 
-| 参数 | 用途 |
-| --- | --- |
-| `-a` | 选择算法，支持 `pearlhash`、`quantus` 和 `proxima` |
-| `--proxy` | 指定矿池地址，可重复添加备用矿池 |
-| `--address` | 填写收款地址或矿池账号 |
-| `--worker` | 设置矿机名，默认使用主机名 |
-| `--gpu-devices` | 选择显卡，例如 `0,2`，默认使用全部显卡 |
-| `--tui` | 打开终端实时面板 |
+- `-a`　选择算法：`pearlhash`、`quantus`、`proxima`
+- `--proxy`　矿池地址，重复添加即为备用矿池
+- `--address`　收款地址或矿池账号
+- `--worker`　矿机名，默认用主机名
+- `--gpu-devices`　选择显卡，例如 `0,2`，默认全部
+- `--tui`　打开终端实时面板
 
 ## 进阶使用
 
-[显卡超频](./docs/overclock.zh-CN.md)　·　[省电模式](./docs/power-save.zh-CN.md)　·　[高级参数](./docs/options.zh-CN.md)　·　[安装与排错](./docs/start.zh-CN.md)
+[显卡超频](./docs/overclock.zh-CN.md) · [省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装与排错](./docs/start.zh-CN.md)

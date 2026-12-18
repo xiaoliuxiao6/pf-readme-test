@@ -14,40 +14,36 @@
     "name": "SRBMiner-MULTI",
     "id": "srbminer",
     "gpu": "NVIDIA / AMD",
-    "url": "https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.7.3",
-    "linux": "wget https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/SRBMiner-Multi-3-7-3-Linux.tar.gz\ntar xzf SRBMiner-Multi-3-7-3-Linux.tar.gz && cd SRBMiner-Multi-3-7-3\n./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
+    "url": "https://github.com/doktor83/SRBMiner-Multi/releases/latest",
+    "linux": "wget https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.8/SRBMiner-Multi-3-9-8-Linux.tar.gz\ntar xzf SRBMiner-Multi-3-9-8-Linux.tar.gz && cd SRBMiner-Multi-3-9-8\n./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
     "windows": "SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
-    "version": "3.7.3",
     "hiveos": true
   },
   {
     "name": "OneZeroMiner",
     "id": "onezerominer",
     "gpu": "NVIDIA",
-    "url": "https://github.com/OneZeroMiner/onezerominer/releases/tag/v1.8.0",
-    "linux": "wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz\ntar xzf onezerominer-1.8.0.tar.gz && cd onezerominer\n./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443  --worker $(hostname)",
+    "url": "https://github.com/OneZeroMiner/onezerominer/releases/latest",
+    "linux": "wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.7/onezerominer-1.8.7.tar.gz\ntar xzf onezerominer-1.8.7.tar.gz && cd onezerominer\n./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443  --worker $(hostname)",
     "windows": "onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443",
-    "version": "1.8.0",
     "hiveos": true
   },
   {
     "name": "PeakMiner",
     "id": "peakminer",
     "gpu": "NVIDIA",
-    "url": "https://github.com/peakminer/peakminer/releases/tag/v2.18.0",
-    "linux": "wget https://github.com/peakminer/peakminer/releases/download/v2.18.0/peakminer-2.18.0.tar.gz\ntar xzf peakminer-2.18.0.tar.gz && cd peakminer\n./peakminer --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS",
+    "url": "https://github.com/peakminer/peakminer/releases/latest",
+    "linux": "wget https://github.com/peakminer/peakminer/releases/download/v2.22.6/peakminer-2.22.6.tar.gz\ntar xzf peakminer-2.22.6.tar.gz && cd peakminer\n./peakminer --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS",
     "windows": "peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS",
-    "version": "2.18.0",
     "hiveos": true
   },
   {
     "name": "ForgeMiner",
     "id": "forgeminer",
     "gpu": "NVIDIA",
-    "url": "https://github.com/0xHashRaptor/ForgeMiner/releases/tag/v1.8.5",
-    "linux": "wget https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5-linux.tar.gz\ntar xzf ForgeMiner-1.8.5-linux.tar.gz\n./forge --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
+    "url": "https://github.com/0xHashRaptor/ForgeMiner/releases/latest",
+    "linux": "wget https://github.com/0xHashRaptor/ForgeMiner/releases/download/v2.2.0/ForgeMiner-2.2.0-linux.tar.gz\ntar xzf ForgeMiner-2.2.0-linux.tar.gz\n./forge --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
     "windows": "forge.exe --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS",
-    "version": "1.8.5",
     "hiveos": true
   },
   {
@@ -81,10 +77,9 @@
     "name": "BzMiner",
     "id": "bzminer",
     "gpu": "NVIDIA / AMD / Intel",
-    "url": "https://github.com/bzminer/bzminer/releases/tag/v100.45",
-    "linux": "wget https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_v100.45_linux.tar.gz\ntar xzf bzminer_v100.45_linux.tar.gz && cd bzminer_v100.45_linux\n./bzminer -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1",
+    "url": "https://github.com/bzminer/bzminer/releases/latest",
+    "linux": "wget https://github.com/bzminer/bzminer/releases/download/v100.98/bzminer_v100.98_linux.tar.gz\ntar xzf bzminer_v100.98_linux.tar.gz && cd bzminer_v100.98_linux\n./bzminer -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1",
     "windows": "bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1",
-    "version": "100.45",
     "hiveos": true
   }
 ]

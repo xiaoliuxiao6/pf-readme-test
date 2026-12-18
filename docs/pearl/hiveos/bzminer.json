@@ -17,7 +17,7 @@
         "pass": "x",
         "miner": "bzminer_custom",
         "template": "%WAL%",
-        "install_url": "https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_custom-v100.45.tar.gz",
+        "install_url": "https://github.com/bzminer/bzminer/releases/download/v100.98/bzminer_custom-v100.98.tar.gz",
         "user_config": "--nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1"
       },
       "pool_geo": []

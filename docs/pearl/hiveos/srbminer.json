@@ -17,7 +17,7 @@
         "pass": "x",
         "miner": "srbminer_custom",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/srbminer_custom-3.7.3.tar.gz",
+        "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.8/srbminer_custom-3.9.8.tar.gz",
         "user_config": "--algorithm-gpu pearlhash --wallet %WAL%.%WORKER_NAME% --pool global.pearlfortune.org:443"
       },
       "pool_geo": []

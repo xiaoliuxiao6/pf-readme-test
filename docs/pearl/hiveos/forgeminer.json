@@ -17,7 +17,7 @@
         "pass": "x",
         "miner": "ForgeMiner",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5.tar.gz",
+        "install_url": "https://github.com/0xHashRaptor/ForgeMiner/releases/download/v2.2.0/ForgeMiner-2.2.0.tar.gz",
         "user_config": "--algorithm pearlhash"
       },
       "pool_geo": []

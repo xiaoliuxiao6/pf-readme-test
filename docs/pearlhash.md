@@ -2,7 +2,14 @@
 
 [English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Home](../README.md)
 
-`pearlhash`　·　v2.4.7　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)　·　[PF Pool](#pf-pool) · [F2Pool](#f2pool) · [Kryptex](#kryptex) · [Peryn](#peryn)
+`pearlhash`　·　v2.4.7　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
+
+| Pool | Address | `--address` | Miner fee |
+| --- | --- | --- | ---: |
+| [PF Pool](#pf-pool) | `global.pearlfortune.org:443` | PRL payout address | **0%** |
+| [F2Pool](#f2pool) | `stratum+tcp://pearl.f2pool.com:5500` | F2Pool account name | 1% |
+| [Kryptex](#kryptex) | `stratum+ssl://prl.kryptex.network:8048` | PRL payout address | 1% |
+| [Peryn](#peryn) | `stratum+ssl://pool.peryn.ai:3443` | PRL payout address | 1% |
 
 ## PF Pool
 

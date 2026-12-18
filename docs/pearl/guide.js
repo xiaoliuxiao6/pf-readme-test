@@ -244,6 +244,7 @@ $('miner').onchange=render;
 $('copyHost').onclick=()=>copy($('host').textContent,$('copyHost'));
 $('copySheet').onclick=()=>copy($('json').textContent,$('copySheet'));
 $('copyJson').onclick=()=>copy($('json').textContent,$('copyJson'));
+$('toggleJson').onclick=()=>$('toggleJson').setAttribute('aria-expanded',$('sheetCode').classList.toggle('open'));
 $('copyCmd').onclick=()=>copy($('cmd').textContent,$('copyCmd'));
 modes.forEach(b=>b.onclick=()=>{
   official=b.dataset.mode==='official';

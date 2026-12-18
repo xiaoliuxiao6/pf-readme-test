@@ -8,13 +8,23 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 
 ## Supported algorithms
 
-| Coin | Algorithm | Fee | How to |
-| --- | --- | ---: | --- |
-| **PRL** | pearlhash | 1% | [Start](./docs/pearlhash.md) |
-| **QTC** | quantus | 2% | [Start](./docs/quantus.md) |
-| **PROX** | proxima | 1% | [Start](./docs/proxima.md) |
+| Coin | Algorithm | Fee on PF Pool | Fee on other pools |
+| --- | --- | ---: | ---: |
+| **[PRL](./docs/pearlhash.md)** | pearlhash | **0%** | 1% |
+| **[QTC](./docs/quantus.md)** | quantus | **0%** | 2% |
+| **[PROX](./docs/proxima.md)** | proxima | — | 1% |
 
-On [PF Pool](./docs/pool.md), the **miner fee is 0%** for PRL and QTC. Pool fees are separate.
+## Quick start
+
+Mine PRL on PF Pool from Linux. Replace `YOUR_PRL_ADDRESS` with your payout address:
+
+```sh
+wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
+tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
+"$(./pick-miner.sh)" --proxy global.pearlfortune.org:443 --address YOUR_PRL_ADDRESS
+```
+
+For Windows, HiveOS, Docker and other pools, click a coin in the table above.
 
 ## Features
 
@@ -25,14 +35,12 @@ On [PF Pool](./docs/pool.md), the **miner fee is 0%** for PRL and QTC. Pool fees
 
 ## Common options
 
-| Option | Purpose |
-| --- | --- |
-| `-a` | Choose `pearlhash`, `quantus` or `proxima` |
-| `--proxy` | Set the pool address. Repeat to add backups |
-| `--address` | Set the payout address or pool account |
-| `--worker` | Name the worker. Defaults to the hostname |
-| `--gpu-devices` | Select GPUs, for example `0,2`. Defaults to all GPUs |
-| `--tui` | Open the live terminal dashboard |
+- `-a` Choose `pearlhash`, `quantus` or `proxima`
+- `--proxy` Pool address. Repeat to add backups
+- `--address` Payout address or pool account
+- `--worker` Worker name. Defaults to the hostname
+- `--gpu-devices` Select GPUs, for example `0,2`. Defaults to all
+- `--tui` Open the live terminal dashboard
 
 ## More guides
 

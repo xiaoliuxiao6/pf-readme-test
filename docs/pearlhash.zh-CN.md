@@ -2,7 +2,14 @@
 
 [English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
-`pearlhash`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)　·　[PF Pool](#pf-pool) · [F2Pool](#f2pool) · [Kryptex](#kryptex) · [Peryn](#peryn)
+`pearlhash`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
+
+| 矿池 | 地址 | `--address` 填 | 软件抽水 |
+| --- | --- | --- | ---: |
+| [PF Pool](#pf-pool) | `global.pearlfortune.org:443` | PRL 收款地址 | **0%** |
+| [F2Pool](#f2pool) | `stratum+tcp://pearl.f2pool.com:5500` | F2Pool 账号名 | 1% |
+| [Kryptex](#kryptex) | `stratum+ssl://prl.kryptex.network:8048` | PRL 收款地址 | 1% |
+| [Peryn](#peryn) | `stratum+ssl://pool.peryn.ai:3443` | PRL 收款地址 | 1% |
 
 ## PF Pool
 

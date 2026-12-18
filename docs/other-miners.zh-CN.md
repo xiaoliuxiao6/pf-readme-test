@@ -24,8 +24,8 @@
 <summary><b>Linux</b></summary>
 
 ```sh
-wget https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/SRBMiner-Multi-3-7-3-Linux.tar.gz
-tar xzf SRBMiner-Multi-3-7-3-Linux.tar.gz && cd SRBMiner-Multi-3-7-3
+wget https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.8/SRBMiner-Multi-3-9-8-Linux.tar.gz
+tar xzf SRBMiner-Multi-3-9-8-Linux.tar.gz && cd SRBMiner-Multi-3-9-8
 ./SRBMiner-MULTI --disable-cpu --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
@@ -63,7 +63,7 @@ SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortun
         "pass": "x",
         "miner": "srbminer_custom",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.7.3/srbminer_custom-3.7.3.tar.gz",
+        "install_url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.8/srbminer_custom-3.9.8.tar.gz",
         "user_config": "--algorithm-gpu pearlhash --wallet %WAL%.%WORKER_NAME% --pool global.pearlfortune.org:443"
       },
       "pool_geo": []
@@ -82,8 +82,8 @@ SRBMiner-MULTI.exe --disable-cpu --algorithm pearlhash --pool global.pearlfortun
 <summary><b>Linux</b></summary>
 
 ```sh
-wget https://github.com/peakminer/peakminer/releases/download/v2.18.0/peakminer-2.18.0.tar.gz
-tar xzf peakminer-2.18.0.tar.gz && cd peakminer
+wget https://github.com/peakminer/peakminer/releases/download/v2.22.6/peakminer-2.22.6.tar.gz
+tar xzf peakminer-2.22.6.tar.gz && cd peakminer
 ./peakminer --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_PRL_ADDRESS
 ```
 
@@ -121,7 +121,7 @@ peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_
         "pass": "x",
         "miner": "peakminer",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/peakminer/peakminer/releases/download/v2.18.0/peakminer-2.18.0.tar.gz",
+        "install_url": "https://github.com/peakminer/peakminer/releases/download/v2.22.6/peakminer-2.22.6.tar.gz",
         "user_config": "--coin pearl"
       },
       "pool_geo": []
@@ -140,8 +140,8 @@ peakminer.exe --coin pearl -o stratum+tcp://global.pearlfortune.org:443 -u YOUR_
 <summary><b>Linux</b></summary>
 
 ```sh
-wget https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5-linux.tar.gz
-tar xzf ForgeMiner-1.8.5-linux.tar.gz
+wget https://github.com/0xHashRaptor/ForgeMiner/releases/download/v2.2.0/ForgeMiner-2.2.0-linux.tar.gz
+tar xzf ForgeMiner-2.2.0-linux.tar.gz
 ./forge --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR_PRL_ADDRESS
 ```
 
@@ -179,7 +179,7 @@ forge.exe --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR
         "pass": "x",
         "miner": "ForgeMiner",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/0xHashRaptor/ForgeMiner/releases/download/v1.8.5/ForgeMiner-1.8.5.tar.gz",
+        "install_url": "https://github.com/0xHashRaptor/ForgeMiner/releases/download/v2.2.0/ForgeMiner-2.2.0.tar.gz",
         "user_config": "--algorithm pearlhash"
       },
       "pool_geo": []
@@ -200,8 +200,8 @@ forge.exe --algorithm pearlhash --pool global.pearlfortune.org:443 --wallet YOUR
 <summary><b>Linux</b></summary>
 
 ```sh
-wget https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_v100.45_linux.tar.gz
-tar xzf bzminer_v100.45_linux.tar.gz && cd bzminer_v100.45_linux
+wget https://github.com/bzminer/bzminer/releases/download/v100.98/bzminer_v100.98_linux.tar.gz
+tar xzf bzminer_v100.98_linux.tar.gz && cd bzminer_v100.98_linux
 ./bzminer -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_ADDRESS --nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1
 ```
 
@@ -239,7 +239,7 @@ bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_AD
         "pass": "x",
         "miner": "bzminer_custom",
         "template": "%WAL%",
-        "install_url": "https://github.com/bzminer/bzminer/releases/download/v100.45/bzminer_custom-v100.45.tar.gz",
+        "install_url": "https://github.com/bzminer/bzminer/releases/download/v100.98/bzminer_custom-v100.98.tar.gz",
         "user_config": "--nvidia 1 --amd 1 --intel 1 --igpu 0 --cpu 0 --cpu_threads 0 --nc 1"
       },
       "pool_geo": []
@@ -261,8 +261,8 @@ bzminer.exe -a pearl -p stratum+tcp://global.pearlfortune.org:443 -w YOUR_PRL_AD
 <summary><b>Linux</b></summary>
 
 ```sh
-wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz
-tar xzf onezerominer-1.8.0.tar.gz && cd onezerominer
+wget https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.7/onezerominer-1.8.7.tar.gz
+tar xzf onezerominer-1.8.7.tar.gz && cd onezerominer
 ./onezerominer --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortune.org:443 --worker $(hostname)
 ```
 
@@ -300,7 +300,7 @@ onezerominer.exe --algo=pearl --wallet=YOUR_PRL_ADDRESS --pool=global.pearlfortu
         "pass": "x",
         "miner": "onezerominer",
         "template": "%WAL%",
-        "install_url": "https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.0/onezerominer-1.8.0.tar.gz",
+        "install_url": "https://github.com/OneZeroMiner/onezerominer/releases/download/v1.8.7/onezerominer-1.8.7.tar.gz",
         "user_config": "--worker %WORKER_NAME%"
       },
       "pool_geo": []
