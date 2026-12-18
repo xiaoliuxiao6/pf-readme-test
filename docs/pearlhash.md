@@ -1,8 +1,6 @@
 # Pearl (PRL)
 
-[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Home](../README.md)
-
-[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[English](./pearlhash.md) | [简体中文](./pearlhash.zh-CN.md)　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
 Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create a Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet) if you need one.
 

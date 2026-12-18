@@ -1,8 +1,6 @@
 # Proxima (PROX)
 
-[English](./proxima.md) | [简体中文](./proxima.zh-CN.md)　·　[Home](../README.md)
-
-[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
+[English](./proxima.md) | [简体中文](./proxima.zh-CN.md)　·　[Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
 ## innovlab
 
