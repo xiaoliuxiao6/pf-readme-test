@@ -10,4 +10,54 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/"/>
   </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/linux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/linux/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/linux/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/linux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/linux/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/linux/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/windows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/windows/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/windows/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/windows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/windows/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/windows/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hiveos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hiveos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/docker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/docker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/docker/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/docker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/docker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/docker/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/"/>
+  </url>
+  <url>
+    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/"/>
+  </url>
 </urlset>
