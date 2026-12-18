@@ -106,7 +106,7 @@ summary::-webkit-details-marker {display:none}
 #advanced summary .lead {width:19px;height:19px;color:var(--blue);flex:none}
 #advanced .ocTitle {white-space:nowrap;flex:none}
 #advanced .ocTitle small {font-weight:400;color:var(--faint);margin-left:4px;font-size:14px}
-#advanced .ocHive {font-weight:500;font-size:14px;color:#b45309;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#advanced .ocHive {font-weight:500;font-size:14px;color:#b45309;flex:none;white-space:nowrap}
 #advanced .ocHive[hidden] {display:none}
 @media(max-width:700px) {#advanced summary {flex-wrap:wrap;row-gap:2px;padding-block:9px} #advanced .ocHive {order:9;flex-basis:100%;white-space:normal;padding-left:29px}}
 #ocState {margin-left:auto;font-weight:400;font-size:14px;color:var(--faint);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
