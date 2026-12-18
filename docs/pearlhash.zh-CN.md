@@ -9,6 +9,15 @@
 <details name="pool">
 <summary><b>PF 矿池 · 软件抽水 0%</b></summary>
 
+**PF 矿池**：全球 `global.pearlfortune.org:443`，日本 `jp.pearlfortune.org:443`。
+
+| 结算方式 | 矿池手续费 |
+| --- | --- |
+| PPS（默认） | 4% |
+| PPLNS | 2% |
+
+满 1 PRL 支付，最新费率以[矿池网站](https://pearlfortune.org/pearl/)为准，切换结算方式请到 [Discord](https://discord.gg/s6Hpcer4rK) 找管理员。PF 矿池连不上时，软件会自动换到备用线路和 Kryptex（抽水 1%），恢复后切回。
+
 **Linux**
 
 ```sh

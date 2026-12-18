@@ -9,6 +9,15 @@
 <details name="pool">
 <summary><b>PF 矿池 · 软件抽水 0%</b></summary>
 
+**PF 矿池**：`quantus.pearlfortune.org:7000`。
+
+| 结算方式 | 矿池手续费 |
+| --- | --- |
+| FPPS（默认） | 5% |
+| PPLNS | 2% |
+
+每小时支付一次，满 0.1 QTC 支付，最新费率以[矿池网站](https://pearlfortune.org/)为准，切换结算方式请到 [Discord](https://discord.gg/s6Hpcer4rK) 找管理员。QTC 和 PRL 是两个矿池，地址不通用。
+
 **Linux**
 
 ```sh
