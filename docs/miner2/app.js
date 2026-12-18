@@ -14,9 +14,10 @@ const COINS = {
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
     il: { n: 'InnovLab', fee: 1, url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
-const OC = { pl: ['功耗上限', 'W', 'plimit'], cc: ['核心频率', 'MHz', 'cclock'], co: ['核心偏移', 'MHz', 'coffset'], mc: ['显存频率', 'MHz', 'mclock'] };
+// 顺序同 SuanZu 超频:核心偏移、锁核心、显存偏移、锁显存、功耗、风扇
+const OC = { co: ['核心偏移', 'MHz', 'coffset'], cc: ['锁核心频率', 'MHz', 'cclock'], mo: ['显存偏移', 'MHz', 'moffset'], mc: ['锁显存频率', 'MHz', 'mclock'], pl: ['功耗上限', 'W', 'plimit'], fan: ['风扇', '%', 'fan'] };
 
-let st = { coin: 'prl', os: 'linux', pool: 'pf', addr: {}, srv: {}, worker: '', old: false, pl: '', cc: '', co: '', mc: '' };
+let st = { coin: 'prl', os: 'linux', pool: 'pf', addr: {}, srv: {}, worker: '', old: false, co: '', cc: '', mo: '', mc: '', pl: '', fan: '' };
 try {
   const saved = JSON.parse(localStorage.getItem('pfcmd') || '{}');
   if (Object.hasOwn(COINS, saved.coin) && Object.hasOwn(OSES, saved.os)) {
@@ -71,7 +72,7 @@ function build() {
   const NL = ' \\\n  ', r = { c, p, os, raw, err, wErr, ph, label: p.acct ? 'F2Pool 账号' : `${c.n} 收款地址`, needAddr: os !== 'hive' || !!p.acct,
     needWorker: os !== 'hive', canOld: os === 'linux', canOC: (os === 'linux' || os === 'hive') && !c.noOC, before: null, after: '', lang: '终端' };
   const urls = picked(p).map(i => p.url[i]);
-  const ocSet = r.canOC ? Object.keys(OC).filter(k => /^-?\d{1,5}$/.test(st[k])) : [];
+  const ocSet = r.canOC ? Object.keys(OC).filter(k => st[k] && validOC(k, st[k])) : [];
   r.urls = urls;
   const args = [...(c.alg ? [NL, `--algorithm ${c.alg}`] : []), ...urls.flatMap(u => [NL, `--proxy ${u}`]), NL, '--address ', addr, NL, '--worker ', worker];
   if (os === 'linux') {
@@ -113,7 +114,7 @@ const strings = {
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
   worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['超频','Overclocking'],
-  tuning:['显卡超频需要 root 权限。留空则不添加对应参数。','Overclocking requires root. Leave a field blank to omit that setting.'],
+  tuning:['显卡超频需要 root 权限。留空则不添加对应参数。风扇填 0 会让风扇停转。','Overclocking requires root. Leave a field blank to omit that setting. A fan value of 0 stops the fans.'],
   gpu:['支持的显卡','Supported GPUs'], hardware:['NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。','NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.'],
   driver:['RTX 50 系需要 575 或更新的驱动。','RTX 50 series cards require driver 575 or later.'],
   algorithm:['算法','Algorithm'], pf:['PF 矿池','PF Pool'], others:['其他矿池','Other pools'], na:['不支持','N/A'],
@@ -131,8 +132,8 @@ const link = (href, label) => el('a',{href,target:'_blank',rel:'noopener'},label
 const textFor = key => tr(...strings[key]);
 const coinNames = { prl:'Pearl', qtc:'Quantus', prox:'Proxima' };
 const poolName = p => p.site ? textFor('pf') : p.n;
-const ocLabels = {pl:'Power limit', cc:'Core clock', co:'Core offset', mc:'Memory clock'};
-const validOC = value => !value || /^-?\d{1,5}$/.test(value);
+const ocLabels = {co:'Core offset', cc:'Lock core clock', mo:'Memory offset', mc:'Lock memory clock', pl:'Power limit', fan:'Fan'};
+const validOC = (k, value) => !value || (k === 'fan' ? /^\d{1,3}$/.test(value) && +value <= 100 : /^-?\d{1,5}$/.test(value));
 let result, copyTimer;
 function features() {
   const rows = [
@@ -282,19 +283,19 @@ function preview(r = build()) {
   $('worker').setAttribute('aria-invalid',String(!!r.wErr));
   let invalid = (r.needAddr && r.err) || (r.needWorker && r.wErr);
   for (const k in OC) {
-    const bad = r.canOC && !validOC(st[k]);
-    $(k+'Error').textContent = bad ? tr('请输入最多 5 位整数','Enter up to 5 digits') : '';
+    const bad = r.canOC && !validOC(k, st[k]);
+    $(k+'Error').textContent = bad ? (k === 'fan' ? tr('请输入 0 到 100','Enter 0 to 100') : tr('请输入最多 5 位整数','Enter up to 5 digits')) : '';
     $(k).setAttribute('aria-invalid',String(bad));
     invalid ||= bad;
   }
-  const ocShort = {pl:[tr('功耗','Power'),'W'],cc:[tr('核心','Core'),'MHz'],co:[tr('核心偏移','Core offset'),'MHz'],mc:[tr('显存','Memory'),'MHz']};
-  const filled = Object.keys(OC).filter(k => st[k] && validOC(st[k]));
+  const ocShort = {co:[tr('核心偏移','Core offset'),'MHz'],cc:[tr('核心','Core'),'MHz'],mo:[tr('显存偏移','Mem offset'),'MHz'],mc:[tr('显存','Memory'),'MHz'],pl:[tr('功耗','Power'),'W'],fan:[tr('风扇','Fan'),'%']};
+  const filled = Object.keys(OC).filter(k => st[k] && validOC(k, st[k]));
   $('ocState').textContent = filled.length
-    ? filled.map(k => ocShort[k][0] + ' ' + (k === 'co' && !st[k].startsWith('-') ? '+' : '') + st[k] + ocShort[k][1]).join(' · ')
+    ? filled.map(k => ocShort[k][0] + ' ' + ((k === 'co' || k === 'mo') && !st[k].startsWith('-') ? '+' : '') + st[k] + ocShort[k][1]).join(' · ')
     : tr('未设置','Not set');
   $('ocState').classList.toggle('set', filled.length > 0);
-  if (Object.keys(OC).some(k => !validOC(st[k]))) $('ocState').textContent = '';
-  $('advancedError').textContent = r.canOC && Object.keys(OC).some(k => !validOC(st[k]))
+  if (Object.keys(OC).some(k => !validOC(k, st[k]))) $('ocState').textContent = '';
+  $('advancedError').textContent = r.canOC && Object.keys(OC).some(k => !validOC(k, st[k]))
     ? tr('请检查超频参数','Check tuning values') : '';
   $('copyBtn').disabled = !!invalid;
   copyLabel();

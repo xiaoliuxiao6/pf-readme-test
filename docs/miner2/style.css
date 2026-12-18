@@ -114,7 +114,8 @@ summary::-webkit-details-marker {display:none}
 .legacy {display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
 #old {accent-color:var(--blue);width:18px;height:18px;flex:none;margin:0}
 #tuning p {font-weight:400;color:var(--muted);margin:8px 0 15px}
-#ocFields {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px}
+#ocFields {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:15px}
+@media(max-width:700px) {#ocFields {grid-template-columns:repeat(2,minmax(0,1fr))}}
 #advancedError {margin:0 0 0 auto;font-weight:400;font-size:14px;white-space:nowrap}
 #ocState:empty {display:none}
 #advanced[open] summary .lead {transform:none}
