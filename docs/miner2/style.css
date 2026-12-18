@@ -334,9 +334,9 @@ footer .logo svg {width:34px;height:21px}
 .docNav a {min-height:36px;font-size:15px}
 .docNav a[aria-current] {color:var(--ink);font-weight:600}
 @media(max-width:700px) {.doc .lead,.doc p,.doc li {font-size:15px} .crumbs {margin-top:22px}}
-.codeBox {position:relative;margin-top:12px}
-.codeBox pre {padding-right:84px}
-.copyCode {position:absolute;top:10px;right:10px;min-height:34px;min-width:0;padding:0 12px;font-size:13px;font-weight:500;border-radius:6px;background:#1e293b;color:#cbd5e1;border:1px solid #334155}
+.codeBox {position:relative;margin-top:12px;background:#0f172a;border-radius:10px;padding-top:46px}
+.codeBox pre {padding-top:2px;border-radius:0 0 10px 10px}
+.copyCode {position:absolute;top:8px;right:10px;min-height:34px;min-width:0;padding:0 12px;font-size:13px;font-weight:500;border-radius:6px;background:#1e293b;color:#cbd5e1;border:1px solid #334155}
 .copyCode:hover {color:white;background:#334155}
 .notFound {max-width:640px;padding:72px 0 40px}
 .notFound p {font-size:17px;color:var(--muted);margin-top:14px;line-height:1.7}
