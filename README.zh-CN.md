@@ -18,48 +18,17 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 
 ## 参数
 
-v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`500ms` 或 `5m`，只写数字就是秒。
-
-### 挖矿
+### 常用
 
 | 参数 | 作用 |
 | --- | --- |
-| `-a`, `--algorithm NAME` | `pearlhash`、`quantus` 或 `proxima`。不写时，QTC 地址会自动用 `quantus`，其他都用 `pearlhash` |
+| `-a`, `--algorithm NAME` | `pearlhash`、`quantus` 或 `proxima`。不写时，QTC 地址自动用 `quantus`，其他用 `pearlhash` |
 | `--proxy POOL` | 矿池地址。写多个就是备用矿池 |
-| `--address ADDRESS` | 收款地址或矿池账号。写成 `地址.矿机名` 可以同时设置矿机名 |
+| `--address ADDRESS` | 收款地址或矿池账号 |
 | `--worker NAME` | 矿机名，默认用主机名 |
-| `--gpu-devices LIST` | 使用哪些显卡，默认 `all` |
-| `--gpu-hang-isolate on\|off` | 默认 `on`：卡死的显卡会隔离到下次重启，其他卡继续挖 |
-
-`--gpu-devices` 填 `nvidia-smi` 里的编号，例如 `0,2`。怕编号变动，可以写 `pci:0000:81:00.0` 或 `uuid:GPU-…` 固定到某张卡。
-
-### 矿池连接
-
-| 写法 | 连接方式 |
-| --- | --- |
-| `HOST:PORT` | 先试加密连接，连 PF 矿池就这样写 |
-| `stratum+ssl://HOST:PORT` | 只用加密连接 |
-| `stratum+tcp://HOST:PORT` | 不加密，例如 F2Pool |
-
-| 参数 | 作用 |
-| --- | --- |
+| `--gpu-devices LIST` | 用哪些显卡，默认 `all`；填 `nvidia-smi` 里的编号，例如 `0,2` |
 | `--socks5 HOST:PORT` | 走 SOCKS5 代理。带账号：`'socks5://USER:PASS@HOST:PORT'` |
-
-<details>
-<summary>重连和超时（一般不用改）</summary>
-
-| 参数 | 作用 |
-| --- | --- |
-| `--failover-after-secs N` | 矿池断开多少秒后换下一个，默认 60 |
-| `--reconnect-delay TIME` | 第一次重连前等多久，最长 30s |
-| `--initial-connect-splay-secs N` | 首次连接前随机等几秒，默认 3 |
-| `--keepalive-interval TIME` | 多久没数据就发一次心跳，默认 15s |
-| `--keepalive-timeout TIME` | 等心跳回复多久，默认 45s |
-| `--handshake-timeout TIME` | 等矿池登录多久，默认 30s |
-| `--initial-job-timeout TIME` | 等第一个任务多久，默认 30s |
-| `--submit-ack-timeout TIME` | 等份额回复多久，默认 120s |
-
-</details>
+| `--tui` | 终端实时面板 |
 
 ### 超频
 
@@ -71,8 +40,6 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 | `--gpu-mclock MHz` | 锁显存频率 |
 | `--gpu-moffset MHz` | 显存频率偏移，可以是负数 |
 | `--gpu-fan %` | 固定风扇转速，0 到 100。`0` 会让风扇停转 |
-| `--gpu-reset-oc` | 应用你的设置前，先恢复显卡默认值 |
-| `--gpu-disable-oc` | 忽略所有超频参数 |
 | `--power-save 0-3` | 省电档位，见下面[省电](#省电) |
 
 接在启动命令后面：
@@ -91,11 +58,7 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 
 ### 省电
 
-显卡有 5 项隐藏的驱动设置，调低后挖矿更省电，主要对 RTX 50 系有效。软件启动时写入，退出时恢复。只在 Linux x86_64、驱动 595 / 610 / 615 / 620 上生效。
-
-```sh
---power-save 1
-```
+主要对 RTX 50 系有效，实测省电约 2% 到 7%，算力基本不变。只在 Linux x86_64、驱动 595 / 610 / 615 / 620 上生效，退出时恢复原值。
 
 | 档位 | 作用 |
 | --- | --- |
@@ -103,8 +66,6 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 | `2` | 1 档基础上再加一点核心电压偏移。省得更多，但已经超到极限的卡可能挂掉。 |
 | `3` | 目前与 2 档相同。 |
 | `0` | 这张卡不动。 |
-
-实测 RTX 50 系省电约 2% 到 7%，算力基本不变。
 
 <details>
 <summary><b>实测数据</b></summary>
@@ -130,8 +91,47 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 
 </details>
 
+### 高级参数
+
 <details>
-<summary><b>手动给值（进阶，有挂卡风险）</b></summary>
+<summary>点开查看</summary>
+
+v2.4.7 的参数，完整列表运行 `--help`。`TIME` 可以写 `30`、`500ms` 或 `5m`，只写数字就是秒。
+
+**矿池地址写法**
+
+| 写法 | 连接方式 |
+| --- | --- |
+| `HOST:PORT` | 先试加密连接，连 PF 矿池就这样写 |
+| `stratum+ssl://HOST:PORT` | 只用加密连接 |
+| `stratum+tcp://HOST:PORT` | 不加密，例如 F2Pool |
+
+`--address` 写成 `地址.矿机名`，可以同时设置矿机名。
+
+**重连和超时**
+
+| 参数 | 作用 |
+| --- | --- |
+| `--failover-after-secs N` | 矿池断开多少秒后换下一个，默认 60 |
+| `--reconnect-delay TIME` | 第一次重连前等多久，最长 30s |
+| `--initial-connect-splay-secs N` | 首次连接前随机等几秒，默认 3 |
+| `--keepalive-interval TIME` | 多久没数据就发一次心跳，默认 15s |
+| `--keepalive-timeout TIME` | 等心跳回复多久，默认 45s |
+| `--handshake-timeout TIME` | 等矿池登录多久，默认 30s |
+| `--initial-job-timeout TIME` | 等第一个任务多久，默认 30s |
+| `--submit-ack-timeout TIME` | 等份额回复多久，默认 120s |
+
+**显卡**
+
+| 参数 | 作用 |
+| --- | --- |
+| `--gpu-devices pci:… / uuid:…` | 按总线号或 UUID 固定到某张卡，例如 `pci:0000:81:00.0`，不怕编号变动 |
+| `--gpu-hang-isolate on\|off` | 默认 `on`：卡死的显卡隔离到下次重启，其他卡继续挖 |
+| `--gpu-reset-oc` | 应用你的设置前，先恢复显卡默认值 |
+| `--gpu-disable-oc` | 忽略所有超频参数 |
+| `--print-gpu-instances` | 列出会用来挖矿的显卡 |
+
+**省电手动给值（有挂卡风险）**
 
 | 参数 | 设置 | 范围 | 默认 |
 | --- | --- | --- | --- |
@@ -153,22 +153,17 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 - 超出测试范围的值照样写入，日志里会有一条 `hidden_power_untested` 警告。
 - HiveOS 上把这些参数填在飞行表的 **Extra config arguments** 里。
 
-</details>
-
-### 显示和其他
-
-<details>
-<summary>面板、统计、版本</summary>
+**面板和其他**
 
 | 参数 | 作用 |
 | --- | --- |
-| `--tui` | 终端实时面板 |
 | `--tui-interval TIME` | 面板刷新间隔，默认 2s |
 | `--tui-log-file PATH` | 开着面板时把日志写到这个文件，要写完整路径 |
 | `--tui-charset auto\|unicode\|ascii` | 边框乱码时用 `ascii` |
+| `--print-effective-config` | 打印最终生效的设置（密钥会打码） |
 | `--no-telemetry` | 关闭使用统计。仍会发送匿名心跳，内容是版本、运行时间和抽水计数 |
 | `--version` | 显示版本 |
-| `--help` | 显示帮助 |
+| `--help` | 显示全部参数 |
 
 </details>
 
