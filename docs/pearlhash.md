@@ -18,7 +18,9 @@ Replace `YOUR_PRL_ADDRESS` with your PRL payout address. [Create a Pearl wallet]
 If the miner falls back to Kryptex, the miner fee is 1%. Check Kryptex for those earnings.
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -31,10 +33,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
@@ -42,10 +41,7 @@ Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/d
 miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%WAL%` in the template.
 
@@ -73,10 +69,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 
@@ -97,7 +90,9 @@ Miner fee **1%** · [Pool website](https://www.f2pool.com/)
 Replace `YOUR_F2POOL_ACCOUNT` with your **F2Pool account name**. A wallet address will not work.
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -109,10 +104,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
@@ -120,10 +112,7 @@ Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/d
 miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCOUNT --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 Replace `YOUR_F2POOL_ACCOUNT` in the JSON with your account name. Keep `%WORKER_NAME%` and import the flight sheet.
 
@@ -151,10 +140,7 @@ Replace `YOUR_F2POOL_ACCOUNT` in the JSON with your account name. Keep `%WORKER_
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 
@@ -174,7 +160,9 @@ Miner fee **1%** · [Pool website](https://pool.kryptex.com/prl)
 Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -186,10 +174,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
@@ -197,10 +182,7 @@ Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/d
 miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%WAL%` in the template.
 
@@ -228,10 +210,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 
@@ -251,7 +230,9 @@ Miner fee **1%** · [Pool website](https://peryn.ai/)
 Replace `YOUR_PRL_ADDRESS` with your PRL payout address.
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -263,10 +244,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
@@ -274,10 +252,7 @@ Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/d
 miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%WAL%` in the template.
 
@@ -305,10 +280,7 @@ Import the flight sheet, select your PRL wallet and apply it to the rig. Keep `%
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 

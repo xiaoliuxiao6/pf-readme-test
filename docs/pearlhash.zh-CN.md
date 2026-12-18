@@ -18,7 +18,9 @@
 切换到备用矿池 Kryptex 时，软件抽水为 1%，收益在 Kryptex 查询。
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -31,10 +33,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
@@ -42,10 +41,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 导入飞行表，选择 PRL 钱包并应用到矿机。保留 `%WAL%` 占位符。
 
@@ -73,10 +69,7 @@ miner.exe --proxy global.pearlfortune.org:443 --proxy jp.pearlfortune.org:443 --
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 
@@ -97,7 +90,9 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 将 `YOUR_F2POOL_ACCOUNT` 换成 **F2Pool 账号名**，不要填钱包地址。
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -109,10 +104,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
@@ -120,10 +112,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCOUNT --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 将 JSON 中的 `YOUR_F2POOL_ACCOUNT` 换成账号名，保留 `%WORKER_NAME%`，再导入飞行表。
 
@@ -151,10 +140,7 @@ miner.exe --proxy stratum+tcp://pearl.f2pool.com:5500 --address YOUR_F2POOL_ACCO
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 
@@ -174,7 +160,9 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -186,10 +174,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
@@ -197,10 +182,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 导入飞行表，选择 PRL 钱包并应用到矿机。保留 `%WAL%` 占位符。
 
@@ -228,10 +210,7 @@ miner.exe --proxy stratum+ssl://prl.kryptex.network:8048 --address YOUR_PRL_ADDR
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 
@@ -251,7 +230,9 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 将 `YOUR_PRL_ADDRESS` 换成你的 PRL 收款地址。
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -263,10 +244,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
@@ -274,10 +252,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 导入飞行表，选择 PRL 钱包并应用到矿机。保留 `%WAL%` 占位符。
 
@@ -305,10 +280,7 @@ miner.exe --proxy stratum+ssl://pool.peryn.ai:3443 --address YOUR_PRL_ADDRESS --
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 

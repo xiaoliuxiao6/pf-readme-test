@@ -11,7 +11,9 @@
 将 `0xYOUR_ACCOUNT_ID` 换成你的账户 ID（`0x` 加 64 位十六进制数）。挖 PROX 时请移除超频参数。
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -26,10 +28,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
 
@@ -37,10 +36,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 miner.exe --algorithm proxima --proxy fast-hk1.innovlab.cc:19701 --proxy fast-hk2.innovlab.cc:19701 --proxy hk.innovlab.cc:19701 --address 0xYOUR_ACCOUNT_ID --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 导入飞行表，选择 PROX 钱包并应用到矿机。保留 `%WAL%` 占位符。
 
@@ -68,10 +64,7 @@ miner.exe --algorithm proxima --proxy fast-hk1.innovlab.cc:19701 --proxy fast-hk
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 

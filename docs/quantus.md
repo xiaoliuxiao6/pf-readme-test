@@ -11,7 +11,9 @@ Miner fee **0%** · [Pool website](https://pearlfortune.org/)　·　[Pool fees 
 Replace `YOUR_QTC_ADDRESS` with your QTC payout address. A PRL address will not work.
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+
+**Linux**
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -24,10 +26,7 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
+**Windows**
 
 Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip) and open Command Prompt in that folder. Replace `rig01` with your worker name.
 
@@ -35,10 +34,7 @@ Extract the [Windows ZIP](https://github.com/pearlfortune/pearl-miner/releases/d
 miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01
 ```
 
-</details>
-
-<details>
-<summary><b>HiveOS</b></summary>
+**HiveOS**
 
 Import the flight sheet, select your QTC wallet and apply it to the rig. Keep `%WAL%` in the template.
 
@@ -66,10 +62,7 @@ Import the flight sheet, select your QTC wallet and apply it to the rig. Keep `%
 }
 ```
 
-</details>
-
-<details>
-<summary><b>Docker</b></summary>
+**Docker**
 
 Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) first.
 
