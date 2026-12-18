@@ -119,6 +119,8 @@ summary::-webkit-details-marker {display:none}
 #old {accent-color:var(--blue);width:18px;height:18px;flex:none;margin:0}
 #tuning p {font-weight:400;color:var(--muted);margin:8px 0 15px}
 #ocFields {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:15px}
+#ocFields label {display:grid;grid-template-rows:1fr auto auto}
+@media(max-width:480px) {html[lang=ru] #poolBtn .fee {display:none}}
 @media(max-width:700px) {#ocFields {grid-template-columns:repeat(2,minmax(0,1fr))}}
 #advancedError {margin:0 0 0 auto;font-weight:400;font-size:14px;white-space:nowrap}
 #ocState:empty {display:none}
@@ -299,8 +301,8 @@ footer .logo svg {width:34px;height:21px}
 #servers .box svg {width:13px;height:13px;stroke:white;stroke-width:3;fill:none;visibility:hidden}
 #servers button[aria-pressed=true] .box {background:var(--blue);border-color:var(--blue)}
 #servers button[aria-pressed=true] .box svg {visibility:visible}
-#servers .host {font:14px/1.4 var(--mono);overflow-wrap:anywhere;min-width:0}
-#servers .area {margin-left:auto;font-size:14px;color:var(--faint);font-weight:400;white-space:nowrap}
+#servers .host {font:14px/1.4 var(--mono);white-space:nowrap;min-width:0}
+#servers .area {margin-left:auto;font-size:14px;color:var(--faint);font-weight:400;text-align:right}
 .srvHint {margin:6px 0 0;font-size:14px;font-weight:400;color:var(--faint);line-height:1.6}
 @media(max-width:700px) {
   #servers .host {font-size:13px}

@@ -137,7 +137,7 @@ const RU = {
   'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес с префиксом prl1',
   'Address starting with qz':'Адрес с префиксом qz', '64 hex digits, optional 0x prefix':'64 hex-символа, с 0x или без',
   'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Сборка для CUDA 12', ', ':', ',
-  'Core offset':'Смещение частоты ядра', 'Lock core clock':'Фикс. частота ядра', 'Memory offset':'Смещение частоты памяти', 'Lock memory clock':'Фикс. частота памяти', 'Power limit':'Лимит мощности', 'Fan':'Вентилятор',
+  'Core offset':'Офсет ядра', 'Lock core clock':'Фикс. частота ядра', 'Memory offset':'Офсет памяти', 'Lock memory clock':'Фикс. частота памяти', 'Power limit':'Лимит мощности', 'Fan':'Вентилятор',
   '.':'.', 'Flight sheet JSON':'JSON полётного листа', 'Command Prompt':'Командная строка',
   'Closing the terminal stops the miner. Use screen to keep it running.':'Если закрыть терминал, майнер остановится. Чтобы он продолжал работать в фоне, используйте screen.',
   'Open Command Prompt in the extracted folder and run this line.':'Откройте командную строку в папке с распакованными файлами и выполните эту команду.',
@@ -149,7 +149,7 @@ const RU = {
   'Check the QTC address. It must start with qz.':'Проверьте адрес QTC: он должен начинаться с qz.', 'Use 64 hex digits with an optional 0x prefix.':'Нужно 64 hex-символа, с 0x или без.',
   'Use letters, numbers, dots, hyphens or underscores.':'Только латинские буквы, цифры, точка, дефис и подчёркивание.',
   'Enter 0 to 100':'Введите от 0 до 100', 'Enter up to 5 digits':'Не больше 5 цифр',
-  'Core':'Ядро', 'Mem offset':'Смещение частоты памяти', 'Memory':'Память', 'Power':'Мощность', 'Not set':'Не задан', 'Check tuning values':'Проверьте параметры разгона'
+  'Core':'Ядро', 'Mem offset':'Офсет памяти', 'Memory':'Память', 'Power':'Мощность', 'Not set':'Не задан', 'Check tuning values':'Проверьте параметры разгона'
 };
 const tr = (zh, english, ru) => LANG === 'zh' ? zh : LANG !== 'ru' ? english : ru ?? RU[english] ?? (console.warn('ru missing:', english), english);
 const strings = {
