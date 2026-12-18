@@ -16,7 +16,7 @@ Replace `YOUR_PRL_ADDRESS` in the commands with your PRL payout address. [Create
 If the miner falls back to Kryptex, the miner fee is 1%. Check Kryptex for those earnings.
 
 <details>
-<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
 
 **Linux**
 
@@ -84,7 +84,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## F2Pool
 
 <details>
-<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
 
 **Linux**
 
@@ -150,7 +150,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Kryptex
 
 <details>
-<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
 
 **Linux**
 
@@ -216,7 +216,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Peryn
 
 <details>
-<summary><b>Start commands (Linux / Windows / HiveOS / Docker)</b></summary>
+<summary>Start commands (Linux / Windows / HiveOS / Docker)</summary>
 
 **Linux**
 

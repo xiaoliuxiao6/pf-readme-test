@@ -11,7 +11,7 @@
 将 `0xYOUR_ACCOUNT_ID` 换成你的账户 ID（`0x` 加 64 位十六进制数）。挖 PROX 时请移除超频参数。
 
 <details>
-<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
 **Linux**
 

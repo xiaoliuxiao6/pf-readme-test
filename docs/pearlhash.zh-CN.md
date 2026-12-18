@@ -16,7 +16,7 @@
 切换到备用矿池 Kryptex 时，软件抽水为 1%，收益在 Kryptex 查询。
 
 <details>
-<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
 **Linux**
 
@@ -84,7 +84,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## F2Pool
 
 <details>
-<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
 **Linux**
 
@@ -150,7 +150,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Kryptex
 
 <details>
-<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
 **Linux**
 
@@ -216,7 +216,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ## Peryn
 
 <details>
-<summary><b>启动命令（Linux / Windows / HiveOS / Docker）</b></summary>
+<summary>启动命令（Linux / Windows / HiveOS / Docker）</summary>
 
 **Linux**
 
