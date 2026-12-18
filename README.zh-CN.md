@@ -28,7 +28,7 @@ NVIDIA 显卡挖矿软件，挖 PRL、QTC 和 PROX。
 | `--worker NAME` | 矿机名，默认用主机名 |
 | `--gpu-devices LIST` | 用哪些显卡，默认 `all`；填 `nvidia-smi` 里的编号，例如 `0,2` |
 | `--socks5 HOST:PORT` | 走 SOCKS5 代理。带账号：`'socks5://USER:PASS@HOST:PORT'` |
-| `--tui` | 终端实时面板 |
+| `--tui` | 打开终端实时面板 |
 
 ### 超频
 
