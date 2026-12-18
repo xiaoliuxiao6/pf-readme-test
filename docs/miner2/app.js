@@ -1,0 +1,317 @@
+// 与 core.js 共用命令格式和本地存储键。界面只对生成结果做高亮和翻译。
+const V = '2.4.7', REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`;
+const TGZ = `pearlfortune-v${V}.tar.gz`, ZIP = `miner-windows-v${V}.zip`;
+const COINS = {
+  prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
+    pf: { n: 'PF 矿池', fee: 0, url: ['global.pearlfortune.org:443'], site: 1 },
+    pfjp: { n: 'PF 矿池（日本）', fee: 0, url: ['jp.pearlfortune.org:443'], site: 1 },
+    kx: { n: 'Kryptex', fee: 1, url: ['stratum+ssl://prl.kryptex.network:8048'] },
+    py: { n: 'Peryn', fee: 1, url: ['stratum+ssl://pool.peryn.ai:3443'] },
+    f2: { n: 'F2Pool', fee: 1, url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 } } },
+  qtc: { n: 'QTC', alg: 'quantus', ph: 'YOUR_QTC_ADDRESS', ex: 'qz 开头', old: 'RTX 20、GTX 16 / 10、CMP、V100、H100', bat: 'start-qtc.bat', pools: {
+    pf: { n: 'PF 矿池', fee: 0, url: ['quantus.pearlfortune.org:7000'], site: 1 } } },
+  prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
+    il: { n: 'InnovLab', fee: 1, url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
+const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
+const OC = { pl: ['功耗上限', 'W', 'plimit'], cc: ['核心频率', 'MHz', 'cclock'], co: ['核心偏移', 'MHz', 'coffset'], mc: ['显存频率', 'MHz', 'mclock'] };
+
+let st = { coin: 'prl', os: 'linux', pool: 'pf', addr: {}, worker: '', old: false, pl: '', cc: '', co: '', mc: '' };
+try {
+  const saved = JSON.parse(localStorage.getItem('pfcmd') || '{}');
+  if (Object.hasOwn(COINS, saved.coin) && Object.hasOwn(OSES, saved.os)) {
+    for (const key of Object.keys(st)) {
+      if (key !== 'addr' && typeof saved[key] === typeof st[key]) st[key] = saved[key];
+    }
+    for (const key of [...Object.keys(COINS), 'f2']) {
+      if (typeof saved.addr?.[key] === 'string') st.addr[key] = saved.addr[key];
+    }
+    if (!Object.hasOwn(COINS[st.coin].pools, st.pool)) st.pool = '';
+  }
+} catch { /* Storage may be disabled. The form still works in memory. */ }
+const save = () => { try { localStorage.setItem('pfcmd', JSON.stringify(st)); } catch (e) {} };
+
+// PRL 地址自带校验位(bech32m),错一个字就能发现
+function bech(a) {
+  a = a.toLowerCase(); let c = 1;
+  const A = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l', G = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  const p = v => { const t = c >>> 25; c = ((c & 0x1ffffff) << 5) ^ v; G.forEach((g, i) => { if (t >> i & 1) c ^= g; }); };
+  for (const h of 'prl') p(h.charCodeAt(0) >> 5);
+  p(0);
+  for (const h of 'prl') p(h.charCodeAt(0) & 31);
+  for (const h of a.slice(4)) { const i = A.indexOf(h); if (i < 0) return false; p(i); }
+  return (c >>> 0) === 0x2bc830a3;
+}
+function addrError(coin, acct, a) {
+  if (acct) return /^[A-Za-z0-9_-]{2,40}$/.test(a) ? '' : '账号只能有字母、数字、横线和下划线';
+  if (coin === 'prl') return !/^prl1/i.test(a) ? 'PRL 地址以 prl1 开头' : a.length < 40 || !bech(a) ? '地址不对，检查有没有抄错或漏字' : '';
+  if (coin === 'qtc') return /^qz[1-9A-HJ-NP-Za-km-z]{40,60}$/.test(a) ? '' : 'QTC 地址以 qz 开头，检查有没有抄错或漏字';
+  return /^(0x)?[0-9a-fA-F]{64}$/.test(a) ? '' : 'PROX 地址是 64 位十六进制，可以带 0x';
+}
+const addrKey = () => st.coin === 'prl' && st.pool === 'f2' ? 'f2' : st.coin;
+
+// 结果里的 code 是一串片段:字符串原样输出,{k,v} 是用户填的部分
+function build() {
+  const c = COINS[st.coin];
+  if (c.only && !c.only.includes(st.os)) st.os = 'linux';
+  if (!c.pools[st.pool]) st.pool = Object.keys(c.pools)[0];
+  const p = c.pools[st.pool], os = st.os, raw = (st.addr[addrKey()] || '').trim(), err = raw ? addrError(st.coin, p.acct, raw) : '';
+  const ph = p.acct ? 'YOUR_F2POOL_ACCOUNT' : c.ph, addr = { k: 'addr', v: raw && !err ? raw : ph };
+  const wErr = /^[A-Za-z0-9_.-]*$/.test(st.worker) ? '' : '只能用英文字母、数字、点、横线和下划线';
+  const worker = { k: 'worker', v: st.worker && !wErr ? st.worker : os === 'windows' ? 'rig01' : '"$(hostname)"' };
+  const NL = ' \\\n  ', r = { c, p, os, raw, err, wErr, ph, label: p.acct ? 'F2Pool 账号' : `${c.n} 收款地址`, needAddr: os !== 'hive' || !!p.acct,
+    needWorker: os !== 'hive', canOld: os === 'linux', canOC: os === 'linux' && !c.noOC, before: null, after: '', lang: '终端' };
+  const args = [...(c.alg ? [NL, `--algorithm ${c.alg}`] : []), ...p.url.flatMap(u => [NL, `--proxy ${u}`]), NL, '--address ', addr, NL, '--worker ', worker];
+  if (os === 'linux') {
+    if (r.canOC) for (const k in OC) if (/^-?\d{1,5}$/.test(st[k])) args.push(NL, `--gpu-${OC[k][2]} `, { k, v: st[k] });
+    r.code = [`wget ${REL}${TGZ}\ntar xzf ${TGZ} && cd pearlfortune\n`, st.old ? './miner-cuda12' : '"$(./pick-miner.sh)"', ...args];
+    r.after = '关掉终端就会停。要一直跑，放进 screen。';
+  } else if (os === 'docker') {
+    r.before = ['先装 ', 'NVIDIA Container Toolkit', 'https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html'];
+    r.code = ['docker run -d', NL, `--name pearl-miner${st.coin === 'prl' ? '' : '-' + st.coin}`, NL, '--restart unless-stopped', NL, '--gpus all', NL, `pearlfortune/pearl-miner:v${V}`, ...args];
+  } else if (os === 'windows') {
+    r.before = ['先下载并解压 ', ZIP, REL + ZIP]; r.lang = c.bat;
+    r.code = ['set "WALLET=', addr, '"\nset "WORKER=', worker, `"\nset "PROXY=${p.url[0]}"`];
+    r.after = `右键编辑 ${c.bat}，换掉开头这三行，保存后双击它。`;
+  } else {
+    r.before = [`先在 HiveOS 添加 ${c.n} 钱包`]; r.lang = '飞行表';
+    const t = p.acct ? '@@.%WORKER_NAME%' : p.site ? '%WAL%' : '%WAL%.%WORKER_NAME%';
+    const j = JSON.stringify({ name: `${p.site ? 'PF' : p.n}_${c.n}`, isFavorite: false, items: [{ coin: c.n, pool_ssl: false, dpool_ssl: false, miner: 'custom', miner_alt: 'pearlfortune',
+      miner_config: { url: p.url[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: c.alg ? `--algorithm ${c.alg}` : '' }, pool_geo: [] }] }, null, 2).split('@@');
+    r.code = j.length > 1 ? [j[0], addr, j[1]] : j;
+    r.after = '导入飞行表，应用到矿机。' + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
+  }
+  r.text = r.code.map(x => x.v ?? x).join('');
+  r.ready = !r.needAddr || (!!raw && !err);
+  save();
+  return r;
+}
+
+const $ = i => document.getElementById(i);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const x in a) x in e ? e[x] = a[x] : e.setAttribute(x, a[x]); e.append(...k); return e; };
+
+let en = false;
+try { en = localStorage.getItem('pfLang') === 'en'; } catch {}
+const tr = (zh, english) => en ? english : zh;
+const strings = {
+  navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
+  switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
+  download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['启动命令生成器','Command builder'],
+  coin:['币种','Coin'], pool:['矿池','Pool'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
+  web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
+  worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['高级设置','Advanced settings'],
+  tuning:['显卡超频需要 root 权限。留空则不添加对应参数。','Overclocking requires root. Leave a field blank to omit that setting.'],
+  gpu:['支持的显卡','Supported GPUs'], hardware:['NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。','NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.'],
+  driver:['RTX 50 系需要 575 或更新的驱动。','RTX 50 series cards require driver 575 or later.'],
+  algorithm:['算法','Algorithm'], pf:['PF 矿池','PF Pool'], others:['其他矿池','Other pools'], na:['不支持','N/A'],
+  fees:['表中为软件抽水，矿池手续费另计。','Miner fees only. Pool fees are separate.']
+};
+const icon = name => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const use = document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href', '#' + name);
+  svg.setAttribute('aria-hidden','true');
+  svg.append(use);
+  return svg;
+};
+const link = (href, label) => el('a',{href,target:'_blank',rel:'noopener'},label);
+const textFor = key => tr(...strings[key]);
+const coinNames = { prl:'Pearl', qtc:'Quantus', prox:'Proxima' };
+const poolName = (p, key) => p.site ? textFor('pf') + (key === 'pfjp' ? tr('（日本）',' Japan') : '') : p.n;
+const ocLabels = {pl:'Power limit', cc:'Core clock', co:'Core offset', mc:'Memory clock'};
+const validOC = value => !value || /^-?\d{1,5}$/.test(value);
+let result, copyTimer;
+function features() {
+  const rows = [
+    [tr('省电模式','Power saving'),tr('仅限 Linux 上的 PRL。RTX 50 系锁定核心频率后，实测省电约 2%–7%，算力基本不变。','PRL on Linux only. With the core clock locked, RTX 50 series GPUs used about 2–7% less power in tests with little change in hashrate.'),'--power-save 1'],
+    [tr('显卡超频','GPU tuning'),tr('Linux 下以 root 身份逐卡设置功耗上限、核心和显存频率、风扇。Windows 和 PROX 不支持，HiveOS 请用系统超频。','Set power limits, core and memory clocks, and fan speeds per GPU as root on Linux. Unavailable on Windows or PROX. Use HiveOS settings on HiveOS.')],
+    [tr('故障隔离','GPU isolation'),tr('单张显卡卡死时，将它隔离到下次重启，其他卡继续挖矿。默认开启。','If a GPU hangs, it stays offline until the next restart. Other GPUs keep mining. Enabled by default.'),'--gpu-hang-isolate on'],
+    [tr('备用矿池','Pool failover'),tr('多次指定 --proxy 即可添加备用矿池。主矿池断开 60 秒后自动切换，恢复后切回。','Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.')],
+    [tr('实时面板','Live dashboard'),tr('在终端查看每张卡的算力、温度和份额，每 2 秒刷新。','Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.'),'--tui']
+  ];
+  $('featureList').replaceChildren(...rows.map(([title, desc, param]) =>
+    el('details',{},el('summary',{},title,icon('down')),el('p',{},desc,...(param ? [' ',el('code',{},param)] : [])))));
+}
+
+function dropdown(trigger, menu, entries, selected, contents, pick) {
+  const btn = $(trigger), list = $(menu);
+  btn.replaceChildren(...contents(selected, entries[selected], true),icon('down'));
+  list.replaceChildren(...Object.entries(entries).map(([key,value]) => {
+    const choice = el('button',{'aria-pressed':String(selected === key)},...contents(key,value));
+    choice.onclick = () => { closeMenus(); pick(key); render(); btn.focus(); };
+    return choice;
+  }));
+}
+function closeMenus() {
+  for (const id of ['coin','poolBtn','navToggle']) {
+    const btn = $(id);
+    btn.setAttribute('aria-expanded','false');
+    const target = $(btn.getAttribute('aria-controls'));
+    if (id === 'navToggle') target.classList.remove('open');
+    else target.hidden = true;
+  }
+}
+for (const id of ['coin','poolBtn','navToggle']) {
+  const btn = $(id), list = $(btn.getAttribute('aria-controls'));
+  btn.onclick = () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    closeMenus();
+    if (!open) {
+      btn.setAttribute('aria-expanded','true');
+      if (id === 'navToggle') list.classList.add('open');
+      else {
+        list.hidden = false;
+        list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      }
+    }
+  };
+  list.addEventListener('keydown',event => {
+    if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const items = [...list.children];
+    items[(items.indexOf(document.activeElement) + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length].focus();
+  });
+}
+document.addEventListener('click',event => {
+  if (!event.target.closest('.select, #navToggle')) closeMenus();
+});
+document.addEventListener('focusin',event => {
+  if (!event.target.closest('.select:has([aria-expanded=true]), #navToggle, nav')) closeMenus();
+});
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape') {
+    const current = document.querySelector('button[aria-controls][aria-expanded=true]:not(#help)');
+    closeMenus();
+    current?.focus();
+  }
+});
+
+function render() {
+  const r = build();
+  dropdown('coin','coins',COINS,st.coin,(key,c) => [
+    el('span',{className:'token '+key,'aria-hidden':'true'},key === 'prl' ? '' : c.n[0]),
+    c.n,el('span',{className:'fullName'},coinNames[key])
+  ],key => st.coin = key);
+  dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
+    icon('pool'),el('span',{},trigger && key === 'pfjp' ? tr('PF 日本','PF Japan') : poolName(p,key)),
+    el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
+  ],key => st.pool = key);
+  $('systems').replaceChildren(...Object.entries(OSES).filter(([key]) => !r.c.only || r.c.only.includes(key)).map(([key,label]) => {
+    const b = el('button',{'aria-pressed':String(st.os === key),id:'sys-'+key},icon(key),label);
+    b.onclick = () => { st.os = key; render(); $('sys-'+key).focus({preventScroll:true}); };
+    return b;
+  }));
+  $('addressGroup').hidden = !r.needAddr;
+  $('workerGroup').hidden = !r.needWorker;
+  $('addrLabel').textContent = tr(r.label, r.p.acct ? 'F2Pool account' : r.c.n+' payout address');
+  $('address').placeholder = r.p.acct ? tr('输入 F2Pool 账号名，不填地址','Enter your account name, not an address') :
+    {prl:tr('输入以 prl1 开头的地址','Address starting with prl1'),qtc:tr('输入以 qz 开头的地址','Address starting with qz'),prox:tr('64 位十六进制，可带 0x','64 hex digits, optional 0x prefix')}[st.coin];
+  $('address').value = st.addr[addrKey()] || '';
+  $('worker').value = st.worker;
+  $('worker').placeholder = st.os === 'windows' ? tr('默认 rig01','Defaults to rig01') : tr('默认使用主机名','Defaults to hostname');
+  $('help').hidden = addrKey() !== 'prl';
+  $('wallet').hidden = true;
+  $('help').setAttribute('aria-expanded','false');
+  $('advanced').hidden = !r.canOld;
+  $('old').checked = st.old;
+  $('oldLabel').textContent = tr('使用 CUDA 12 版本','Use the CUDA 12 binary') + ' (' + r.c.old.replaceAll('、',tr('、',', ')) + ')';
+  $('tuning').hidden = !r.canOC;
+  $('ocFields').replaceChildren(...Object.entries(OC).map(([key,[name,unit]]) => {
+    const input = el('input',{value:st[key],id:key,placeholder:unit,autocomplete:'off','aria-describedby':key+'Error'});
+    input.oninput = () => { st[key] = input.value; preview(); };
+    return el('label',{},tr(name,ocLabels[key]),input,el('span',{className:'error',id:key+'Error'}));
+  }));
+  const b = r.before;
+  $('before').replaceChildren();
+  if (b) {
+    const first = {windows:'Download and extract ',docker:'Install ',hive:'Add a '+r.c.n+' wallet in HiveOS'}[r.os];
+    $('before').append(icon('info'),el('div',{},tr(b[0],first),...(b.length > 1 ? [link(b[2],b[1])] : []),tr('。','.')));
+  }
+  $('file').textContent = r.os === 'hive' ? tr('飞行表 JSON','Flight sheet JSON') :
+    r.os === 'windows' ? r.lang : OSES[r.os] + tr(' 终端',' terminal');
+  const after = {
+    linux:'Closing the terminal stops the miner. Use screen to keep it running.',
+    windows:'Edit '+r.c.bat+', replace the first three lines, save it and double-click to run.',
+    hive:'Import the flight sheet and apply it to your rig.' + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
+  };
+  $('after').replaceChildren();
+  if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os])));
+  $('success').replaceChildren(icon('ok'), el('div',{},tr('日志出现 ','When you see '),el('code',{},'accepted=true'),
+    tr(' 表示矿池已收下份额。',' in the log, the pool has accepted a share. '),
+    ...(r.p.site ? [tr('在 ','Enter your address at '),link('https://pearlfortune.org/','pearlfortune.org'),tr(' 输入地址查算力和收益。',' to check hashrate and earnings.')] :
+      [tr('在 '+r.p.n+' 查看收益。','Check earnings on '+r.p.n+'.')])));
+  preview(r);
+}
+
+function copyLabel() {
+  clearTimeout(copyTimer);
+  $('copyBtn').replaceChildren(icon('copy'),result.os === 'hive' ? tr('复制 JSON','Copy JSON') : tr('复制命令','Copy command'));
+}
+function preview(r = build()) {
+  result = r;
+  const error = {prl:!/^prl1/i.test(r.raw) ? 'PRL addresses start with prl1.' : 'Invalid PRL checksum or length. Check the address.',
+    f2:'Use 2–40 letters, numbers, hyphens or underscores.',qtc:'Check the QTC address. It must start with qz.',prox:'Use 64 hex digits with an optional 0x prefix.'};
+  $('addrError').textContent = r.err ? tr(r.p.acct ? '账号需 2–40 位，只能用英文字母、数字、横线和下划线' : r.err,error[addrKey()]) : '';
+  $('address').setAttribute('aria-invalid',String(!!r.err));
+  $('workerError').textContent = r.wErr ? tr(r.wErr,'Use letters, numbers, dots, hyphens or underscores.') : '';
+  $('worker').setAttribute('aria-invalid',String(!!r.wErr));
+  let invalid = (r.needAddr && r.err) || (r.needWorker && r.wErr);
+  for (const k in OC) {
+    const bad = r.canOC && !validOC(st[k]);
+    $(k+'Error').textContent = bad ? tr('请输入最多 5 位整数','Enter up to 5 digits') : '';
+    $(k).setAttribute('aria-invalid',String(bad));
+    invalid ||= bad;
+  }
+  $('advancedError').textContent = r.canOC && Object.keys(OC).some(k => !validOC(st[k]))
+    ? tr('请检查超频参数','Check tuning values') : '';
+  $('copyBtn').disabled = !!invalid;
+  copyLabel();
+  const parts = [];
+  for (const part of r.code) {
+    if (typeof part !== 'string') {
+      parts.push(el('mark',{},part.v));
+      continue;
+    }
+    const tokens = part.split(/(--[\w-]+|\b(?:wget|tar|cd|docker|set)\b|"(?:\w+)"(?=:)|%WAL%|%WORKER_NAME%)/g);
+    tokens.forEach((token,i) => {
+      if (i % 2) parts.push(el('span',{className:token.startsWith('%') ? 'variable' : 'syntax'},token));
+      else parts.push(token);
+    });
+  }
+  $('output').replaceChildren(...parts);
+}
+$('address').oninput = e => { st.addr[addrKey()] = e.target.value; preview(); };
+$('worker').oninput = e => { st.worker = e.target.value; preview(); };
+$('old').onchange = e => { st.old = e.target.checked; preview(); };
+$('help').onclick = () => {
+  $('wallet').hidden = !$('wallet').hidden;
+  $('help').setAttribute('aria-expanded',String(!$('wallet').hidden));
+};
+$('copyBtn').onclick = async () => {
+  const btn = $('copyBtn'), current = result;
+  let copied = false;
+  try { await navigator.clipboard.writeText(current.text); copied = true; }
+  catch {
+    if (result !== current) return;
+    window.getSelection().selectAllChildren($('output'));
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) window.getSelection().removeAllRanges();
+  }
+  if (result !== current) return;
+  clearTimeout(copyTimer);
+  btn.replaceChildren(...(copied ? [icon('check'),tr('已复制','Copied')] : [tr('已选中，请复制','Selected — copy now')]));
+  copyTimer = setTimeout(copyLabel,2000);
+};
+function translate() {
+  document.documentElement.lang = tr('zh-CN','en');
+  document.title = tr('PF Miner · NVIDIA 显卡挖矿软件','PF Miner · NVIDIA GPU miner');
+  $('navToggle').setAttribute('aria-label',tr('导航菜单','Navigation menu'));
+  document.querySelectorAll('[data-i]').forEach(item => item.textContent = textFor(item.dataset.i));
+  features();
+  render();
+}
+$('lang').onclick = () => {
+  en = !en;
+  try { localStorage.setItem('pfLang', en ? 'en' : 'zh'); } catch {}
+  translate();
+};
+translate();
