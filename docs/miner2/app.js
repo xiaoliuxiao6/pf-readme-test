@@ -109,7 +109,7 @@ const strings = {
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
-  worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['高级设置','Advanced settings'],
+  worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['超频','Overclocking'],
   tuning:['显卡超频需要 root 权限。留空则不添加对应参数。','Overclocking requires root. Leave a field blank to omit that setting.'],
   gpu:['支持的显卡','Supported GPUs'], hardware:['NVIDIA RTX 20 至 50 系、CMP、Tesla V100 及更新的数据中心显卡。','NVIDIA RTX 20–50 series, CMP, Tesla V100 and newer data center GPUs.'],
   driver:['RTX 50 系需要 575 或更新的驱动。','RTX 50 series cards require driver 575 or later.'],
@@ -233,7 +233,7 @@ function render() {
   $('help').hidden = addrKey() !== 'prl';
   $('wallet').hidden = true;
   $('help').setAttribute('aria-expanded','false');
-  $('advanced').hidden = !r.canOld && !r.canOC;
+  $('advanced').hidden = !r.canOC;
   $('old').closest('label').hidden = !r.canOld;
   $('old').checked = st.old;
   $('oldLabel').textContent = tr('使用 CUDA 12 版本','Use the CUDA 12 binary') + ' (' + r.c.old.replaceAll('、',tr('、',', ')) + ')';
@@ -284,6 +284,13 @@ function preview(r = build()) {
     $(k).setAttribute('aria-invalid',String(bad));
     invalid ||= bad;
   }
+  const ocShort = {pl:[tr('功耗','Power'),'W'],cc:[tr('核心','Core'),'MHz'],co:[tr('核心偏移','Core offset'),'MHz'],mc:[tr('显存','Memory'),'MHz']};
+  const filled = Object.keys(OC).filter(k => st[k] && validOC(st[k]));
+  $('ocState').textContent = filled.length
+    ? filled.map(k => ocShort[k][0] + ' ' + (k === 'co' && !st[k].startsWith('-') ? '+' : '') + st[k] + ocShort[k][1]).join(' · ')
+    : tr('未设置','Not set');
+  $('ocState').classList.toggle('set', filled.length > 0);
+  if (Object.keys(OC).some(k => !validOC(st[k]))) $('ocState').textContent = '';
   $('advancedError').textContent = r.canOC && Object.keys(OC).some(k => !validOC(st[k]))
     ? tr('请检查超频参数','Check tuning values') : '';
   $('copyBtn').disabled = !!invalid;

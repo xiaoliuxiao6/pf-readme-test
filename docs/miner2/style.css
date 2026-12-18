@@ -83,14 +83,24 @@ small {color:#69768b;font-weight:400;font-size:13px}
 .notes a+a {margin-left:16px}
 summary {display:flex;list-style:none;justify-content:start}
 summary::-webkit-details-marker {display:none}
-#advanced {margin:-8px 0 -12px}
-#advanced summary {width:fit-content;color:#51617a;font-weight:500}
-#advanced summary:hover {color:var(--blue)}
-.legacy {display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+#advanced {border:1px solid #d4ddea;border-radius:10px;background:white;margin-top:2px}
+#advanced:hover,#advanced[open] {border-color:#6390ff}
+#advanced summary {width:100%;min-height:48px;padding:0 14px;gap:10px;color:var(--ink);font-weight:600;font-size:15px}
+#advanced summary:hover {color:var(--ink)}
+#advanced summary .lead {width:19px;height:19px;color:var(--blue);flex:none}
+#advanced .ocTitle small {font-weight:400;color:var(--muted);margin-left:4px;font-size:13px}
+#ocState {margin-left:auto;font-weight:400;font-size:13px;color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ocState.set {color:#184ed5;font-weight:500}
+#advanced summary .chev {margin-left:0;flex:none}
+#advanced summary svg {margin-left:0}
+#advanced #tuning {padding:0 14px 2px;border-top:1px solid #e5ebf4}
+.legacy {display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer;margin:-6px 0 -8px}
 #old {accent-color:var(--blue);width:18px;height:18px;flex:none;margin:0}
 #tuning p {font-weight:400;color:var(--muted);margin:8px 0 15px}
 #ocFields {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px}
-#advancedError {margin:0}
+#advancedError {margin:0 0 0 auto;font-weight:400;font-size:13px;white-space:nowrap}
+#ocState:empty {display:none}
+#advanced[open] summary .lead {transform:none}
 #advanced[open] #advancedError {display:none}
 .result {min-width:0}
 .console {background:#10192b;color:#eff4ff;overflow:hidden;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff09}
