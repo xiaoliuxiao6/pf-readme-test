@@ -29,7 +29,7 @@ header {background:#fff;border-bottom:1px solid #e6ebf4;position:relative;z-inde
 #lang {margin-left:24px}
 #lang:before {content:"";height:20px;border-left:1px solid var(--line);margin-right:14px}
 main {isolation:isolate}
-.hero {display:flex;position:relative;align-items:center;gap:48px;min-height:clamp(324px,25.5vw,374px);padding:40px 0}
+.hero {display:flex;position:relative;align-items:center;padding:72px 0 56px}
 .intro {z-index:1}
 h1 {display:flex;align-items:center;gap:20px;font-size:clamp(62px,5.55vw,82px);font-weight:750;line-height:1.09;letter-spacing:-.059em}
 h1 span {font-size:14px;color:#225bf2;background:#e6efff;border:1px solid #c9ddff;border-radius:100px;letter-spacing:.01em;font-weight:600;padding:6px 11px;margin-top:7px}
@@ -151,7 +151,6 @@ footer .logo svg {width:31px}
   #systems svg {width:16px}
   #poolBtn .fee {padding-inline:4px}
   #poolBtn>svg:first-child {display:none}
-  .hero {min-height:302px}
   .intro p {font-size:16px}
     .supportGrid {gap:4%}
 }
@@ -176,7 +175,7 @@ footer .logo svg {width:31px}
   #lang {gap:6px;margin:0}
   #lang:before {display:none}
   .external {margin-right:9px}
-  .hero {min-height:0;flex-direction:column;align-items:center;gap:28px;padding:36px 0 0;text-align:center}
+  .hero {flex-direction:column;align-items:center;padding:40px 0 28px;text-align:center}
   h1 {font-size:54px;justify-content:center}
   h1 span {padding:5px 8px}
   .intro p {font-size:15px;max-width:none;margin:12px 0 20px}
@@ -243,25 +242,3 @@ footer .logo svg {width:31px}
   * {transition:none!important}
 }
 
-/* 首屏右侧:真实运行画面(6 张 RTX 5060 Ti 的运行日志) */
-.run {margin:0 0 0 auto;width:min(52%,600px);flex:none;background:#0e1627;color:#c9d4e6;border-radius:14px;padding:0 0 16px;box-shadow:0 18px 40px #0e16272e;font:13px/1.7 var(--mono);overflow:hidden;text-align:left}
-.runTop {display:flex;gap:7px;padding:12px 16px;background:#16203a}
-.runTop span {width:10px;height:10px;border-radius:50%;background:#33415f}
-.runHead {padding:12px 18px 4px;min-height:0;max-height:none;font:inherit;color:#8fa3c4;white-space:pre}
-.run table {width:calc(100% - 36px);margin:6px 18px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.run td,.run th {font-size:inherit;border-bottom:0;font-weight:400}
-.run th {color:#7f93b5;font-weight:400;text-align:left;padding:2px 8px 4px 0;border-bottom:1px solid #22304d}
-.run td {padding:1px 8px 1px 0;white-space:nowrap;color:inherit}
-.run td:nth-child(3) {color:#e9eef7}
-.run tfoot td {border-top:1px solid #22304d;padding-top:4px;color:#e9eef7}
-.runLog {margin:10px 18px 0;color:#8fa3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.runLog b {color:#4ade80;font-weight:400}
-.run figcaption {margin:10px 18px 0;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#6f82a3}
-@media(max-width:890px) {
-  .run {width:min(54%,520px);font-size:12px}
-  .run .eff {display:none}
-}
-@media(max-width:700px) {
-  .run {width:100%;margin:0 0 24px;font-size:12px}
-  .runLog {white-space:normal;overflow-wrap:anywhere}
-}
