@@ -305,3 +305,4 @@ footer .logo svg {width:34px;height:21px}
 @media(max-width:700px) {
   #servers .host {font-size:13px}
 }
+@media(max-width:700px) {.faq details p {padding-right:0}}
