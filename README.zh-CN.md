@@ -66,4 +66,4 @@
 
 ## 进阶使用
 
-[显卡超频](./docs/overclock.zh-CN.md) · [省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装与排错](./docs/start.zh-CN.md)
+[省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装与排错](./docs/start.zh-CN.md)
