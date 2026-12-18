@@ -3,8 +3,7 @@ const V = '2.4.7', REL = `https://github.com/pearlfortune/pearl-miner/releases/d
 const TGZ = `pearlfortune-v${V}.tar.gz`, ZIP = `miner-windows-v${V}.zip`;
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, url: ['global.pearlfortune.org:443'], site: 1 },
-    pfjp: { n: 'PF 矿池（日本）', fee: 0, url: ['jp.pearlfortune.org:443'], site: 1 },
+    pf: { n: 'PF 矿池', fee: 0, url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
     kx: { n: 'Kryptex', fee: 1, url: ['stratum+ssl://prl.kryptex.network:8048'] },
     py: { n: 'Peryn', fee: 1, url: ['stratum+ssl://pool.peryn.ai:3443'] },
     f2: { n: 'F2Pool', fee: 1, url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 } } },
@@ -15,15 +14,18 @@ const COINS = {
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
 const OC = { pl: ['功耗上限', 'W', 'plimit'], cc: ['核心频率', 'MHz', 'cclock'], co: ['核心偏移', 'MHz', 'coffset'], mc: ['显存频率', 'MHz', 'mclock'] };
 
-let st = { coin: 'prl', os: 'linux', pool: 'pf', addr: {}, worker: '', old: false, pl: '', cc: '', co: '', mc: '' };
+let st = { coin: 'prl', os: 'linux', pool: 'pf', addr: {}, srv: {}, worker: '', old: false, pl: '', cc: '', co: '', mc: '' };
 try {
   const saved = JSON.parse(localStorage.getItem('pfcmd') || '{}');
   if (Object.hasOwn(COINS, saved.coin) && Object.hasOwn(OSES, saved.os)) {
     for (const key of Object.keys(st)) {
-      if (key !== 'addr' && typeof saved[key] === typeof st[key]) st[key] = saved[key];
+      if (key !== 'addr' && key !== 'srv' && typeof saved[key] === typeof st[key]) st[key] = saved[key];
     }
     for (const key of [...Object.keys(COINS), 'f2']) {
       if (typeof saved.addr?.[key] === 'string') st.addr[key] = saved.addr[key];
+    }
+    for (const [key, list] of Object.entries(saved.srv || {})) {
+      if (Array.isArray(list) && list.every(Number.isInteger)) st.srv[key] = list;
     }
     if (!Object.hasOwn(COINS[st.coin].pools, st.pool)) st.pool = '';
   }
@@ -48,6 +50,12 @@ function addrError(coin, acct, a) {
   return /^(0x)?[0-9a-fA-F]{64}$/.test(a) ? '' : 'PROX 地址是 64 位十六进制，可以带 0x';
 }
 const addrKey = () => st.coin === 'prl' && st.pool === 'f2' ? 'f2' : st.coin;
+// 勾选的矿池地址,按列表顺序:第一个是主地址,其余是备用;默认全选,至少留一个
+const srvKey = () => st.coin + '.' + st.pool;
+function picked(p) {
+  const list = (st.srv[srvKey()] || []).filter(i => i >= 0 && i < p.url.length).sort((a, b) => a - b);
+  return list.length ? list : p.url.map((u, i) => i);
+}
 
 // 结果里的 code 是一串片段:字符串原样输出,{k,v} 是用户填的部分
 function build() {
@@ -60,7 +68,9 @@ function build() {
   const worker = { k: 'worker', v: st.worker && !wErr ? st.worker : os === 'windows' ? 'rig01' : '"$(hostname)"' };
   const NL = ' \\\n  ', r = { c, p, os, raw, err, wErr, ph, label: p.acct ? 'F2Pool 账号' : `${c.n} 收款地址`, needAddr: os !== 'hive' || !!p.acct,
     needWorker: os !== 'hive', canOld: os === 'linux', canOC: os === 'linux' && !c.noOC, before: null, after: '', lang: '终端' };
-  const args = [...(c.alg ? [NL, `--algorithm ${c.alg}`] : []), ...p.url.flatMap(u => [NL, `--proxy ${u}`]), NL, '--address ', addr, NL, '--worker ', worker];
+  const urls = picked(p).map(i => p.url[i]);
+  r.urls = urls;
+  const args = [...(c.alg ? [NL, `--algorithm ${c.alg}`] : []), ...urls.flatMap(u => [NL, `--proxy ${u}`]), NL, '--address ', addr, NL, '--worker ', worker];
   if (os === 'linux') {
     if (r.canOC) for (const k in OC) if (/^-?\d{1,5}$/.test(st[k])) args.push(NL, `--gpu-${OC[k][2]} `, { k, v: st[k] });
     r.code = [`wget ${REL}${TGZ}\ntar xzf ${TGZ} && cd pearlfortune\n`, st.old ? './miner-cuda12' : '"$(./pick-miner.sh)"', ...args];
@@ -69,16 +79,16 @@ function build() {
     r.before = ['先装 ', 'NVIDIA Container Toolkit', 'https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html'];
     r.code = ['docker run -d', NL, `--name pearl-miner${st.coin === 'prl' ? '' : '-' + st.coin}`, NL, '--restart unless-stopped', NL, '--gpus all', NL, `pearlfortune/pearl-miner:v${V}`, ...args];
   } else if (os === 'windows') {
-    r.before = ['先下载并解压 ', ZIP, REL + ZIP]; r.lang = c.bat;
-    r.code = ['set "WALLET=', addr, '"\nset "WORKER=', worker, `"\nset "PROXY=${p.url[0]}"`];
-    r.after = `右键编辑 ${c.bat}，换掉开头这三行，保存后双击它。`;
+    r.before = ['先下载并解压 ', ZIP, REL + ZIP]; r.lang = '命令提示符';
+    r.code = ['miner.exe', ...(c.alg ? [` --algorithm ${c.alg}`] : []), ...urls.map(u => ` --proxy ${u}`), ' --address ', addr, ' --worker ', worker];
+    r.after = '在解压目录打开命令提示符，运行这一行。';
   } else {
     r.before = [`先在 HiveOS 添加 ${c.n} 钱包`]; r.lang = '飞行表';
     const t = p.acct ? '@@.%WORKER_NAME%' : p.site ? '%WAL%' : '%WAL%.%WORKER_NAME%';
     const j = JSON.stringify({ name: `${p.site ? 'PF' : p.n}_${c.n}`, isFavorite: false, items: [{ coin: c.n, pool_ssl: false, dpool_ssl: false, miner: 'custom', miner_alt: 'pearlfortune',
-      miner_config: { url: p.url[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: c.alg ? `--algorithm ${c.alg}` : '' }, pool_geo: [] }] }, null, 2).split('@@');
+      miner_config: { url: urls[0], miner: 'pearlfortune', template: t, install_url: REL + TGZ, user_config: c.alg ? `--algorithm ${c.alg}` : '' }, pool_geo: [] }] }, null, 2).split('@@');
     r.code = j.length > 1 ? [j[0], addr, j[1]] : j;
-    r.after = '导入飞行表，应用到矿机。' + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
+    r.after = '导入飞行表，应用到矿机。' + (urls.length > 1 ? '飞行表只填第一个地址。' : '') + (st.coin === 'prl' ? 'Tesla V100 要用低于 580 的驱动。' : '');
   }
   r.text = r.code.map(x => x.v ?? x).join('');
   r.ready = !r.needAddr || (!!raw && !err);
@@ -96,7 +106,7 @@ const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
   switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
-  coin:['币种','Coin'], pool:['矿池','Pool'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
+  coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
   web:['官方网页钱包 ↗','Web wallet ↗'], desktop:['官方电脑钱包 ↗','Desktop wallet ↗'], exchange:['也可以使用交易所的 PRL 充值地址。','You can also use a PRL deposit address from an exchange.'],
   worker:['矿机名','Worker name'], optional:['（可选）','(optional)'], advanced:['高级设置','Advanced settings'],
   tuning:['显卡超频需要 root 权限。留空则不添加对应参数。','Overclocking requires root. Leave a field blank to omit that setting.'],
@@ -116,7 +126,7 @@ const icon = name => {
 const link = (href, label) => el('a',{href,target:'_blank',rel:'noopener'},label);
 const textFor = key => tr(...strings[key]);
 const coinNames = { prl:'Pearl', qtc:'Quantus', prox:'Proxima' };
-const poolName = (p, key) => p.site ? textFor('pf') + (key === 'pfjp' ? tr('（日本）',' Japan') : '') : p.n;
+const poolName = p => p.site ? textFor('pf') : p.n;
 const ocLabels = {pl:'Power limit', cc:'Core clock', co:'Core offset', mc:'Memory clock'};
 const validOC = value => !value || /^-?\d{1,5}$/.test(value);
 let result, copyTimer;
@@ -188,9 +198,24 @@ function render() {
     c.n,el('span',{className:'fullName'},coinNames[key])
   ],key => st.coin = key);
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
-    icon('pool'),el('span',{},trigger && key === 'pfjp' ? tr('PF 日本','PF Japan') : poolName(p,key)),
+    icon('pool'),el('span',{},poolName(p)),
     el('span',{className:'fee' + (p.fee ? ' paid' : '')},tr('抽水 ','Fee ') + p.fee + '%')
   ],key => st.pool = key);
+  const on = picked(r.p);
+  $('serversHint').hidden = r.p.url.length < 2;
+  $('servers').replaceChildren(...r.p.url.map((u, i) => {
+    const sel = on.includes(i);
+    const b = el('button',{'aria-pressed':String(sel),id:'srv-'+i},
+      el('span',{className:'box','aria-hidden':'true'},icon('check')),
+      el('span',{className:'host'},u),
+      ...(r.p.area ? [el('span',{className:'area'},tr(...r.p.area[i]))] : []));
+    b.onclick = () => {
+      const next = sel ? on.filter(x => x !== i) : [...on, i];
+      if (!next.length) return;
+      st.srv[srvKey()] = next; render(); $('srv-'+i).focus({preventScroll:true});
+    };
+    return b;
+  }));
   $('systems').replaceChildren(...Object.entries(OSES).filter(([key]) => !r.c.only || r.c.only.includes(key)).map(([key,label]) => {
     const b = el('button',{'aria-pressed':String(st.os === key),id:'sys-'+key},icon(key),label);
     b.onclick = () => { st.os = key; render(); $('sys-'+key).focus({preventScroll:true}); };
@@ -223,11 +248,11 @@ function render() {
     $('before').append(icon('info'),el('div',{},tr(b[0],first),...(b.length > 1 ? [link(b[2],b[1])] : []),tr('。','.')));
   }
   $('file').textContent = r.os === 'hive' ? tr('飞行表 JSON','Flight sheet JSON') :
-    r.os === 'windows' ? r.lang : OSES[r.os] + tr(' 终端',' terminal');
+    r.os === 'windows' ? tr(r.lang,'Command Prompt') : OSES[r.os] + tr(' 终端',' terminal');
   const after = {
     linux:'Closing the terminal stops the miner. Use screen to keep it running.',
-    windows:'Edit '+r.c.bat+', replace the first three lines, save it and double-click to run.',
-    hive:'Import the flight sheet and apply it to your rig.' + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
+    windows:'Open Command Prompt in the extracted folder and run this line.',
+    hive:'Import the flight sheet and apply it to your rig.' + (r.urls.length > 1 ? ' The flight sheet uses the first address only.' : '') + (st.coin === 'prl' ? ' Tesla V100 requires a driver below 580.' : '')
   };
   $('after').replaceChildren();
   if (r.after) $('after').append(icon('info'), el('div',{},tr(r.after,after[r.os])));
@@ -267,7 +292,7 @@ function preview(r = build()) {
       parts.push(el('mark',{},part.v));
       continue;
     }
-    const tokens = part.split(/(--[\w-]+|\b(?:wget|tar|cd|docker|set)\b|"(?:\w+)"(?=:)|%WAL%|%WORKER_NAME%)/g);
+    const tokens = part.split(/(--[\w-]+|\b(?:wget|tar|cd|docker|miner\.exe)\b|"(?:\w+)"(?=:)|%WAL%|%WORKER_NAME%)/g);
     tokens.forEach((token,i) => {
       if (i % 2) parts.push(el('span',{className:token.startsWith('%') ? 'variable' : 'syntax'},token));
       else parts.push(token);

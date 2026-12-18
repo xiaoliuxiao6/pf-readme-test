@@ -242,3 +242,19 @@ footer .logo svg {width:31px}
   * {transition:none!important}
 }
 
+
+/* 矿池地址:可多选,第一个是主地址 */
+#servers {display:grid;gap:8px;margin-top:8px}
+#servers button {display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:1px solid #d4ddea;border-radius:10px;background:white;font-weight:500;color:#49566c;text-align:left}
+#servers button:hover {border-color:#6390ff}
+#servers button[aria-pressed=true] {border-color:var(--blue);background:#eff5ff;color:var(--ink)}
+#servers .box {display:inline-grid;place-items:center;width:18px;height:18px;flex:none;border:1.5px solid #a9b6ca;border-radius:5px;background:white}
+#servers .box svg {width:13px;height:13px;stroke:white;stroke-width:3;fill:none;visibility:hidden}
+#servers button[aria-pressed=true] .box {background:var(--blue);border-color:var(--blue)}
+#servers button[aria-pressed=true] .box svg {visibility:visible}
+#servers .host {font:14px/1.4 var(--mono);overflow-wrap:anywhere;min-width:0}
+#servers .area {margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.srvHint {margin:8px 0 0;font-size:13px;font-weight:400;color:var(--muted);line-height:1.6}
+@media(max-width:700px) {
+  #servers .host {font-size:13px}
+}
