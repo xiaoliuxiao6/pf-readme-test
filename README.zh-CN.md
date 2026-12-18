@@ -177,4 +177,3 @@ v2.4.7 的参数，你的版本以 `--help` 为准。`TIME` 可以写 `30`、`50
 - [命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)：选好币种和矿池，生成命令
 - [各显卡算力](./docs/hashrate.zh-CN.md)
 - [用其他软件连 PF 矿池](./docs/other-miners.zh-CN.md)
-- [没装过，电脑上却有它](./docs/not-installed.zh-CN.md)
