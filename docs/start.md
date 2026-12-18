@@ -8,7 +8,7 @@
 
 **You need** an NVIDIA RTX 20 to 50, CMP or Tesla V100 card, or a newer data center card. RTX 50 needs driver 575 or newer.
 
-Replace `YOUR_PRL_ADDRESS` with your PRL address, which starts with `prl1`. You can create one in the [official Pearl wallet](https://github.com/pearl-research-labs/pearl#install-the-desktop-wallet).
+Replace `YOUR_PRL_ADDRESS` with your PRL address, which starts with `prl1`. Create one in the official [web wallet](https://compute.pearlresearch.ai/) or [desktop wallet](https://github.com/pearl-research-labs/pearl/releases?q=pearl-wallet&expanded=true), or use a PRL deposit address from an exchange.
 
 **Click your system:**
 
