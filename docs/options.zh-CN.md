@@ -68,36 +68,3 @@
 | `--no-telemetry` | 关闭使用统计。仍会发送匿名心跳，内容是版本、运行时间和抽水计数 |
 | `--version` | 显示版本 |
 | `--help` | 显示帮助 |
-
-## 配置文件
-
-也可以把设置写进文件，例如 `config.toml`：
-
-```toml
-schema_version = 2
-
-[identity]
-worker = "rig01"
-
-[mining]
-address = "YOUR_PRL_ADDRESS"
-proxies = ["global.pearlfortune.org:443", "jp.pearlfortune.org:443"]
-gpu_devices = "all"
-
-[overclock]
-core_clock_mhz = [2900]
-power_limit_w = [250]
-```
-
-先检查格式，再用它启动。检查不会发现填错的地址，请自己核对：
-
-```sh
-"$(./pick-miner.sh)" --config config.toml --check-config
-"$(./pick-miner.sh)" --config config.toml
-```
-
-用 `--config` 时，不能再写 `--proxy`、`--address`、`--worker`、`--gpu-devices`、`--tui` 和连接超时这些参数，要写进文件。想看全部设置项的名字，在平时的启动命令后面加 `--print-effective-config=toml`。
-
-## 自动重启（Linux）
-
-安装包里的 `start.sh` 会在软件退出 5 秒后自动重启。先填好文件开头的 `WALLET_ADDRESS`，再运行 `./start.sh`。Windows 的 `start-miner.bat` 也会自动重启。
