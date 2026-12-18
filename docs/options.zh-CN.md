@@ -46,7 +46,7 @@
 | 参数 | 作用 |
 | --- | --- |
 | `--gpu-devices pci:… / uuid:…` | 按总线号或 UUID 固定到某张卡，例如 `pci:0000:81:00.0`，不怕编号变动 |
-| `--gpu-hang-isolate on\|off` | 默认 `on`：卡死的显卡隔离到下次重启，其他卡继续挖 |
+| `--gpu-hang-isolate on\|off` | 默认 `on`：卡死的显卡隔离到矿工重启，其他卡继续挖 |
 | `--gpu-reset-oc` | 应用你的设置前，先恢复显卡默认值 |
 | `--gpu-disable-oc` | 忽略所有超频参数 |
 | `--print-gpu-instances` | 列出会用来挖矿的显卡 |

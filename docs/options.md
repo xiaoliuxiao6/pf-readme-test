@@ -14,7 +14,7 @@ These are the options of v2.4.7. Run the miner with `--help` to see the list for
 | `--worker NAME` | Worker name. The default is the host name |
 | `--gpu-devices LIST` | GPUs to use. The default is `all` |
 | `--print-gpu-instances` | List the GPUs selected for mining |
-| `--gpu-hang-isolate on\|off` | `on` (default): a locked-up GPU is set aside until the next reboot and the others keep mining |
+| `--gpu-hang-isolate on\|off` | `on` (default): a locked-up GPU is set aside until the miner restarts and the others keep mining |
 
 `--gpu-devices` takes `nvidia-smi` numbers such as `0,2`. To name a card no matter how the numbers change, use `pci:0000:81:00.0` or `uuid:GPU-…`.
 
