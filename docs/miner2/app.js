@@ -103,12 +103,13 @@ function build() {
 const $ = i => document.getElementById(i);
 const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const x in a) x in e ? e[x] = a[x] : e.setAttribute(x, a[x]); e.append(...k); return e; };
 
-let en = false;
-try { en = localStorage.getItem('pfLang') === 'en'; } catch {}
+// 中英文是两个网址(/ 和 /zh/),语言跟随页面;资源路径相对样式表所在目录
+const en = document.documentElement.lang === 'en';
+const ROOT = document.querySelector('link[rel=stylesheet]').getAttribute('href').replace(/style\.css.*$/, '');
 const tr = (zh, english) => en ? english : zh;
 const strings = {
   navStart:['命令生成器','Command builder'], features:['功能特性','Features'], support:['支持与费率','Compatibility & fees'],
-  switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 PRL、QTC 和 PROX。','NVIDIA GPU miner for PRL, QTC and PROX.'],
+  switch:['English','中文'], subtitle:['NVIDIA 显卡挖矿软件，支持 Pearl（PRL）、Quantus（QTC）和 Proxima（PROX）。','NVIDIA GPU miner for Pearl (PRL), Quantus (QTC) and Proxima (PROX).'],
   factFee:['PF 矿池抽水 0%','0% fee on PF Pool'], hiveOc:['与 HiveOS 自带超频二选一','Use this or HiveOS OC, not both'], step1:['选择矿池','Choose a pool'], step2:['选择系统','Choose your system'], step3:['填写收款地址','Enter your address'], step4:['复制命令运行','Copy and run'], factGpu:['RTX 20–50 系','RTX 20–50 series'],
   download:['下载 PF Miner','Download PF Miner'], docs:['使用文档','Docs'], builder:['开始挖矿','Start mining'],
   coin:['币种','Coin'], pool:['矿池','Pool'], servers:['矿池地址','Pool addresses'], serversHint:['可多选。第一个是主地址，其余是备用，主地址断开 60 秒后切换。','Pick one or more. The first is the main address; the miner switches to the next after 60 seconds offline.'], os:['操作系统','Operating system'], help:['没有地址？','Need an address?'],
@@ -199,7 +200,7 @@ document.addEventListener('keydown',event => {
 function render() {
   const r = build();
   dropdown('coin','coins',COINS,st.coin,(key,c) => [
-    key === 'prox' ? el('span',{className:'token','aria-hidden':'true'},'P') : el('img',{className:'token',src:'assets/coin-'+key+'.svg',alt:''}),
+    key === 'prox' ? el('span',{className:'token','aria-hidden':'true'},'P') : el('img',{className:'token',src:ROOT+'assets/coin-'+key+'.svg',alt:''}),
     c.n,el('span',{className:'fullName'},coinNames[key])
   ],key => { st.coin = key; st.pool = Object.keys(COINS[key].pools)[0]; });
   dropdown('poolBtn','pools',r.c.pools,st.pool,(key,p,trigger) => [
@@ -337,8 +338,6 @@ $('copyBtn').onclick = async () => {
   copyTimer = setTimeout(copyLabel,2000);
 };
 function translate() {
-  document.documentElement.lang = tr('zh-CN','en');
-  document.title = tr('PF Miner · NVIDIA 显卡挖矿软件','PF Miner · NVIDIA GPU miner');
   document.querySelectorAll('[data-i]').forEach(item => item.textContent = textFor(item.dataset.i));
   features();
   render();
@@ -353,9 +352,4 @@ fetch('https://api.github.com/repos/pearlfortune/pearl-miner/releases/latest')
     render();
   })
   .catch(() => {});
-$('lang').onclick = () => {
-  en = !en;
-  try { localStorage.setItem('pfLang', en ? 'en' : 'zh'); } catch {}
-  translate();
-};
 translate();
