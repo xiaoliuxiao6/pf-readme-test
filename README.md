@@ -2,19 +2,19 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-A miner for NVIDIA GPUs on Linux, Windows, HiveOS and Docker.
+Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and Docker.
 
 **[Download latest](https://github.com/pearlfortune/pearl-miner/releases/latest)** · [Command builder (中文)](https://xiaoliuxiao6.github.io/pf-readme-test/) · [GPU hashrates](./docs/hashrate.md) · [Discord](https://discord.gg/s6Hpcer4rK)
 
 ## Supported algorithms
 
-| Coin | Algorithm | Miner fee | PF Pool | Setup |
-| --- | --- | ---: | ---: | --- |
-| Pearl (PRL) | `pearlhash` | 1% | **0%** | [Start mining →](./docs/pearlhash.md) |
-| Quantus (QTC) | `quantus` | 2% | **0%** | [Start mining →](./docs/quantus.md) |
-| Proxima (PROX) | `proxima` | 1% | — | [Start mining →](./docs/proxima.md) |
+| Coin | Algorithm | Fee | Guide |
+| --- | --- | ---: | --- |
+| **PRL** | `pearlhash` | 1% | [Start →](./docs/pearlhash.md) |
+| **QTC** | `quantus` | 2% | [Start →](./docs/quantus.md) |
+| **PROX** | `proxima` | 1% | [Start →](./docs/proxima.md) |
 
-Mining PRL or QTC on [PF Pool](./docs/pool.md) has a **0% miner fee**. Pool fees are separate.
+On [PF Pool](./docs/pool.md), the **miner fee is 0%** for PRL and QTC. Pool fees are separate.
 
 ## Features
 
