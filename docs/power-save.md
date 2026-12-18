@@ -1,12 +1,14 @@
-# Power saving (Linux, v2.4.7 or newer)
+# PRL power saving
 
-[English](./power-save.md) | [简体中文](./power-save.zh-CN.md) | [Home](../README.md)
+[English](./power-save.md) | [简体中文](./power-save.zh-CN.md)　·　[Home](../README.md)
+
+**PRL only, v2.4.7 or later.** Requires Linux x86_64, root access and NVIDIA driver 595, 610, 615 or 620. Other drivers log a warning and skip the settings.
 
 Five hidden driver settings can lower the power a card draws while mining, mostly on RTX 50 cards. The miner writes them once at startup and restores the original values when it exits. It never picks a value by itself unless you ask for a power-save level.
 
-Requirements: Linux x86_64, NVIDIA driver 595, 610, 615 or 620. On other drivers the miner logs a warning and writes nothing.
+A power level can cause a GPU to hang. Start at level 1.
 
-## Easiest: power-save levels
+## Power levels
 
 ```sh
 "$(./pick-miner.sh)" \
@@ -14,6 +16,12 @@ Requirements: Linux x86_64, NVIDIA driver 595, 610, 615 or 620. On other drivers
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)" \
   --power-save 1
+```
+
+To set levels per GPU, use `*` to skip a card. This example skips the first GPU and sets levels 1 and 2 on the next two.
+
+```sh
+--power-save '*,1,2'
 ```
 
 | Level | What it does |

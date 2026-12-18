@@ -6,7 +6,7 @@
 
 ## Linux、Windows 和 Docker
 
-在[启动命令](./start.zh-CN.md)里，把 `--proxy` 换成下面的地址。Windows 改 `start-miner.bat` 里的 `PROXY`。
+在[PRL 启动命令](./pearlhash.zh-CN.md)里，把 `--proxy` 换成下面的地址。Windows 改 `start-miner.bat` 里的 `PROXY`。
 
 | 矿池 | `--proxy` |
 | --- | --- |

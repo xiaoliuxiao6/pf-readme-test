@@ -1,26 +1,17 @@
-# QTC（quantus）启动命令
+# Quantus (QTC)
 
-[返回首页](../README.zh-CN.md)
+[English](./quantus.md) | [简体中文](./quantus.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
-把 `YOUR_QTC_ADDRESS` 换成你的 QTC 地址。Windows 把 `rig01` 换成这台电脑的名字。
+`quantus`　·　v2.4.7　·　[命令生成器](https://xiaoliuxiao6.github.io/pf-readme-test/)
 
-点开你的矿池：
+## PF Pool
 
-<details name="pool">
-<summary><b>PF 矿池 · 软件抽水 0%</b></summary>
+软件抽水 **0%**　·　[矿池官网](https://pearlfortune.org/)　·　[手续费与结算](./pool.zh-CN.md#矿池手续费qtc)
 
-官网：[pearlfortune.org](https://pearlfortune.org/)
+将 `YOUR_QTC_ADDRESS` 换成你的 QTC 收款地址。请勿使用 PRL 地址。
 
-**PF 矿池**：`quantus.pearlfortune.org:7000`。
-
-| 结算方式 | 矿池手续费 |
-| --- | --- |
-| FPPS（默认） | 5% |
-| PPLNS | 2% |
-
-每小时支付一次，满 0.1 QTC 支付，最新费率以[矿池网站](https://pearlfortune.org/)为准，切换结算方式请到 [Discord](https://discord.gg/s6Hpcer4rK) 找管理员。QTC 和 PRL 是两个矿池，地址不通用。
-
-**Linux**
+<details>
+<summary><b>Linux</b></summary>
 
 ```sh
 wget https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/pearlfortune-v2.4.7.tar.gz
@@ -33,7 +24,23 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
   --worker "$(hostname)"
 ```
 
-**HiveOS**：导入飞行表
+</details>
+
+<details>
+<summary><b>Windows</b></summary>
+
+解压 [Windows 安装包](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压目录打开命令提示符。把 `rig01` 换成矿机名。
+
+```bat
+miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01
+```
+
+</details>
+
+<details>
+<summary><b>HiveOS</b></summary>
+
+导入飞行表，选择 QTC 钱包并应用到矿机。保留 `%WAL%` 占位符。
 
 ```json
 {
@@ -59,13 +66,12 @@ tar xzf pearlfortune-v2.4.7.tar.gz && cd pearlfortune
 }
 ```
 
-**Windows**：解压 [miner-windows-v2.4.7.zip](https://github.com/pearlfortune/pearl-miner/releases/download/v2.4.7/miner-windows-v2.4.7.zip)，在解压出的文件夹里打开命令行
+</details>
 
-```bat
-miner.exe --algorithm quantus --proxy quantus.pearlfortune.org:7000 --address YOUR_QTC_ADDRESS --worker rig01
-```
+<details>
+<summary><b>Docker</b></summary>
 
-**Docker**：先装好 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+先安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
 
 ```sh
 docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortune/pearl-miner:v2.4.7 \
@@ -76,3 +82,5 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all pearlfortun
 ```
 
 </details>
+
+日志中出现 `accepted=true` 表示矿池已接收份额。 [安装与排错](./start.zh-CN.md)

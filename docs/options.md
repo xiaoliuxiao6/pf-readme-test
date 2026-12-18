@@ -9,10 +9,11 @@ These are the options of v2.4.7. Run the miner with `--help` to see the list for
 | Option | What it does |
 | --- | --- |
 | `-a`, `--algorithm NAME` | `pearlhash`, `quantus` or `proxima`. If you leave it out, a QTC address selects `quantus`; everything else is `pearlhash` |
-| `--proxy POOL` | Pool address. Repeat it to add backup pools |
+| `--proxy POOL` | Pool address. Repeat it or separate addresses with commas to add backup pools |
 | `--address ADDRESS` | Payout address or pool account. `ADDRESS.WORKER` also sets the worker name |
 | `--worker NAME` | Worker name. The default is the host name |
 | `--gpu-devices LIST` | GPUs to use. The default is `all` |
+| `--print-gpu-instances` | List the GPUs selected for mining |
 | `--gpu-hang-isolate on\|off` | `on` (default): a locked-up GPU is set aside until the next reboot and the others keep mining |
 
 `--gpu-devices` takes `nvidia-smi` numbers such as `0,2`. To name a card no matter how the numbers change, use `pci:0000:81:00.0` or `uuid:GPU-…`.
@@ -41,21 +42,7 @@ How to write a pool address:
 
 ## Overclocking (Linux, root)
 
-| Option | What it does |
-| --- | --- |
-| `--gpu-cclock MHz` | Lock the core clock |
-| `--gpu-mclock MHz` | Lock the memory clock |
-| `--gpu-coffset MHz` | Core clock offset. Negative values are allowed |
-| `--gpu-moffset MHz` | Memory clock offset. Negative values are allowed |
-| `--gpu-plimit W` | Power limit |
-| `--gpu-fan %` | Fixed fan speed, 0 to 100. `0` stops the fans |
-| `--gpu-reset-oc` | Reset the GPU to its defaults before your settings are applied |
-| `--gpu-disable-oc` | Ignore all overclocking options |
-| `--power-save 1-3` | Lower the power draw. See [Power saving](./power-save.md) |
-
-One value applies to every GPU. For separate values, list them in the order of the GPUs you use. `*` leaves a GPU unchanged: `--gpu-cclock '*,2540,1800'`.
-
-These options do not work with Proxima or on Windows.
+[Clock, fan and power options](./overclock.md) · [PRL power saving](./power-save.md)
 
 ## Display and other
 
@@ -66,12 +53,13 @@ These options do not work with Proxima or on Windows.
 | `--tui-log-file PATH` | Write the log to this file while the dashboard is open. Use a full path |
 | `--tui-charset auto\|unicode\|ascii` | Use `ascii` if the borders look garbled |
 | `--no-telemetry` | Turn off the usage report. An anonymous heartbeat with version, uptime and fee counters remains |
+| `--print-effective-config` | Print the effective settings with secrets masked |
 | `--version` | Show the version |
 | `--help` | Show the help text |
 
 ## Config file
 
-You can keep your settings in a file, for example `config.toml`:
+You can save your settings in `config.toml`. This example includes overclocking, which requires Linux and root access.
 
 ```toml
 schema_version = 2

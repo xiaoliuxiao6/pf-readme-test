@@ -1,12 +1,14 @@
-# 省电设置（Linux，v2.4.7 起）
+# PRL 省电模式
 
-[English](./power-save.md) | [简体中文](./power-save.zh-CN.md) | [返回首页](../README.zh-CN.md)
+[English](./power-save.md) | [简体中文](./power-save.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
+
+**仅限 PRL，需 v2.4.7 或更新版本。** 需要 Linux x86_64、root 权限和 NVIDIA 驱动 595、610、615 或 620。其他驱动只记录警告，不会写入设置。
 
 显卡有 5 项隐藏的驱动设置，调低后能降低挖矿时的功耗，主要对 RTX 50 系有效。软件在启动时写一次，退出时恢复原值。除非你要求使用省电档位，软件不会自己选值。
 
-前提：Linux x86_64，NVIDIA 驱动 595、610、615 或 620。其他驱动只打一条警告，不写入。
+调节档位可能导致显卡卡死，建议从 1 档开始。
 
-## 最简单：省电档位
+## 省电档位
 
 ```sh
 "$(./pick-miner.sh)" \
@@ -14,6 +16,12 @@
   --address YOUR_PRL_ADDRESS \
   --worker "$(hostname)" \
   --power-save 1
+```
+
+也可按卡设置，`*` 表示跳过。下面跳过第一张卡，第二、三张卡分别使用 1 档和 2 档。
+
+```sh
+--power-save '*,1,2'
 ```
 
 | 档位 | 作用 |
