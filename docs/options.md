@@ -42,7 +42,7 @@ How to write a pool address:
 
 ## Overclocking (Linux, root)
 
-[Clock, fan and power options](./overclock.md) · [PRL power saving](./power-save.md)
+[Overclocking](../README.md#overclocking) · [PRL power saving](./power-save.md)
 
 ## Display and other
 

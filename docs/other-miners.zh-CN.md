@@ -12,7 +12,7 @@
 - 使用日本地址时，把命令或飞行表里的 `global.pearlfortune.org` 全部换成 `jp.pearlfortune.org`，端口仍是 `443`。
 - 示例按标出的版本测试过，新版本的参数可能不同。
 - Windows 请先到该软件的发布页下载 Windows 包。
-- 挖 QTC 见 [QTC 教程](../QUANTUS.zh-CN.md)。
+- 挖 QTC 见 [QTC 教程](./quantus.zh-CN.md)。
 
 跳转：[SRBMiner](#srbminer) · [PeakMiner](#peakminer) · [ForgeMiner](#forgeminer) · [BzMiner](#bzminer) · [OneZeroMiner](#onezerominer)
 

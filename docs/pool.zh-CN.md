@@ -11,7 +11,7 @@
 | 全球 | `global.pearlfortune.org:443` |
 | 日本 | `jp.pearlfortune.org:443` |
 
-**QTC**：所有软件都用 `quantus.pearlfortune.org:7000`，见 [QTC 教程](../QUANTUS.zh-CN.md)。
+**QTC**：所有软件都用 `quantus.pearlfortune.org:7000`，见 [QTC 教程](./quantus.zh-CN.md)。
 
 PRL 的 443 端口支持 SSL，不需要密码。不过请按各示例的写法填地址，有些软件改了前缀会连不上。
 

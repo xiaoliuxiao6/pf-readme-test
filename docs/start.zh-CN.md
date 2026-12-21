@@ -76,7 +76,7 @@ docker run -d --name pearl-miner --restart unless-stopped --gpus all \
 
 ## 挖其他币、换矿池
 
-[PRL 启动命令](./pearlhash.zh-CN.md) · [QTC 启动命令](./quantus.zh-CN.md) · [PROX 启动命令](./proxima.zh-CN.md) · [其他矿池飞行表](./other-pools.zh-CN.md)
+[PRL 启动命令](./pearlhash.zh-CN.md) · [QTC 启动命令](./quantus.zh-CN.md) · [PROX 启动命令](./proxima.zh-CN.md)
 
 ## 矿池断开时
 

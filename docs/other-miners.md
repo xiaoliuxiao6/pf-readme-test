@@ -12,7 +12,7 @@ These miners come from independent projects. Each one sets its own GPU support, 
 - To use the Japan address, replace every `global.pearlfortune.org` in the command or flight sheet with `jp.pearlfortune.org`. Keep port `443`.
 - The examples were tested with the versions shown. Newer versions may use different options.
 - On Windows, download the Windows package from the miner's releases page first.
-- For QTC, see the [QTC guide](../QUANTUS.md).
+- For QTC, see the [QTC guide](./quantus.md).
 
 Jump to: [SRBMiner](#srbminer) · [PeakMiner](#peakminer) · [ForgeMiner](#forgeminer) · [BzMiner](#bzminer) · [OneZeroMiner](#onezerominer)
 

@@ -51,7 +51,7 @@
 | `--gpu-disable-oc` | 忽略所有超频参数 |
 | `--print-gpu-instances` | 列出会用来挖矿的显卡 |
 
-[显卡超频](./overclock.zh-CN.md) · [PRL 省电模式](./power-save.zh-CN.md)
+[显卡超频](../README.zh-CN.md#显卡超频) · [PRL 省电模式](./power-save.zh-CN.md)
 
 ## 面板和其他
 

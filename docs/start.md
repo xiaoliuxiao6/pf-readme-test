@@ -98,7 +98,7 @@ See the log with `docker logs -f pearl-miner`.
 | PRL | Peryn | `stratum+ssl://pool.peryn.ai:3443` | PRL address |
 | PRL | F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | F2Pool account |
 
-**QTC** ([guide for every system](../QUANTUS.md)):
+**QTC** ([guide for every system](./quantus.md)):
 
 ```sh
 "$(./pick-miner.sh)" --algorithm quantus \
@@ -116,7 +116,7 @@ See the log with `docker logs -f pearl-miner`.
   --worker "$(hostname)"
 ```
 
-Flight sheets for other pools are [here](./other-pools.md).
+Commands and flight sheets for other PRL pools are in the [PRL guide](./pearlhash.md).
 
 ## Is it working?
 
