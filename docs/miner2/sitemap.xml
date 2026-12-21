@@ -90,22 +90,4 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/docker/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/ru/docker/"/>
   </url>
-  <url>
-    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/ru/hashrate/"/>
-  </url>
-  <url>
-    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/ru/hashrate/"/>
-  </url>
-  <url>
-    <loc>https://xiaoliuxiao6.github.io/pf-readme-test/miner2/ru/hashrate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/hashrate/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaoliuxiao6.github.io/pf-readme-test/miner2/ru/hashrate/"/>
-  </url>
 </urlset>
