@@ -276,7 +276,7 @@ function render() {
     const sel = on.includes(i);
     const b = el('button',{'aria-pressed':String(sel),id:'srv-'+i},
       el('span',{className:'box','aria-hidden':'true'},icon('check')),
-      el('span',{className:'host'},u),
+      el('span',{className:'host',title:u},u.replace(/^stratum\+[a-z-]+:\/\//, '')),  // 列表里不显示协议前缀，命令里照常带
       ...(r.p.area ? [el('span',{className:'area'},tr(...r.p.area[i]))] : []));
     b.onclick = () => {
       const next = sel ? on.filter(x => x !== i) : [...on, i];

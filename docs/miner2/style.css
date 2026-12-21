@@ -293,19 +293,21 @@ footer .logo svg {width:34px;height:21px}
 
 
 /* 矿池地址:可多选,第一个是主地址 */
-#servers {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:8px;margin-top:6px}
-#servers button {display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:0 14px;border-radius:8px;background:#f8fafc;font-weight:500;color:var(--muted);text-align:left}
+#servers {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:8px;margin-top:6px}
+#servers button {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 14px;border-radius:8px;background:#f8fafc;font-weight:500;color:var(--muted);text-align:left}
 #servers button:hover {background:var(--soft)}
 #servers button[aria-pressed=true] {background:#eff6ff;color:var(--ink);box-shadow:inset 0 0 0 1px #bfdbfe}
 #servers .box {display:inline-grid;place-items:center;width:18px;height:18px;flex:none;border:1.5px solid #94a3b8;border-radius:5px;background:white}
 #servers .box svg {width:13px;height:13px;stroke:white;stroke-width:3;fill:none;visibility:hidden}
 #servers button[aria-pressed=true] .box {background:var(--blue);border-color:var(--blue)}
 #servers button[aria-pressed=true] .box svg {visibility:visible}
-#servers .host {font:14px/1.4 var(--mono);white-space:nowrap;min-width:0}
-#servers .area {margin-left:auto;font-size:14px;color:var(--faint);font-weight:400;text-align:right}
+#servers .host {font:13px/1.4 var(--mono);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#servers .area {margin-left:auto;flex:none;white-space:nowrap;font-size:14px;color:var(--faint);font-weight:400;text-align:right}
 .srvHint {margin:6px 0 0;font-size:14px;font-weight:400;color:var(--faint);line-height:1.6}
 @media(max-width:700px) {
-  #servers .host {font-size:13px}
+  /* 窄屏：区域名放到地址下面一行，地址不截断 */
+  #servers button {display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:0;padding-block:6px}
+  #servers .area {grid-column:2;margin-left:0;text-align:left;font-size:12px}
 }
 @media(max-width:700px) {.faq details p {padding-right:0}}
 #about p a,.faq p a,.doc p a,.doc li a {display:inline;min-height:0;min-width:0}
