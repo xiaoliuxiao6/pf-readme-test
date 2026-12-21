@@ -44,5 +44,3 @@ Add more `--proxy` options to set backup pools, for example both `global.pearlfo
 Look up your payout address on [pearlfortune.org](https://pearlfortune.org/). You can see your workers, shares, credits and payouts.
 
 ## Other mining software
-
-[Connect other miners to PF Pool](./other-miners.md)
