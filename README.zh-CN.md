@@ -66,4 +66,4 @@
 
 ## 进阶使用
 
-[省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装与排错](./docs/start.zh-CN.md)
+[省电模式](./docs/power-save.zh-CN.md) · [高级参数](./docs/options.zh-CN.md) · [安装教程](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/zh/#guides) · [电脑上出现了没装过的 PF Miner？](./docs/not-installed.zh-CN.md)

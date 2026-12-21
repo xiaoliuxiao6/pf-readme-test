@@ -37,7 +37,7 @@ Payouts run hourly with a **0.1 QTC** minimum. Check the [pool website](https://
 
 ## If PF Pool cannot be reached
 
-For PRL, the miner tries other PF Pool endpoints (0% miner fee) and then Kryptex (1% miner fee). Check Kryptex for earnings while connected there. The miner switches back when the primary pool recovers. See [backup pools](./start.md#if-the-pool-goes-down).
+Add more `--proxy` options to set backup pools, for example both `global.pearlfortune.org:443` and `jp.pearlfortune.org:443` for PRL. The miner switches to the next one after about 60 seconds offline and goes back when the main pool recovers. It only switches between the pools you list and never adds others on its own.
 
 ## Track your earnings
 

@@ -2,7 +2,7 @@
 
 [English](./options.md) | [简体中文](./options.zh-CN.md) | [Back to home](../README.md)
 
-These are the options of v2.4.7. Run the miner with `--help` to see the list for your version. `TIME` is written like `30`, `500ms` or `5m`; a plain number means seconds.
+These are the options of v2.4.9. Run the miner with `--help` to see the list for your version. `TIME` is written like `30`, `500ms` or `5m`; a plain number means seconds.
 
 ## Mining
 

@@ -66,4 +66,4 @@ Append one set of options to the end of your command. These values only show the
 
 ## More guides
 
-[Power saving](./docs/power-save.md) · [Advanced options](./docs/options.md) · [Setup and troubleshooting](./docs/start.md)
+[Power saving](./docs/power-save.md) · [Advanced options](./docs/options.md) · [Setup guides](https://xiaoliuxiao6.github.io/pf-readme-test/miner2/#guides) · [Found PF Miner you did not install?](./docs/not-installed.md)

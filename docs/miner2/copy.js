@@ -24,3 +24,17 @@ for (const pre of document.querySelectorAll('.doc pre')) {
   pre.replaceWith(box);
   box.append(pre, btn);
 }
+
+// 教程页：写死的版本号只是默认值，打开时换成 GitHub 上的最新版本(同主页 app.js)
+const cur = /(?:download\/v|pearl-miner:v)(\d+\.\d+\.\d+)/.exec(document.body.innerHTML);
+if (cur) fetch('https://api.github.com/repos/pearlfortune/pearl-miner/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    const m = d && /^v(\d+\.\d+\.\d+)$/.exec(d.tag_name || '');
+    if (!m || m[1] === cur[1]) return;
+    const swap = s => s.split(cur[1]).join(m[1]);
+    const walk = document.createTreeWalker(document.querySelector('.doc') || document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) if (n.nodeValue.includes(cur[1])) n.nodeValue = swap(n.nodeValue);
+    for (const a of document.querySelectorAll('a[href*="' + cur[1] + '"]')) a.href = swap(a.getAttribute('href'));
+  })
+  .catch(() => {});
