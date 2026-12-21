@@ -8,21 +8,30 @@ These are the options of v2.4.9. Run the miner with `--help` to see the list for
 
 | Option | What it does |
 | --- | --- |
-| `-a`, `--algorithm NAME` | `pearlhash`, `quantus` or `proxima`. If you leave it out, a QTC address selects `quantus`; everything else is `pearlhash` |
+| `-a`, `--algorithm NAME` | `pearlhash` for PRL, `quantus` for QTC, `proxima` for PROX |
 | `--proxy POOL` | Pool address. Repeat it or separate addresses with commas to add backup pools |
-| `--address ADDRESS` | Payout address or pool account. `ADDRESS.WORKER` also sets the worker name |
+| `--address ADDRESS` | Payout address or pool account |
 | `--worker NAME` | Worker name. The default is the host name |
-| `--gpu-devices LIST` | GPUs to use. The default is `all` |
-| `--print-gpu-instances` | List the GPUs selected for mining |
-| `--gpu-hang-isolate on\|off` | `on` (default): a locked-up GPU is set aside until the miner restarts and the others keep mining |
+| `--gpu-devices LIST` | GPUs to use. The default is `all`; use `nvidia-smi` numbers such as `0,2` |
+| `--socks5 HOST:PORT` | Connect through a SOCKS5 proxy. With a login: `'socks5://USER:PASS@HOST:PORT'` |
+| `--tui` | Live dashboard in the terminal |
 
-`--gpu-devices` takes `nvidia-smi` numbers such as `0,2`. To name a card no matter how the numbers change, use `pci:0000:81:00.0` or `uuid:GPU-…`.
+If you leave out `-a`, a QTC address selects `quantus`; everything else uses `pearlhash`.
 
 ## Pool connection
 
+| Format | Connection |
+| --- | --- |
+| `HOST:PORT` | Tries an encrypted connection first. Use this for PF Pool |
+| `stratum+ssl://HOST:PORT` | Encrypted only |
+| `stratum+tcp://HOST:PORT` | Not encrypted, for example F2Pool |
+
+`ADDRESS.WORKER` in `--address` also sets the worker name.
+
+### Reconnects and timeouts
+
 | Option | What it does |
 | --- | --- |
-| `--socks5 HOST:PORT` | Connect through a SOCKS5 proxy. With a login: `'socks5://USER:PASS@HOST:PORT'` |
 | `--failover-after-secs N` | How long a pool may be down before the next one is used. Default 60 |
 | `--reconnect-delay TIME` | Wait before the first reconnect, at most 30s |
 | `--initial-connect-splay-secs N` | Random wait before the first connection. Default 3 |
@@ -32,15 +41,15 @@ These are the options of v2.4.9. Run the miner with `--help` to see the list for
 | `--initial-job-timeout TIME` | How long to wait for the first job. Default 30s |
 | `--submit-ack-timeout TIME` | How long to wait for the reply to a share. Default 120s |
 
-How to write a pool address:
+## GPUs
 
-| Format | Connection |
+| Option | What it does |
 | --- | --- |
-| `HOST:PORT` | Tries an encrypted connection first. Use this for PF Pool |
-| `stratum+ssl://HOST:PORT` | Encrypted only |
-| `stratum+tcp://HOST:PORT` | Not encrypted, for example F2Pool |
-
-## Overclocking (Linux, root)
+| `--gpu-devices pci:… / uuid:…` | Pin to a card by bus ID or UUID, for example `pci:0000:81:00.0`, so renumbering does not matter |
+| `--gpu-hang-isolate on\|off` | `on` (default): a locked-up GPU is set aside until the miner restarts and the others keep mining |
+| `--gpu-reset-oc` | Restore the GPU defaults before applying your settings |
+| `--gpu-disable-oc` | Ignore all overclocking options |
+| `--print-gpu-instances` | List the GPUs selected for mining |
 
 [Overclocking](../README.md#overclocking) · [PRL power saving](./power-save.md)
 
@@ -48,14 +57,13 @@ How to write a pool address:
 
 | Option | What it does |
 | --- | --- |
-| `--tui` | Live dashboard in the terminal |
 | `--tui-interval TIME` | Dashboard refresh. Default 2s |
 | `--tui-log-file PATH` | Write the log to this file while the dashboard is open. Use a full path |
 | `--tui-charset auto\|unicode\|ascii` | Use `ascii` if the borders look garbled |
-| `--no-telemetry` | Turn off the usage report. An anonymous heartbeat with version, uptime and fee counters remains |
 | `--print-effective-config` | Print the effective settings with secrets masked |
+| `--no-telemetry` | Turn off the usage report. An anonymous heartbeat with version, uptime and fee counters remains |
 | `--version` | Show the version |
-| `--help` | Show the help text |
+| `--help` | Show all options |
 
 ## Config file
 
@@ -86,6 +94,6 @@ Check the format, then start the miner with the file. The check does not catch a
 
 `--proxy`, `--address`, `--worker`, `--gpu-devices`, `--tui` and the pool timeouts cannot be used together with `--config`. Put them in the file. To see every setting by name, add `--print-effective-config=toml` to your normal start command.
 
-## Restart automatically (Linux)
+## Restart automatically
 
-`start.sh` in the package restarts the miner 5 seconds after it exits. Set `WALLET_ADDRESS` at the top of the file, then run `./start.sh`. On Windows, `start-miner.bat` does the same.
+On Linux, set `WALLET_ADDRESS` at the top of `start.sh`, then run `./start.sh`. The script restarts the miner 5 seconds after it exits. On Windows, use `start-miner.bat`.
