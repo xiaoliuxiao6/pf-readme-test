@@ -1,8 +1,8 @@
 # PF Miner options
 
-[English](./options.md) | [简体中文](./options.zh-CN.md) | [Back to home](../README.md)
+[English](./options.md) | [简体中文](./options.zh-CN.md)　·　[Home](../README.md)
 
-These are the options of v2.4.9. Run the miner with `--help` to see the list for your version. `TIME` is written like `30`, `500ms` or `5m`; a plain number means seconds.
+These options apply to v2.4.9. Run `--help` to see the full list for your version. `TIME` can be written as `30`, `500ms` or `5m`; a plain number means seconds.
 
 ## Mining
 
@@ -67,7 +67,7 @@ If you leave out `-a`, a QTC address selects `quantus`; everything else uses `pe
 
 ## Config file
 
-You can save your settings in `config.toml`. This example includes overclocking, which requires Linux and root access.
+You can also save your settings in `config.toml`. The example below includes overclocking options, which work only on Linux with root access.
 
 ```toml
 schema_version = 2
@@ -85,14 +85,14 @@ core_clock_mhz = [2900]
 power_limit_w = [250]
 ```
 
-Check the format, then start the miner with the file. The check does not catch a wrong address, so compare it yourself:
+Check the format first, then load the file. The check cannot tell whether the payout address is correct, so verify it yourself.
 
 ```sh
 "$(./pick-miner.sh)" --config config.toml --check-config
 "$(./pick-miner.sh)" --config config.toml
 ```
 
-`--proxy`, `--address`, `--worker`, `--gpu-devices`, `--tui` and the pool timeouts cannot be used together with `--config`. Put them in the file. To see every setting by name, add `--print-effective-config=toml` to your normal start command.
+With `--config`, set the pool, address, worker name, GPUs, dashboard and timeouts in the file. Do not also pass `--proxy`, `--address`, `--worker`, `--gpu-devices`, `--tui` or the pool timeout options. Add `--print-effective-config=toml` to the end of the start command to see every setting.
 
 ## Restart automatically
 

@@ -1,6 +1,6 @@
 # PF Miner is on my computer but I did not install it
 
-[English](./not-installed.md) | [简体中文](./not-installed.zh-CN.md) | [Back to home](../README.md)
+[English](./not-installed.md) | [简体中文](./not-installed.zh-CN.md)　·　[Home](../README.md)
 
 Someone may have access to your computer.
 

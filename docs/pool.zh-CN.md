@@ -1,6 +1,6 @@
 # PF 矿池
 
-[English](./pool.md) | [简体中文](./pool.zh-CN.md) | [返回首页](../README.zh-CN.md)
+[English](./pool.md) | [简体中文](./pool.zh-CN.md)　·　[返回首页](../README.zh-CN.md)
 
 ## 连接地址
 

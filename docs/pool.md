@@ -1,6 +1,6 @@
 # PF Pool
 
-[English](./pool.md) | [简体中文](./pool.zh-CN.md) | [Home](../README.md)
+[English](./pool.md) | [简体中文](./pool.zh-CN.md)　·　[Home](../README.md)
 
 ## Addresses
 
