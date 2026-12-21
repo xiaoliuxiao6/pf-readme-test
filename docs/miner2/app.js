@@ -3,14 +3,30 @@
 let V, REL, TGZ, ZIP;
 const setVersion = v => { V = v; REL = `https://github.com/pearlfortune/pearl-miner/releases/download/v${V}/`; TGZ = `pearlfortune-v${V}.tar.gz`; ZIP = `miner-windows-v${V}.zip`; };
 setVersion('2.4.7');
+// 多区域矿池:前缀 + 区域 + 后缀展开成地址,区域名查 AREA;'.' 表示不带区域(矿池按位置分配)
+const AREA = { '.': ['自动', 'Auto'], eu: ['欧洲', 'Europe'], eu1: ['欧洲', 'Europe'], de: ['德国', 'Germany'], fi: ['芬兰', 'Finland'], fr: ['法国', 'France'], pl: ['波兰', 'Poland'],
+  tr: ['土耳其', 'Turkey'], ru: ['俄罗斯', 'Russia'], ae: ['阿联酋', 'UAE'], us: ['美国', 'USA'], 'us-east': ['美国东部', 'US East'], 'us-west': ['美国西部', 'US West'], ca: ['加拿大', 'Canada'],
+  br: ['巴西', 'Brazil'], hk: ['香港', 'Hong Kong'], sg: ['新加坡', 'Singapore'], sg1: ['新加坡', 'Singapore'], jp: ['日本', 'Japan'], id: ['印度尼西亚', 'Indonesia'], in: ['印度', 'India'], au: ['澳大利亚', 'Australia'] };
+const rg = (pre, post, list) => {
+  const keys = list.split(' ');
+  return { url: keys.map(k => pre + (k === '.' ? '' : k) + post), area: keys.map(k => AREA[k.replace(/^-/, '')]) };
+};
 const COINS = {
   prl: { n: 'PRL', alg: '', ph: 'YOUR_PRL_ADDRESS', ex: 'prl1 开头', old: 'Tesla V100', bat: 'start-miner.bat', pools: {
     pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/', url: ['global.pearlfortune.org:443', 'jp.pearlfortune.org:443'], area: [['全球', 'Global'], ['日本', 'Japan']], site: 1 },
     kx: { n: 'Kryptex', fee: 1, web: 'https://pool.kryptex.com/prl', url: ['stratum+ssl://prl.kryptex.network:8048'] },
     py: { n: 'Peryn', fee: 1, web: 'https://peryn.ai/', url: ['stratum+ssl://pool.peryn.ai:3443'] },
-    f2: { n: 'F2Pool', fee: 1, web: 'https://www.f2pool.com/coin/pearl', url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 } } },
+    f2: { n: 'F2Pool', fee: 1, web: 'https://www.f2pool.com/coin/pearl', url: ['stratum+tcp://pearl.f2pool.com:5500'], acct: 1 },
+    hm: { n: 'HeroMiners', fee: 1, web: 'https://pearl.herominers.com/', one: 1, ...rg('stratum+tcp://', '.pearl.herominers.com:1200', 'de fi fr ru us br hk sg jp') },
+    lp: { n: 'LuckyPool', fee: 1, web: 'https://pearl.luckypool.io/', one: 1, ...rg('stratum+tcp://pearl-', '.luckypool.io:3360', 'eu1 pl tr ru us-east us-west br hk sg1 jp in au') } } },
   qtc: { n: 'QTC', alg: 'quantus', ph: 'YOUR_QTC_ADDRESS', ex: 'qz 开头', old: 'RTX 20、GTX 16 / 10、CMP、V100、H100', bat: 'start-qtc.bat', pools: {
-    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/quantus', url: ['quantus.pearlfortune.org:7000'], site: 1 } } },
+    pf: { n: 'PF 矿池', fee: 0, web: 'https://pearlfortune.org/quantus', url: ['quantus.pearlfortune.org:7000'], site: 1 },
+    kx: { n: 'Kryptex', fee: 2, web: 'https://pool.kryptex.com/qtc', one: 1, ...rg('qtc', '.kryptex.network:8049', '. -eu -us -br -ru -ae -hk -sg') },
+    lp: { n: 'LuckyPool', fee: 2, web: 'https://quantus.luckypool.io/', one: 1, ...rg('', '.lproute.com:5660', 'eu pl tr ru us-east us-west ca br hk sg jp id in au') },
+    hm: { n: 'HeroMiners', fee: 2, web: 'https://quantus.herominers.com/', one: 1, ...rg('stratum+tcp://', '.quantus.herominers.com:1155', 'de fi fr ru us br hk sg jp') },
+    m2: { n: '2Miners', fee: 2, web: 'https://2miners.com/qtc-mining-pool', one: 1, url: ['stratum+tcp://qtc.2miners.com:3636', 'stratum+tcp://us-qtc.2miners.com:3636', 'stratum+tcp://asia-qtc.2miners.com:3636'],
+      area: [AREA.eu, AREA.us, ['亚洲', 'Asia']] },
+    f2: { n: 'F2Pool', fee: 2, web: 'https://www.f2pool.com/coin/quantus', url: ['stratum+tcp://qtc.f2pool.com:4500'], acct: 1 } } },
   prox: { n: 'PROX', alg: 'proxima', ph: 'YOUR_PROX_ADDRESS', ex: '0x 开头', old: 'Tesla V100', noOC: 1, only: ['linux', 'docker'], pools: {
     il: { n: 'InnovLab', fee: 1, web: 'https://prox.innovlab.cc/', url: ['fast-hk1.innovlab.cc:19701', 'fast-hk2.innovlab.cc:19701', 'hk.innovlab.cc:19701'] } } } };
 const OSES = { linux: 'Linux', windows: 'Windows', hive: 'HiveOS', docker: 'Docker' };
@@ -52,12 +68,12 @@ function addrError(coin, acct, a) {
   if (coin === 'qtc') return /^qz[1-9A-HJ-NP-Za-km-z]{40,60}$/.test(a) ? '' : 'QTC 地址以 qz 开头，检查有没有抄错或漏字';
   return /^(0x)?[0-9a-fA-F]{64}$/.test(a) ? '' : 'PROX 地址是 64 位十六进制，可以带 0x';
 }
-const addrKey = () => st.coin === 'prl' && st.pool === 'f2' ? 'f2' : st.coin;
+const addrKey = () => COINS[st.coin].pools[st.pool]?.acct ? 'f2' : st.coin;
 // 勾选的矿池地址,按列表顺序:第一个是主地址,其余是备用;默认全选,至少留一个
 const srvKey = () => st.coin + '.' + st.pool;
 function picked(p) {
   const list = (st.srv[srvKey()] || []).filter(i => i >= 0 && i < p.url.length).sort((a, b) => a - b);
-  return list.length ? list : p.url.map((u, i) => i);
+  return list.length ? list : p.one ? [0] : p.url.map((u, i) => i);
 }
 
 // 结果里的 code 是一串片段:字符串原样输出,{k,v} 是用户填的部分
@@ -133,7 +149,7 @@ const RU = {
   'Repeat --proxy to add backup pools. The miner switches after 60 seconds offline and returns when the primary pool recovers.':'Чтобы добавить резервные пулы, укажите --proxy несколько раз. Если связи нет 60 секунд, майнер переходит на резервный пул и возвращается на основной, когда тот снова доступен.',
   'Live dashboard':'Панель в терминале',
   'Check hashrate, temperature and shares per GPU in the terminal. Updates every 2 seconds.':'Хешрейт, температура и шары по каждой карте прямо в терминале. Обновление каждые 2 секунды.',
-  'Fee ':'Комиссия майнера ', 'Global':'Весь мир', 'Japan':'Япония',
+  'Fee ':'Комиссия майнера ', 'Global':'Весь мир', 'Japan':'Япония', 'Auto':'Авто', 'Europe':'Европа', 'Germany':'Германия', 'Finland':'Финляндия', 'France':'Франция', 'Poland':'Польша', 'Turkey':'Турция', 'Russia':'Россия', 'UAE':'ОАЭ', 'USA':'США', 'US East':'США, восток', 'US West':'США, запад', 'Canada':'Канада', 'Brazil':'Бразилия', 'Hong Kong':'Гонконг', 'Singapore':'Сингапур', 'Indonesia':'Индонезия', 'India':'Индия', 'Australia':'Австралия', 'Asia':'Азия',
   'Enter your account name, not an address':'Имя аккаунта, а не адрес', 'Address starting with prl1':'Адрес с префиксом prl1',
   'Address starting with qz':'Адрес с префиксом qz', '64 hex digits, optional 0x prefix':'64 hex-символа, с 0x или без',
   'Defaults to rig01':'По умолчанию rig01', 'Defaults to hostname':'По умолчанию имя хоста', 'Use the CUDA 12 binary':'Сборка для CUDA 12', ', ':', ',
