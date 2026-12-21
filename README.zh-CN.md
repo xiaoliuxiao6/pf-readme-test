@@ -44,7 +44,7 @@
 | `--gpu-mclock MHz` | 锁显存频率 |
 | `--gpu-moffset MHz` | 显存频率偏移，可以是负数 |
 | `--gpu-fan %` | 固定风扇转速，0 到 100。**`0` 会让风扇停转** |
-| `--power-save 0-3` | 省电档位，只用于 PRL，详见[省电模式](./power-save.zh-CN.md) |
+| `--power-save 0-3` | 省电档位，只用于 PRL，详见[省电模式](./docs/power-save.zh-CN.md) |
 | `--gpu-reset-oc` | 应用你的设置前，先恢复显卡默认值 |
 | `--gpu-disable-oc` | 忽略所有超频参数 |
 

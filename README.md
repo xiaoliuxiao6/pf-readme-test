@@ -8,16 +8,18 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 
 ## Supported algorithms
 
-| Coin | Algorithm | Fee on PF Pool | Fee on other pools | Commands |
-| --- | --- | ---: | ---: | --- |
-| **PRL** | pearlhash | **0%** | 1% | [View](./docs/pearlhash.md) |
-| **QTC** | quantus | **0%** | 2% | [View](./docs/quantus.md) |
-| **PROX** | proxima | — | 1% | [View](./docs/proxima.md) |
+> #### PF Miner + PF Pool = Miner fee 0%
+
+| Coin     | Algorithm |  Fee | Commands                    |
+| -------- | --------- | ---: | --------------------------- |
+| **PRL**  | pearlhash |   1% | [View](./docs/pearlhash.md) |
+| **QTC**  | quantus   |   2% | [View](./docs/quantus.md)   |
+| **PROX** | proxima   |   1% | [View](./docs/proxima.md)   |
 
 ## Features
 
 - **Power saving** reduced power draw by about 2–7% in PRL tests on RTX 50 cards with locked core clocks.
-- **Per-GPU tuning** lets you set clocks, power limits and fan speeds on Linux.
+- **Overclocking** lets you set clocks, power limits and fan speeds per GPU on Linux.
 - **GPU isolation** keeps the other cards mining when one hangs.
 - **Pool failover** switches to a backup when the primary pool goes offline and returns when it recovers.
 
@@ -30,6 +32,38 @@ Mine Pearl, Quantus and Proxima with NVIDIA GPUs on Linux, Windows, HiveOS and D
 - `--gpu-devices` Select GPUs, for example `0,2`. Defaults to all
 - `--tui` Open the live terminal dashboard
 
+## Overclocking
+
+**Linux with root access only.**
+
+| Option | What it does |
+| --- | --- |
+| `--gpu-plimit W` | Power limit |
+| `--gpu-cclock MHz` | Lock the core clock |
+| `--gpu-coffset MHz` | Core clock offset. Negative values are allowed |
+| `--gpu-mclock MHz` | Lock the memory clock |
+| `--gpu-moffset MHz` | Memory clock offset. Negative values are allowed |
+| `--gpu-fan %` | Fixed fan speed, 0 to 100. **`0` stops the fans** |
+| `--power-save 0-3` | Power saving level, PRL only. See [Power saving](./docs/power-save.md) |
+| `--gpu-reset-oc` | Reset the GPU to its defaults before your settings are applied |
+| `--gpu-disable-oc` | Ignore all overclocking options |
+
+#### Examples
+
+Append one set of options to the end of your command. These values only show the syntax. Adjust them for your GPU model.
+
+**All GPUs** · Set a 250 W power limit, lock the core at 2900 MHz and apply a +600 MHz offset.
+
+```sh
+--gpu-plimit 250 --gpu-cclock 2900 --gpu-coffset 600
+```
+
+**Per GPU** · Separate values with commas in GPU order. `*` leaves a card unchanged. This example skips the first card and locks the second and third at 2540 and 1800 MHz.
+
+```sh
+--gpu-cclock '*,2540,1800'
+```
+
 ## More guides
 
-[Overclocking](./docs/overclock.md) · [Power saving](./docs/power-save.md) · [Advanced options](./docs/options.md) · [Setup and troubleshooting](./docs/start.md)
+[Power saving](./docs/power-save.md) · [Advanced options](./docs/options.md) · [Setup and troubleshooting](./docs/start.md)
