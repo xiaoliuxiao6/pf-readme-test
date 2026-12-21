@@ -8,7 +8,7 @@
 
 | 参数 | 作用 |
 | --- | --- |
-| `-a`, `--algorithm NAME` | PRL 用 `pearlhash`，QTC 用 `quantus`，PROX 用 `proxima` |
+| `-a`, `--algorithm NAME` | PRL 用 `pearlhash`，QTC 用 `quantus`，TRAI 用 `tenrai`，PROX 用 `proxima` |
 | `--proxy POOL` | 矿池地址。备用矿池用逗号隔开，或者多写几个 `--proxy` |
 | `--address ADDRESS` | 收款地址或矿池账号 |
 | `--worker NAME` | 矿机名，默认用主机名 |

@@ -8,7 +8,7 @@ These options apply to v2.4.9. Run `--help` to see the full list for your versio
 
 | Option | What it does |
 | --- | --- |
-| `-a`, `--algorithm NAME` | `pearlhash` for PRL, `quantus` for QTC, `proxima` for PROX |
+| `-a`, `--algorithm NAME` | `pearlhash` for PRL, `quantus` for QTC, `tenrai` for TRAI, `proxima` for PROX |
 | `--proxy POOL` | Pool address. Repeat it or separate addresses with commas to add backup pools |
 | `--address ADDRESS` | Payout address or pool account |
 | `--worker NAME` | Worker name. The default is the host name |
