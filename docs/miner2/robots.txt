@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xiaoliuxiao6.github.io/pf-readme-test/miner2/sitemap.xml
